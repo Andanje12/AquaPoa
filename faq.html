@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - AquaPoa AI Pool Safety</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Additional FAQ Page Specific Styles */
+        .faq-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 60px;
+            text-align: center;
+        }
+
+        .faq-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .faq-hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 30px var(--shadow-color);
+        }
+
+        .faq-hero h1 span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .faq-hero p {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 40px 20px;
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            z-index: 2;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 60px 20px 60px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 60px;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--shadow-color);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-color);
+            opacity: 0.5;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-color);
+            opacity: 0.5;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .search-clear:hover {
+            opacity: 1;
+            color: var(--danger-color);
+        }
+
+        .search-results {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            display: none;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .category-tab {
+            padding: 12px 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 60px;
+            color: var(--text-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-tab i {
+            color: var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .category-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .category-tab:hover i {
+            color: white;
+        }
+
+        .category-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .category-tab.active i {
+            color: white;
+        }
+
+        /* FAQ Grid */
+        .faq-section {
+            padding: 40px 20px 80px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .faq-category {
+            grid-column: span 2;
+            margin: 20px 0 10px;
+        }
+
+        .faq-category h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .faq-category h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), transparent);
+        }
+
+        .faq-category h2 i {
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        /* FAQ Item */
+        .faq-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .faq-item.open {
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .faq-question-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .faq-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .faq-question h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .faq-toggle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-item:hover .faq-toggle {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(45deg);
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 30px 25px 90px;
+            color: var(--text-color);
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .faq-answer-content p {
+            margin-bottom: 15px;
+        }
+
+        .faq-answer-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .faq-answer-content li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-answer-content li i {
+            color: var(--primary-color);
+            width: 20px;
+        }
+
+        .faq-answer-content .contact-info {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+        }
+
+        .faq-answer-content .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-answer-content .contact-item:hover {
+            background: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .faq-answer-content .contact-item i {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Still Have Questions */
+        .still-questions {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .questions-card {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 60px;
+            color: white;
+        }
+
+        .questions-card h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .questions-card p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .questions-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .questions-btn {
+            padding: 16px 42px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .questions-btn-light {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .questions-btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .questions-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Popular Questions */
+        .popular-questions {
+            padding: 40px 20px;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .popular-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .popular-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .popular-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .popular-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .popular-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .popular-card .read-more {
+            color: var(--primary-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            grid-column: span 2;
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .no-results h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .no-results p {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .no-results .clear-search {
+            padding: 12px 30px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .no-results .clear-search:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .faq-hero h1 { font-size: 3.5rem; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .faq-category { grid-column: span 1; }
+            .popular-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .faq-hero h1 { font-size: 2.8rem; }
+            .popular-grid { grid-template-columns: 1fr; }
+            .faq-question { padding: 20px; }
+            .faq-answer-content { padding: 0 20px 20px 70px; }
+            .questions-card { padding: 40px 20px; }
+            .questions-card h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="educational.html">Education</a>
+                <a href="live-demo.html">Live Demo</a>
+                <a href="faq.html" class="active">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean">
+                            <span class="color-dot" style="background: #4ecdc4;"></span>
+                            Ocean
+                        </div>
+                        <div class="theme-option" data-theme="space">
+                            <span class="color-dot" style="background: #9b87f5;"></span>
+                            Space
+                        </div>
+                        <div class="theme-option" data-theme="desert">
+                            <span class="color-dot" style="background: #f4a261;"></span>
+                            Desert
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <span class="color-dot" style="background: #81c784;"></span>
+                            Forest
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <span class="color-dot" style="background: #ff9f4a;"></span>
+                            Sunset
+                        </div>
+                        <div class="theme-option" data-theme="arctic">
+                            <span class="color-dot" style="background: #76c7f0;"></span>
+                            Arctic
+                        </div>
+                        <div class="theme-option" data-theme="lavender">
+                            <span class="color-dot" style="background: #b19cd9;"></span>
+                            Lavender
+                        </div>
+                        <div class="theme-option" data-theme="midnight">
+                            <span class="color-dot" style="background: #7b2cbf;"></span>
+                            Midnight
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FAQ HERO SECTION -->
+    <section class="faq-hero">
+        <div class="waves"></div>
+        <div class="waves waves-2"></div>
+        
+        <div class="faq-hero-content" data-aos="fade-up">
+            <h1>Frequently Asked <span>Questions</span></h1>
+            <p>Everything you need to know about AquaPoa. Can't find what you're looking for? Ask Aqua AI!</p>
+        </div>
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+        <div class="search-container" data-aos="fade-up">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="faqSearch" placeholder="Search questions...">
+            <i class="fas fa-times search-clear" id="clearSearch"></i>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </section>
+
+    <!-- CATEGORY TABS -->
+    <div class="category-tabs" data-aos="fade-up">
+        <div class="category-tab active" data-category="all">
+            <i class="fas fa-globe"></i>
+            All Questions
+        </div>
+        <div class="category-tab" data-category="general">
+            <i class="fas fa-info-circle"></i>
+            General
+        </div>
+        <div class="category-tab" data-category="safety">
+            <i class="fas fa-shield-alt"></i>
+            Safety
+        </div>
+        <div class="category-tab" data-category="technical">
+            <i class="fas fa-cog"></i>
+            Technical
+        </div>
+        <div class="category-tab" data-category="account">
+            <i class="fas fa-user"></i>
+            Account
+        </div>
+        <div class="category-tab" data-category="billing">
+            <i class="fas fa-credit-card"></i>
+            Billing
+        </div>
+    </div>
+
+    <!-- POPULAR QUESTIONS -->
+    <section class="popular-questions">
+        <h2 class="section-title" data-aos="fade-up">
+            Popular <span>Questions</span>
+        </h2>
+        
+        <div class="popular-grid">
+            <div class="popular-card" data-aos="zoom-in" onclick="openQuestion('how-it-works')">
+                <div class="popular-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>How does AquaPoa work?</h3>
+                <p>AI-powered detection system that monitors pools 24/7</p>
+                <span class="read-more">Read more <i class="fas fa-arrow-right"></i></span>
+            </div>
+            
+            <div class="popular-card" data-aos="zoom-in" data-aos-delay="100" onclick="openQuestion('drowning-detection')">
+                <div class="popular-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <h3>Drowning detection accuracy?</h3>
+                <p>99.9% accuracy with <10 second response time</p>
+                <span class="read-more">Read more <i class="fas fa-arrow-right"></i></span>
+            </div>
+            
+            <div class="popular-card" data-aos="zoom-in" data-aos-delay="200" onclick="openQuestion('admin-contacts')">
+                <div class="popular-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>Emergency contacts?</h3>
+                <p>Brian: 0703 475452 | Douglas: 0746 462294</p>
+                <span class="read-more">Read more <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <div class="faq-grid" id="faqGrid">
+            <!-- GENERAL CATEGORY -->
+            <div class="faq-category" data-category="general">
+                <h2><i class="fas fa-info-circle"></i> General Questions</h2>
+            </div>
+            
+            <!-- FAQ Item 1 - General -->
+            <div class="faq-item" data-category="general" data-search="what is aquapoa about company mission vision">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-question"></i>
+                        </div>
+                        <h3>What is AquaPoa?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>AquaPoa is an AI-powered pool safety system founded by Brian Kipngeno and Douglas Andanje. We use advanced artificial intelligence and computer vision to:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Detect drowning in under 10 seconds</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Monitor water quality in real-time</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Send instant alerts to lifeguards and admins</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Track weather conditions and swimming safety</li>
+                        </ul>
+                        <p>Our mission is to eliminate drowning incidents worldwide through cutting-edge technology.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 2 - General -->
+            <div class="faq-item" data-category="general" data-search="who founded founders brian douglas team">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Who founded AquaPoa?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>AquaPoa was founded by two passionate individuals dedicated to water safety:</p>
+                        
+                        <div class="contact-info">
+                            <div class="contact-item" onclick="window.location.href='tel:+254703475452'">
+                                <i class="fas fa-user"></i>
+                                <span><strong>Brian Kipngeno</strong> - Lead System Administrator</span>
+                                <i class="fas fa-phone-alt" style="margin-left: auto;"></i>
+                            </div>
+                            <div class="contact-item" onclick="window.location.href='tel:+254746462294'">
+                                <i class="fas fa-user"></i>
+                                <span><strong>Douglas Andanje</strong> - Safety Operations Manager</span>
+                                <i class="fas fa-phone-alt" style="margin-left: auto;"></i>
+                            </div>
+                        </div>
+                        
+                        <p>Both founders are available 24/7 for emergencies and inquiries.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 3 - General -->
+            <div class="faq-item" data-category="general" data-search="mission vision goal purpose">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>What is your mission?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><strong>Our Mission:</strong> To eliminate drowning incidents worldwide through advanced AI technology, providing real-time monitoring and instant alerts that save lives.</p>
+                        <p><strong>Our Vision:</strong> A world where every swimming pool is equipped with intelligent safety systems, making water activities safe for everyone, everywhere.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAFETY CATEGORY -->
+            <div class="faq-category" data-category="safety">
+                <h2><i class="fas fa-shield-alt"></i> Safety & Detection</h2>
+            </div>
+            
+            <!-- FAQ Item 4 - Safety -->
+            <div class="faq-item" data-category="safety" data-search="drowning detection accuracy how works">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3>How does drowning detection work?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Our AI-powered drowning detection system uses advanced computer vision to:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Monitor swimmers in real-time through multiple cameras</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Analyze body movements and swimming patterns</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Detect signs of distress or drowning within 10 seconds</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Send instant alerts to lifeguards and administrators</li>
+                        </ul>
+                        <p><strong>Accuracy:</strong> 99.9% detection rate with minimal false alarms.</p>
+                        <p><strong>Response Time:</strong> Less than 10 seconds from detection to alert.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 5 - Safety -->
+            <div class="faq-item" data-category="safety" data-search="water quality ph temperature monitoring">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>What water quality parameters do you monitor?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Our system continuously monitors multiple water quality parameters:</p>
+                        <ul>
+                            <li><i class="fas fa-droplet" style="color: var(--primary-color);"></i> <strong>pH Level:</strong> Safe range 6.5 - 8.5 (currently 7.2)</li>
+                            <li><i class="fas fa-temperature-high" style="color: var(--warning-color);"></i> <strong>Temperature:</strong> Ideal range 24°C - 30°C (currently 28°C)</li>
+                            <li><i class="fas fa-water" style="color: var(--info-color);"></i> <strong>Turbidity:</strong> Safe level <5 NTU (currently 2.3 NTU)</li>
+                            <li><i class="fas fa-flask" style="color: var(--secondary-color);"></i> <strong>Chlorine:</strong> Optimal 1-3 ppm</li>
+                        </ul>
+                        <p>Alerts are triggered immediately when any parameter falls outside safe ranges.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 6 - Safety -->
+            <div class="faq-item" data-category="safety" data-search="emergency alert system notifications">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>How do emergency alerts work?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Our multi-channel alert system ensures no emergency goes unnoticed:</p>
+                        <ul>
+                            <li><i class="fas fa-sms"></i> <strong>SMS:</strong> Instant text alerts to all admins</li>
+                            <li><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> Message with location and details</li>
+                            <li><i class="fas fa-bell"></i> <strong>In-App:</strong> Real-time dashboard notifications</li>
+                            <li><i class="fas fa-phone-alt"></i> <strong>Phone Call:</strong> Automated call for high-priority alerts</li>
+                            <li><i class="fas fa-envelope"></i> <strong>Email:</strong> Detailed incident reports</li>
+                        </ul>
+                        <p><strong>Emergency Contacts:</strong></p>
+                        <div class="contact-info">
+                            <div class="contact-item" onclick="window.location.href='tel:+254703475452'">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>Brian: +254 703 475452</span>
+                            </div>
+                            <div class="contact-item" onclick="window.location.href='tel:+254746462294'">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>Douglas: +254 746 462294</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TECHNICAL CATEGORY -->
+            <div class="faq-category" data-category="technical">
+                <h2><i class="fas fa-cog"></i> Technical Questions</h2>
+            </div>
+            
+            <!-- FAQ Item 7 - Technical -->
+            <div class="faq-item" data-category="technical" data-search="system requirements hardware cameras">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>What hardware do I need?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Our system is designed to work with standard hardware:</p>
+                        <ul>
+                            <li><i class="fas fa-video"></i> <strong>Cameras:</strong> Any HD IP camera (1080p recommended)</li>
+                            <li><i class="fas fa-microchip"></i> <strong>Processing:</strong> Raspberry Pi 4 or better (optional)</li>
+                            <li><i class="fas fa-wifi"></i> <strong>Network:</strong> Stable internet connection (5 Mbps minimum)</li>
+                            <li><i class="fas fa-database"></i> <strong>Storage:</strong> Cloud storage included, local backup optional</li>
+                        </ul>
+                        <p>We offer complete installation packages including all necessary hardware.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 8 - Technical -->
+            <div class="faq-item" data-category="technical" data-search="ai accuracy machine learning">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>How accurate is the AI?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Our AI model is trained on millions of swimming scenarios:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> <strong>Detection Accuracy:</strong> 99.9%</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> <strong>False Positive Rate:</strong> Less than 0.1%</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> <strong>Response Time:</strong> Under 10 seconds</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> <strong>Learning:</strong> Continuous improvement with new data</li>
+                        </ul>
+                        <p>The system gets smarter over time, adapting to different pool environments and swimming styles.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 9 - Technical -->
+            <div class="faq-item" data-category="technical" data-search="integration existing systems api">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h3>Can it integrate with existing systems?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Yes! We offer flexible integration options:</p>
+                        <ul>
+                            <li><i class="fas fa-code"></i> <strong>REST API:</strong> Full API access for custom integrations</li>
+                            <li><i class="fas fa-bell"></i> <strong>Webhooks:</strong> Real-time alert forwarding</li>
+                            <li><i class="fas fa-cloud"></i> <strong>Cloud Sync:</strong> Data export to major platforms</li>
+                            <li><i class="fas fa-mobile-alt"></i> <strong>Mobile SDK:</strong> iOS and Android integration</li>
+                        </ul>
+                        <p>Contact our technical team for custom integration requirements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCOUNT CATEGORY -->
+            <div class="faq-category" data-category="account">
+                <h2><i class="fas fa-user"></i> Account & Profile</h2>
+            </div>
+            
+            <!-- FAQ Item 10 - Account -->
+            <div class="faq-item" data-category="account" data-search="create account sign up register">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>How do I create an account?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Creating an account is simple:</p>
+                        <ol style="margin-left: 20px; margin-bottom: 20px;">
+                            <li>Click the "Login" button in the top navigation</li>
+                            <li>Select "Create new account" or "Register"</li>
+                            <li>Fill in your name, email, and phone number</li>
+                            <li>Create a secure password (minimum 8 characters)</li>
+                            <li>Verify your email address</li>
+                        </ol>
+                        <p>Once registered, you can access your dashboard, view alerts, and customize your preferences.</p>
+                        <a href="register.html" class="btn btn-primary" style="display: inline-block; margin-top: 10px;">Create Account</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 11 - Account -->
+            <div class="faq-item" data-category="account" data-search="forgot password reset">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3>I forgot my password. What do I do?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Don't worry! You can reset your password easily:</p>
+                        <ol style="margin-left: 20px; margin-bottom: 20px;">
+                            <li>Go to the <a href="login.html">Login page</a></li>
+                            <li>Click "Forgot Password?" link</li>
+                            <li>Enter your registered email address</li>
+                            <li>Check your email for reset instructions</li>
+                            <li>Follow the link to create a new password</li>
+                        </ol>
+                        <p>If you don't receive the email within 5 minutes, check your spam folder or contact support.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 12 - Account -->
+            <div class="faq-item" data-category="account" data-search="delete account cancel">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <h3>How do I delete my account?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>To delete your account:</p>
+                        <ol style="margin-left: 20px; margin-bottom: 20px;">
+                            <li>Log in to your account</li>
+                            <li>Go to Profile Settings</li>
+                            <li>Scroll to "Danger Zone" section</li>
+                            <li>Click "Delete Account"</li>
+                            <li>Confirm your decision</li>
+                        </ol>
+                        <p><strong>Note:</strong> This action is irreversible. All your data will be permanently deleted within 30 days.</p>
+                        <p>For assistance, contact an admin:</p>
+                        <div class="contact-info">
+                            <div class="contact-item" onclick="window.location.href='tel:+254703475452'">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>Brian: +254 703 475452</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BILLING CATEGORY -->
+            <div class="faq-category" data-category="billing">
+                <h2><i class="fas fa-credit-card"></i> Billing & Pricing</h2>
+            </div>
+            
+            <!-- FAQ Item 13 - Billing -->
+            <div class="faq-item" data-category="billing" data-search="pricing cost plans subscription">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-tag"></i>
+                        </div>
+                        <h3>How much does AquaPoa cost?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>We offer flexible pricing plans to suit different needs:</p>
+                        <ul>
+                            <li><i class="fas fa-home"></i> <strong>Basic (Residential):</strong> $29/month - Single pool monitoring</li>
+                            <li><i class="fas fa-building"></i> <strong>Professional (Commercial):</strong> $99/month - Multiple cameras, advanced analytics</li>
+                            <li><i class="fas fa-city"></i> <strong>Enterprise (Large Facilities):</strong> Custom pricing - Full integration, dedicated support</li>
+                        </ul>
+                        <p>All plans include:</p>
+                        <ul>
+                            <li>24/7 AI monitoring</li>
+                            <li>Real-time alerts</li>
+                            <li>Water quality tracking</li>
+                            <li>Weather integration</li>
+                            <li>Mobile app access</li>
+                        </ul>
+                        <p>Contact our sales team for a custom quote.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 14 - Billing -->
+            <div class="faq-item" data-category="billing" data-search="payment methods accepted">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>What payment methods do you accept?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>We accept multiple payment methods:</p>
+                        <ul>
+                            <li><i class="fab fa-cc-visa"></i> Visa</li>
+                            <li><i class="fab fa-cc-mastercard"></i> Mastercard</li>
+                            <li><i class="fab fa-cc-amex"></i> American Express</li>
+                            <li><i class="fas fa-mobile-alt"></i> M-Pesa (Kenya)</li>
+                            <li><i class="fab fa-paypal"></i> PayPal</li>
+                            <li><i class="fas fa-university"></i> Bank Transfer</li>
+                        </ul>
+                        <p>All payments are processed securely through encrypted channels.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 15 - Billing -->
+            <div class="faq-item" data-category="billing" data-search="refund cancel subscription">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <div class="faq-question-left">
+                        <div class="faq-icon">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <h3>What is your refund policy?</h3>
+                    </div>
+                    <div class="faq-toggle">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>We want you to be completely satisfied with AquaPoa:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> <strong>30-Day Money-Back Guarantee:</strong> Full refund if you're not satisfied</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> <strong>Cancel Anytime:</strong> No long-term contracts</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--success-color);"></i> <strong>Prorated Refunds:</strong> For unused portions of annual plans</li>
+                        </ul>
+                        <p>To request a refund, contact our billing department at billing@aquapoa.com or call:</p>
+                        <div class="contact-info">
+                            <div class="contact-item" onclick="window.location.href='tel:+254703475452'">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>Brian: +254 703 475452</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- No Results Message (Hidden by default) -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>No questions found</h3>
+            <p>Try different keywords or browse categories above</p>
+            <button class="clear-search" onclick="clearSearch()">Clear Search</button>
+        </div>
+    </section>
+
+    <!-- STILL HAVE QUESTIONS -->
+    <section class="still-questions">
+        <div class="questions-card" data-aos="zoom-in">
+            <h2>Still Have Questions?</h2>
+            <p>Can't find what you're looking for? Our team is here to help 24/7.</p>
+            <div class="questions-buttons">
+                <a href="contact.html" class="questions-btn questions-btn-light">
+                    <i class="fas fa-envelope"></i> Contact Us
+                </a>
+                <a href="#" class="questions-btn questions-btn-outline" onclick="openChatbot()">
+                    <i class="fas fa-robot"></i> Ask Aqua AI
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+            <div class="notification-dot"></div>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <img src="images/Aqua-logo1.png" alt="Aqua AI" onerror="this.src='https://via.placeholder.com/45x45?text=AI'">
+                <h3>Aqua AI</h3>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        🌊 Hi! I'm Aqua AI. Ask me anything about AquaPoa!
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Type your question...">
+                <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <div class="chatbot-suggestions">
+                <span class="suggestion-chip">How does it work?</span>
+                <span class="suggestion-chip">Drowning detection</span>
+                <span class="suggestion-chip">Admin contacts</span>
+                <span class="suggestion-chip">Water quality</span>
+                <span class="suggestion-chip">Pricing</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system protecting swimmers with advanced technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="educational.html"><i class="fas fa-chevron-right"></i> Education</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        if (bubblesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDelay = Math.random() * 8 + 's';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Theme dropdown toggle
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+        
+        if (themeBtn && themeDropdown) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeDropdown.style.opacity = '1';
+                themeDropdown.style.visibility = 'visible';
+                themeDropdown.style.transform = 'translateY(0)';
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                    themeDropdown.style.opacity = '0';
+                    themeDropdown.style.visibility = 'hidden';
+                    themeDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+        }
+
+        // FAQ Functions
+        window.toggleFAQ = function(element) {
+            const faqItem = element.closest('.faq-item');
+            faqItem.classList.toggle('open');
+        };
+
+        window.openQuestion = function(id) {
+            // Find and open specific question
+            const items = document.querySelectorAll('.faq-item');
+            items.forEach(item => {
+                const question = item.querySelector('h3').textContent.toLowerCase();
+                if (question.includes(id.replace('-', ' '))) {
+                    item.classList.add('open');
+                    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        };
+
+        // Category Filter
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const faqItems = document.querySelectorAll('.faq-item');
+        const faqCategories = document.querySelectorAll('.faq-category');
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const category = tab.dataset.category;
+
+                // Show/hide items based on category
+                if (category === 'all') {
+                    faqItems.forEach(item => item.style.display = 'block');
+                    faqCategories.forEach(cat => cat.style.display = 'block');
+                } else {
+                    faqItems.forEach(item => {
+                        if (item.dataset.category === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+
+                    faqCategories.forEach(cat => {
+                        if (cat.dataset.category === category) {
+                            cat.style.display = 'block';
+                        } else {
+                            cat.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('faqSearch');
+        const clearSearch = document.getElementById('clearSearch');
+        const searchResults = document.getElementById('searchResults');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            
+            if (searchTerm.length > 0) {
+                clearSearch.style.display = 'block';
+                
+                let matchCount = 0;
+                const searchTerms = searchTerm.split(' ');
+
+                faqItems.forEach(item => {
+                    const searchData = item.dataset.search || '';
+                    const question = item.querySelector('h3').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer-content').textContent.toLowerCase();
+                    
+                    let matches = false;
+                    searchTerms.forEach(term => {
+                        if (searchData.includes(term) || question.includes(term) || answer.includes(term)) {
+                            matches = true;
+                        }
+                    });
+
+                    if (matches) {
+                        item.style.display = 'block';
+                        matchCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Show/hide categories based on visible items
+                faqCategories.forEach(cat => {
+                    const hasVisibleItems = Array.from(faqItems).some(item => 
+                        item.dataset.category === cat.dataset.category && 
+                        item.style.display === 'block'
+                    );
+                    cat.style.display = hasVisibleItems ? 'block' : 'none';
+                });
+
+                searchResults.textContent = `Found ${matchCount} results`;
+                searchResults.style.display = 'block';
+
+                // Show no results message if no matches
+                if (matchCount === 0) {
+                    noResults.style.display = 'block';
+                    document.querySelector('.faq-grid').style.display = 'none';
+                } else {
+                    noResults.style.display = 'none';
+                    document.querySelector('.faq-grid').style.display = 'grid';
+                }
+
+            } else {
+                clearSearch.style.display = 'none';
+                searchResults.style.display = 'none';
+                noResults.style.display = 'none';
+                document.querySelector('.faq-grid').style.display = 'grid';
+                
+                // Reset to active category
+                const activeTab = document.querySelector('.category-tab.active');
+                if (activeTab) {
+                    activeTab.click();
+                } else {
+                    // Show all
+                    faqItems.forEach(item => item.style.display = 'block');
+                    faqCategories.forEach(cat => cat.style.display = 'block');
+                }
+            }
+        });
+
+        clearSearch.addEventListener('click', function() {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+        });
+
+        // Open chatbot
+        window.openChatbot = function() {
+            document.getElementById('chatbotBtn').click();
+        };
+    </script>
+</body>
+</html>

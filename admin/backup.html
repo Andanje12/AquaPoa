@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backup Management - AquaPoa Admin</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Admin Backup Specific Styles */
+        .admin-body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+        }
+
+        .admin-nav {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .admin-nav-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .admin-logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .admin-logo small {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-notifications {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .admin-notifications i {
+            font-size: 1.3rem;
+            color: var(--text-color);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 5px 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .admin-profile:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .admin-profile img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+        }
+
+        .admin-profile span {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        /* Admin Container */
+        .admin-container {
+            max-width: 1600px;
+            margin: 30px auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        /* Admin Sidebar */
+        .admin-sidebar {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px 20px;
+            height: fit-content;
+        }
+
+        .admin-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .admin-menu li {
+            margin-bottom: 10px;
+        }
+
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-radius: 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .admin-menu a i {
+            width: 20px;
+        }
+
+        .admin-menu .logout {
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        .admin-menu .logout a {
+            color: var(--danger-color);
+        }
+
+        .admin-menu .logout a:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Admin Main Content */
+        .admin-main {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+
+        .page-header h1 i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .backup-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-color);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        /* Storage Stats */
+        .storage-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .storage-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .storage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .storage-header i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .storage-header span {
+            font-size: 0.9rem;
+            padding: 5px 12px;
+            border-radius: 50px;
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .storage-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .storage-label {
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .storage-bar {
+            margin-top: 15px;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .storage-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+            width: 68%;
+        }
+
+        /* Backup Schedule */
+        .schedule-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .schedule-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .schedule-header h2 {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .schedule-item {
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 15px;
+        }
+
+        .schedule-item h3 {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .schedule-time {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .schedule-desc {
+            color: var(--text-color);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .schedule-toggle {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255,255,255,0.2);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Backups Table */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        .backups-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .backups-table th {
+            text-align: left;
+            padding: 15px;
+            color: var(--text-color);
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .backups-table td {
+            padding: 15px;
+            color: var(--text-color);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .backups-table tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .backup-status {
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .backup-status.success {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .backup-status.running {
+            background: rgba(243, 156, 18, 0.2);
+            color: #f39c12;
+        }
+
+        .backup-status.failed {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .table-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .table-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .table-btn.download:hover { background: #3498db; color: white; }
+        .table-btn.restore:hover { background: #2ecc71; color: white; }
+        .table-btn.delete:hover { background: #e74c3c; color: white; }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+            .admin-sidebar {
+                display: none;
+            }
+            .storage-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .storage-stats {
+                grid-template-columns: 1fr;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body class="admin-body" data-theme="ocean">
+    <!-- Admin Navigation -->
+    <nav class="admin-nav">
+        <div class="admin-nav-content">
+            <div class="admin-logo">
+                <img src="../images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa <small>Admin</small></span>
+            </div>
+            
+            <div class="admin-user">
+                <div class="admin-notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                
+                <div class="admin-profile" onclick="location.href='profile.html'">
+                    <img src="../images/profile/brian.jpg" alt="Admin" onerror="this.src='https://ui-avatars.com/api/?name=Brian+Kipngeno&background=4ecdc4&color=fff&size=35'">
+                    <span>Brian Kipngeno</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <ul class="admin-menu">
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="users.html"><i class="fas fa-users"></i> User Management</a></li>
+                <li><a href="alerts.html"><i class="fas fa-bell"></i> Alerts</a></li>
+                <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+                <li><a href="logs.html"><i class="fas fa-history"></i> System Logs</a></li>
+                <li><a href="backup.html" class="active"><i class="fas fa-database"></i> Backup</a></li>
+                <li class="logout"><a href="../login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1><i class="fas fa-database"></i> Backup Management</h1>
+                <div class="backup-actions">
+                    <button class="action-btn secondary" onclick="configureBackup()">
+                        <i class="fas fa-cog"></i> Configure
+                    </button>
+                    <button class="action-btn primary" onclick="backupNow()">
+                        <i class="fas fa-play"></i> Backup Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Storage Stats -->
+            <div class="storage-stats">
+                <div class="storage-card">
+                    <div class="storage-header">
+                        <i class="fas fa-database"></i>
+                        <span>Used 68%</span>
+                    </div>
+                    <div class="storage-value">68.4 GB</div>
+                    <div class="storage-label">Used Space</div>
+                    <div class="storage-bar">
+                        <div class="storage-bar-fill" style="width: 68%"></div>
+                    </div>
+                </div>
+                
+                <div class="storage-card">
+                    <div class="storage-header">
+                        <i class="fas fa-cloud"></i>
+                        <span>Free 32%</span>
+                    </div>
+                    <div class="storage-value">32.1 GB</div>
+                    <div class="storage-label">Free Space</div>
+                    <div class="storage-bar">
+                        <div class="storage-bar-fill" style="width: 32%"></div>
+                    </div>
+                </div>
+                
+                <div class="storage-card">
+                    <div class="storage-header">
+                        <i class="fas fa-history"></i>
+                        <span>Last Backup</span>
+                    </div>
+                    <div class="storage-value">2h ago</div>
+                    <div class="storage-label">2024-02-25 07:30</div>
+                    <div class="storage-bar">
+                        <div class="storage-bar-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup Schedule -->
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h2><i class="fas fa-clock"></i> Backup Schedule</h2>
+                    <button class="action-btn secondary" onclick="editSchedule()">
+                        <i class="fas fa-edit"></i> Edit Schedule
+                    </button>
+                </div>
+                
+                <div class="schedule-grid">
+                    <div class="schedule-item">
+                        <h3>Full Backup</h3>
+                        <div class="schedule-time">03:00</div>
+                        <div class="schedule-desc">Daily • Full system backup</div>
+                        <div class="schedule-toggle">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <span>Enabled</span>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-item">
+                        <h3>Database Backup</h3>
+                        <div class="schedule-time">06:00, 18:00</div>
+                        <div class="schedule-desc">Twice daily • Database only</div>
+                        <div class="schedule-toggle">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <span>Enabled</span>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-item">
+                        <h3>Incremental Backup</h3>
+                        <div class="schedule-time">Every 3h</div>
+                        <div class="schedule-desc">Incremental changes</div>
+                        <div class="schedule-toggle">
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                            <span>Disabled</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Backups -->
+            <h2 style="color: var(--text-color); margin-bottom: 20px;">Recent Backups</h2>
+            
+            <div class="table-responsive">
+                <table class="backups-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Size</th>
+                            <th>Status</th>
+                            <th>Location</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2024-02-25 07:30</td>
+                            <td>Full</td>
+                            <td>2.4 GB</td>
+                            <td><span class="backup-status success">Success</span></td>
+                            <td>Local + Cloud</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="table-btn download" onclick="downloadBackup(1)"><i class="fas fa-download"></i></button>
+                                    <button class="table-btn restore" onclick="restoreBackup(1)"><i class="fas fa-undo"></i></button>
+                                    <button class="table-btn delete" onclick="deleteBackup(1)"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2024-02-25 01:30</td>
+                            <td>Incremental</td>
+                            <td>156 MB</td>
+                            <td><span class="backup-status success">Success</span></td>
+                            <td>Local</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="table-btn download" onclick="downloadBackup(2)"><i class="fas fa-download"></i></button>
+                                    <button class="table-btn restore" onclick="restoreBackup(2)"><i class="fas fa-undo"></i></button>
+                                    <button class="table-btn delete" onclick="deleteBackup(2)"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2024-02-24 19:30</td>
+                            <td>Database</td>
+                            <td>892 MB</td>
+                            <td><span class="backup-status success">Success</span></td>
+                            <td>Cloud</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="table-btn download" onclick="downloadBackup(3)"><i class="fas fa-download"></i></button>
+                                    <button class="table-btn restore" onclick="restoreBackup(3)"><i class="fas fa-undo"></i></button>
+                                    <button class="table-btn delete" onclick="deleteBackup(3)"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2024-02-24 13:30</td>
+                            <td>Incremental</td>
+                            <td>234 MB</td>
+                            <td><span class="backup-status success">Success</span></td>
+                            <td>Local</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="table-btn download" onclick="downloadBackup(4)"><i class="fas fa-download"></i></button>
+                                    <button class="table-btn restore" onclick="restoreBackup(4)"><i class="fas fa-undo"></i></button>
+                                    <button class="table-btn delete" onclick="deleteBackup(4)"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2024-02-24 07:30</td>
+                            <td>Full</td>
+                            <td>2.4 GB</td>
+                            <td><span class="backup-status success">Success</span></td>
+                            <td>Local + Cloud</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="table-btn download" onclick="downloadBackup(5)"><i class="fas fa-download"></i></button>
+                                    <button class="table-btn restore" onclick="restoreBackup(5)"><i class="fas fa-undo"></i></button>
+                                    <button class="table-btn delete" onclick="deleteBackup(5)"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Backup actions
+        window.backupNow = function() {
+            if (confirm('Start a new backup now?')) {
+                alert('Backup started... (Demo)');
+            }
+        };
+
+        window.configureBackup = function() {
+            alert('Opening backup configuration... (Demo)');
+        };
+
+        window.editSchedule = function() {
+            alert('Editing backup schedule... (Demo)');
+        };
+
+        // Backup file actions
+        window.downloadBackup = function(id) {
+            alert(`Downloading backup ${id}... (Demo)`);
+        };
+
+        window.restoreBackup = function(id) {
+            if (confirm(`Restore backup ${id}? This may overwrite current data.`)) {
+                alert(`Restoring backup ${id}... (Demo)`);
+            }
+        };
+
+        window.deleteBackup = function(id) {
+            if (confirm(`Delete backup ${id}?`)) {
+                alert(`Backup ${id} deleted`);
+            }
+        };
+    </script>
+</body>
+</html>

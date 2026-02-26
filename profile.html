@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - AquaPoa AI Pool Safety</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Profile Page Specific Styles */
+        .profile-hero {
+            min-height: 30vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 20px 40px;
+            text-align: center;
+        }
+
+        .profile-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .profile-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 30px var(--shadow-color);
+        }
+
+        .profile-hero h1 span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Profile Container */
+        .profile-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px 80px;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+
+        /* Profile Sidebar */
+        .profile-sidebar {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .profile-avatar {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .avatar-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .avatar-upload {
+            position: absolute;
+            bottom: 30px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .avatar-upload:hover {
+            transform: translateX(50%) scale(1.1);
+        }
+
+        .avatar-upload i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .avatar-upload input {
+            display: none;
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            color: var(--text-color);
+        }
+
+        .profile-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .profile-menu li {
+            margin-bottom: 10px;
+        }
+
+        .profile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            border-radius: 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .profile-menu a:hover,
+        .profile-menu a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .profile-menu a i {
+            width: 20px;
+        }
+
+        /* Profile Content */
+        .profile-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 40px;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .content-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .content-header h2 i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .edit-btn {
+            padding: 10px 25px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        /* Profile Form */
+        .profile-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .form-group label i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--shadow-color);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .form-group input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Notification Settings */
+        .settings-group {
+            margin-bottom: 30px;
+        }
+
+        .settings-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .setting-info h4 {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .setting-info p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            color: var(--text-color);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255,255,255,0.2);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Activity Timeline */
+        .activity-timeline {
+            margin-top: 30px;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .activity-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--text-color);
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 30px;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .danger-zone h3 {
+            color: #e74c3c;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .danger-zone p {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .danger-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .danger-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .danger-btn.delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .danger-btn.deactivate {
+            background: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .danger-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Save Button */
+        .save-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 30px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            .profile-form {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-hero h1 { font-size: 2.5rem; }
+            .content-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            .danger-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="educational.html">Education</a>
+                <a href="live-demo.html">Live Demo</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean">
+                            <span class="color-dot" style="background: #4ecdc4;"></span>
+                            Ocean
+                        </div>
+                        <div class="theme-option" data-theme="space">
+                            <span class="color-dot" style="background: #9b87f5;"></span>
+                            Space
+                        </div>
+                        <div class="theme-option" data-theme="desert">
+                            <span class="color-dot" style="background: #f4a261;"></span>
+                            Desert
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <span class="color-dot" style="background: #81c784;"></span>
+                            Forest
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <span class="color-dot" style="background: #ff9f4a;"></span>
+                            Sunset
+                        </div>
+                        <div class="theme-option" data-theme="arctic">
+                            <span class="color-dot" style="background: #76c7f0;"></span>
+                            Arctic
+                        </div>
+                        <div class="theme-option" data-theme="lavender">
+                            <span class="color-dot" style="background: #b19cd9;"></span>
+                            Lavender
+                        </div>
+                        <div class="theme-option" data-theme="midnight">
+                            <span class="color-dot" style="background: #7b2cbf;"></span>
+                            Midnight
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="profile-hero">
+        <div class="waves"></div>
+        <div class="waves waves-2"></div>
+        
+        <div class="profile-hero-content" data-aos="fade-up">
+            <h1>My <span>Profile</span></h1>
+            <p>Manage your account settings and preferences</p>
+        </div>
+    </section>
+
+    <!-- PROFILE SECTION -->
+    <div class="profile-container">
+        <!-- Sidebar -->
+        <div class="profile-sidebar" data-aos="fade-right">
+            <div class="profile-avatar">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=4ecdc4&color=fff&size=150" alt="Profile" class="avatar-image" id="profileAvatar">
+                <div class="avatar-upload" onclick="document.getElementById('avatarInput').click()">
+                    <i class="fas fa-camera"></i>
+                    <input type="file" id="avatarInput" accept="image/*" onchange="updateAvatar(this)">
+                </div>
+            </div>
+            
+            <div class="profile-name" id="profileName">John Doe</div>
+            <div class="profile-role" id="profileRole">Regular User</div>
+            
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Reports</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Alerts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Years</div>
+                </div>
+            </div>
+            
+            <ul class="profile-menu">
+                <li><a href="#" class="active" onclick="switchTab('personal')"><i class="fas fa-user"></i> Personal Info</a></li>
+                <li><a href="#" onclick="switchTab('security')"><i class="fas fa-lock"></i> Security</a></li>
+                <li><a href="#" onclick="switchTab('notifications')"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="#" onclick="switchTab('activity')"><i class="fas fa-history"></i> Activity Log</a></li>
+                <li><a href="#" onclick="switchTab('preferences')"><i class="fas fa-palette"></i> Preferences</a></li>
+                <li><a href="#" onclick="switchTab('danger')"><i class="fas fa-exclamation-triangle"></i> Danger Zone</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="profile-content" data-aos="fade-left">
+            <!-- Personal Info Tab -->
+            <div id="personal-tab">
+                <div class="content-header">
+                    <h2><i class="fas fa-user-circle"></i> Personal Information</h2>
+                    <button class="edit-btn" onclick="toggleEdit()">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+                
+                <form class="profile-form" id="personalForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="fullName" value="John Doe" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" value="john.doe@example.com" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="phone" value="+254 712 345 678" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Date of Birth</label>
+                        <input type="date" id="dob" value="1990-01-01" disabled>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-map-marker-alt"></i> Address</label>
+                        <input type="text" id="address" value="123 Poolside Avenue, Nairobi" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-city"></i> City</label>
+                        <input type="text" id="city" value="Nairobi" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-flag"></i> Country</label>
+                        <input type="text" id="country" value="Kenya" disabled>
+                    </div>
+                    
+                    <button type="button" class="save-btn" id="savePersonalBtn" style="display: none;" onclick="savePersonalInfo()">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Security Tab (Hidden by default) -->
+            <div id="security-tab" style="display: none;">
+                <div class="content-header">
+                    <h2><i class="fas fa-lock"></i> Security Settings</h2>
+                </div>
+                
+                <form class="profile-form">
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-key"></i> Current Password</label>
+                        <input type="password" placeholder="Enter current password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> New Password</label>
+                        <input type="password" placeholder="Enter new password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-check-circle"></i> Confirm Password</label>
+                        <input type="password" placeholder="Confirm new password">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-shield-alt"></i> Two-Factor Authentication</label>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Enable 2FA</h4>
+                                <p>Add an extra layer of security to your account</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="twoFactor">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="save-btn" onclick="updatePassword()">
+                        <i class="fas fa-save"></i> Update Password
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Notifications Tab (Hidden by default) -->
+            <div id="notifications-tab" style="display: none;">
+                <div class="content-header">
+                    <h2><i class="fas fa-bell"></i> Notification Settings</h2>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Email Notifications</div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Security Alerts</h4>
+                            <p>Get notified about security events and login attempts</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Water Quality Alerts</h4>
+                            <p>Receive alerts when water parameters change</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Weekly Reports</h4>
+                            <p>Get weekly summaries of pool activity</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">SMS Notifications</div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Emergency Alerts</h4>
+                            <p>Receive SMS for high-priority emergencies</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Daily Updates</h4>
+                            <p>Daily water quality summary via SMS</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Push Notifications</div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Browser Notifications</h4>
+                            <p>Get real-time alerts in your browser</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Mobile App</h4>
+                            <p>Push notifications to your mobile device</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="save-btn" onclick="saveNotifications()">
+                    <i class="fas fa-save"></i> Save Preferences
+                </button>
+            </div>
+            
+            <!-- Activity Log Tab (Hidden by default) -->
+            <div id="activity-tab" style="display: none;">
+                <div class="content-header">
+                    <h2><i class="fas fa-history"></i> Activity Log</h2>
+                </div>
+                
+                <div class="activity-timeline">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-title">Logged in</div>
+                            <div class="activity-time">Today at 09:30 AM</div>
+                            <div class="activity-desc">IP: 192.168.1.100 • Nairobi, Kenya</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-title">Report submitted</div>
+                            <div class="activity-time">Yesterday at 04:15 PM</div>
+                            <div class="activity-desc">Issue #1234 - Water quality concern</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-title">Alert acknowledged</div>
+                            <div class="activity-time">Yesterday at 02:30 PM</div>
+                            <div class="activity-desc">Drowning alert - False alarm</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-title">Settings updated</div>
+                            <div class="activity-time">2 days ago at 11:20 AM</div>
+                            <div class="activity-desc">Notification preferences changed</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-title">Password changed</div>
+                            <div class="activity-time">1 week ago</div>
+                            <div class="activity-desc">Security update completed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="save-btn" onclick="loadMoreActivity()">
+                    <i class="fas fa-sync-alt"></i> Load More
+                </button>
+            </div>
+            
+            <!-- Preferences Tab (Hidden by default) -->
+            <div id="preferences-tab" style="display: none;">
+                <div class="content-header">
+                    <h2><i class="fas fa-palette"></i> Preferences</h2>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Theme Preferences</div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Default Theme</h4>
+                            <p>Choose your preferred color theme</p>
+                        </div>
+                        <select id="themePreference" style="width: 150px; padding: 8px; border-radius: 10px;" onchange="updateThemePreference()">
+                            <option value="ocean">Ocean</option>
+                            <option value="space">Space</option>
+                            <option value="desert">Desert</option>
+                            <option value="forest">Forest</option>
+                            <option value="sunset">Sunset</option>
+                            <option value="arctic">Arctic</option>
+                            <option value="lavender">Lavender</option>
+                            <option value="midnight">Midnight</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Dark Mode</h4>
+                            <p>Automatically switch to dark theme</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="darkMode">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Language & Region</div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Language</h4>
+                            <p>Select your preferred language</p>
+                        </div>
+                        <select style="width: 150px; padding: 8px; border-radius: 10px;">
+                            <option>English</option>
+                            <option>Swahili</option>
+                            <option>French</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Time Zone</h4>
+                            <p>Set your local time zone</p>
+                        </div>
+                        <select style="width: 200px; padding: 8px; border-radius: 10px;">
+                            <option>East Africa Time (EAT)</option>
+                            <option>UTC+3</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Dashboard Preferences</div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Default Dashboard</h4>
+                            <p>Choose your default landing page</p>
+                        </div>
+                        <select style="width: 150px; padding: 8px; border-radius: 10px;">
+                            <option>Overview</option>
+                            <option>Water Quality</option>
+                            <option>Alerts</option>
+                            <option>Analytics</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Refresh Rate</h4>
+                            <p>How often to update live data</p>
+                        </div>
+                        <select style="width: 150px; padding: 8px; border-radius: 10px;">
+                            <option>Real-time</option>
+                            <option>Every 5 seconds</option>
+                            <option>Every 30 seconds</option>
+                            <option>Every minute</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="save-btn" onclick="savePreferences()">
+                    <i class="fas fa-save"></i> Save Preferences
+                </button>
+            </div>
+            
+            <!-- Danger Zone Tab (Hidden by default) -->
+            <div id="danger-tab" style="display: none;">
+                <div class="content-header">
+                    <h2><i class="fas fa-exclamation-triangle" style="color: #e74c3c;"></i> Danger Zone</h2>
+                </div>
+                
+                <div class="danger-zone">
+                    <h3>Delete Account</h3>
+                    <p>Once you delete your account, there is no going back. Please be certain.</p>
+                    <div class="danger-buttons">
+                        <button class="danger-btn deactivate" onclick="deactivateAccount()">
+                            <i class="fas fa-pause-circle"></i> Deactivate Account
+                        </button>
+                        <button class="danger-btn delete" onclick="deleteAccount()">
+                            <i class="fas fa-trash-alt"></i> Delete Account Permanently
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="danger-zone" style="margin-top: 20px;">
+                    <h3>Data Management</h3>
+                    <p>Download your data or clear your activity history</p>
+                    <div class="danger-buttons">
+                        <button class="danger-btn" style="background: var(--primary-color);" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export My Data
+                        </button>
+                        <button class="danger-btn" style="background: #e67e22;" onclick="clearHistory()">
+                            <i class="fas fa-broom"></i> Clear Activity History
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+            <div class="notification-dot"></div>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <img src="images/Aqua-logo1.png" alt="Aqua AI" onerror="this.src='https://via.placeholder.com/45x45?text=AI'">
+                <h3>Aqua AI</h3>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        👋 Hi! Need help with your profile settings? I can guide you through any changes.
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask about profile settings...">
+                <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system protecting swimmers with advanced technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="educational.html"><i class="fas fa-chevron-right"></i> Education</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        if (bubblesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDelay = Math.random() * 8 + 's';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Theme dropdown
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+        
+        if (themeBtn && themeDropdown) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeDropdown.style.opacity = '1';
+                themeDropdown.style.visibility = 'visible';
+                themeDropdown.style.transform = 'translateY(0)';
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                    themeDropdown.style.opacity = '0';
+                    themeDropdown.style.visibility = 'hidden';
+                    themeDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+        }
+
+        // Tab switching
+        window.switchTab = function(tabName) {
+            // Hide all tabs
+            document.getElementById('personal-tab').style.display = 'none';
+            document.getElementById('security-tab').style.display = 'none';
+            document.getElementById('notifications-tab').style.display = 'none';
+            document.getElementById('activity-tab').style.display = 'none';
+            document.getElementById('preferences-tab').style.display = 'none';
+            document.getElementById('danger-tab').style.display = 'none';
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').style.display = 'block';
+            
+            // Update active menu
+            document.querySelectorAll('.profile-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.closest('a').classList.add('active');
+        };
+
+        // Edit mode
+        window.toggleEdit = function() {
+            const inputs = document.querySelectorAll('#personalForm input');
+            inputs.forEach(input => input.disabled = !input.disabled);
+            document.getElementById('savePersonalBtn').style.display = 
+                document.getElementById('savePersonalBtn').style.display === 'none' ? 'block' : 'none';
+        };
+
+        // Save personal info
+        window.savePersonalInfo = function() {
+            showNotification('Profile updated successfully!', 'success');
+            toggleEdit();
+        };
+
+        // Update password
+        window.updatePassword = function() {
+            showNotification('Password updated successfully!', 'success');
+        };
+
+        // Save notifications
+        window.saveNotifications = function() {
+            showNotification('Notification preferences saved!', 'success');
+        };
+
+        // Save preferences
+        window.savePreferences = function() {
+            const theme = document.getElementById('themePreference').value;
+            if (window.themeManager) {
+                window.themeManager.applyTheme(theme);
+            }
+            showNotification('Preferences saved!', 'success');
+        };
+
+        // Update theme preference
+        window.updateThemePreference = function() {
+            const theme = document.getElementById('themePreference').value;
+            if (window.themeManager) {
+                window.themeManager.applyTheme(theme);
+            }
+        };
+
+        // Update avatar
+        window.updateAvatar = function(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profileAvatar').src = e.target.result;
+                    showNotification('Profile picture updated!', 'success');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        };
+
+        // Load more activity
+        window.loadMoreActivity = function() {
+            showNotification('Loading more activity...', 'info');
+        };
+
+        // Danger zone actions
+        window.deactivateAccount = function() {
+            if (confirm('Are you sure you want to deactivate your account? You can reactivate anytime.')) {
+                showNotification('Account deactivated', 'warning');
+            }
+        };
+
+        window.deleteAccount = function() {
+            if (confirm('WARNING: This will permanently delete your account and all data. Are you absolutely sure?')) {
+                showNotification('Account deleted', 'error');
+            }
+        };
+
+        window.exportData = function() {
+            showNotification('Your data export has been prepared. Downloading...', 'success');
+        };
+
+        window.clearHistory = function() {
+            if (confirm('Clear all activity history?')) {
+                showNotification('Activity history cleared', 'info');
+            }
+        };
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Chatbot
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendMessage');
+
+        chatbotBtn.addEventListener('click', () => chatbotWindow.classList.toggle('active'));
+        closeChat.addEventListener('click', () => chatbotWindow.classList.remove('active'));
+
+        sendBtn.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addChatMessage(message, 'user');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                let response = '';
+                const lowerMsg = message.toLowerCase();
+
+                if (lowerMsg.includes('change password')) {
+                    response = "To change your password, go to the Security tab and enter your current and new password.";
+                } else if (lowerMsg.includes('notification')) {
+                    response = "You can manage your notification preferences in the Notifications tab.";
+                } else if (lowerMsg.includes('delete')) {
+                    response = "Account deletion can be done in the Danger Zone tab. Please be careful - this action is irreversible!";
+                } else if (lowerMsg.includes('theme')) {
+                    response = "You can change your theme in the Preferences tab. We have 8 beautiful themes!";
+                } else {
+                    response = "I can help you with profile settings. You can manage your personal info, security, notifications, and more. What would you like to know?";
+                }
+
+                addChatMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function addChatMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `
+                <div class="message-content">${text}</div>
+                <span class="message-time">${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    </script>
+</body>
+</html>

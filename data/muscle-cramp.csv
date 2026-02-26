@@ -1,0 +1,11 @@
+timestamp,swimmer_id,cramp_location,duration,assistance,severity
+2024-01-15 08:45,S001,leg,30,self,low
+2024-01-15 09:30,S002,arm,45,self,low
+2024-01-15 10:15,S003,leg,60,lifeguard,medium
+2024-01-15 11:20,S004,foot,25,self,low
+2024-01-15 12:30,S005,leg,90,lifeguard,high
+2024-01-15 13:45,S006,arm,35,self,low
+2024-01-15 14:50,S007,leg,50,lifeguard,medium
+2024-01-15 15:25,S008,foot,20,self,low
+2024-01-15 16:40,S009,leg,70,lifeguard,medium
+2024-01-15 17:55,S010,arm,40,self,low

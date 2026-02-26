@@ -1,0 +1,25 @@
+timestamp,pH_value,temperature,status,location
+2024-01-15 00:00,7.2,26.5,normal,Main Pool
+2024-01-15 01:00,7.3,26.2,normal,Main Pool
+2024-01-15 02:00,7.2,26.0,normal,Main Pool
+2024-01-15 03:00,7.1,25.8,normal,Main Pool
+2024-01-15 04:00,7.2,25.7,normal,Main Pool
+2024-01-15 05:00,7.3,25.9,normal,Main Pool
+2024-01-15 06:00,7.4,26.5,normal,Main Pool
+2024-01-15 07:00,7.5,27.2,normal,Main Pool
+2024-01-15 08:00,7.6,28.0,normal,Main Pool
+2024-01-15 09:00,7.7,28.5,normal,Main Pool
+2024-01-15 10:00,7.8,29.1,normal,Main Pool
+2024-01-15 11:00,7.9,29.8,normal,Main Pool
+2024-01-15 12:00,8.0,30.2,warning,Main Pool
+2024-01-15 13:00,8.1,30.5,warning,Main Pool
+2024-01-15 14:00,8.2,30.8,warning,Main Pool
+2024-01-15 15:00,8.1,30.6,warning,Main Pool
+2024-01-15 16:00,8.0,30.1,warning,Main Pool
+2024-01-15 17:00,7.8,29.5,normal,Main Pool
+2024-01-15 18:00,7.6,28.8,normal,Main Pool
+2024-01-15 19:00,7.5,28.2,normal,Main Pool
+2024-01-15 20:00,7.4,27.8,normal,Main Pool
+2024-01-15 21:00,7.3,27.2,normal,Main Pool
+2024-01-15 22:00,7.2,26.8,normal,Main Pool
+2024-01-15 23:00,7.2,26.4,normal,Main Pool

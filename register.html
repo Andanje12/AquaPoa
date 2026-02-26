@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AquaPoa AI Pool Safety</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Register Page Specific Styles */
+        .register-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 20px;
+        }
+
+        .register-container {
+            max-width: 550px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        /* Welcome Badge */
+        .welcome-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            animation: pulse-welcome 2s infinite;
+        }
+
+        @keyframes pulse-welcome {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .welcome-badge i {
+            font-size: 1rem;
+        }
+
+        /* Register Card */
+        .register-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .register-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 3px solid var(--primary-color);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .register-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .register-header p {
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Progress Bar */
+        .register-progress {
+            margin-bottom: 30px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 5px;
+            font-weight: 600;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .step.active .step-number {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.8rem;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .step.active .step-label {
+            color: var(--primary-color);
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        /* Register Form */
+        .register-form {
+            margin-bottom: 30px;
+        }
+
+        .form-step {
+            display: block;
+        }
+
+        .form-step.hidden {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .form-group label i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper select {
+            cursor: pointer;
+            appearance: none;
+        }
+
+        .input-wrapper select option {
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--shadow-color);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .input-wrapper .toggle-password {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-color);
+            opacity: 0.5;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper .toggle-password:hover {
+            opacity: 1;
+        }
+
+        /* Password Strength */
+        .password-strength {
+            margin-top: 10px;
+        }
+
+        .strength-bar {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+
+        .strength-segment {
+            height: 5px;
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .strength-segment.weak { background: #e74c3c; }
+        .strength-segment.medium { background: #f39c12; }
+        .strength-segment.strong { background: #2ecc71; }
+
+        .strength-text {
+            font-size: 0.8rem;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Form Row */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Terms Checkbox */
+        .terms-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .terms-checkbox label {
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .terms-checkbox a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        /* Form Navigation */
+        .form-navigation {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .nav-btn.prev {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+        }
+
+        .nav-btn.next,
+        .nav-btn.submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Social Register */
+        .social-register {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .social-register p {
+            color: var(--text-color);
+            opacity: 0.6;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .social-register p::before,
+        .social-register p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .social-register p::before {
+            left: 0;
+        }
+
+        .social-register p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+            transition: all 0.3s;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 30px;
+        }
+
+        .benefits-section h4 {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .benefit-item i {
+            color: var(--success-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 40px 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-navigation {
+                flex-direction: column;
+            }
+            
+            .progress-steps .step-label {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="educational.html">Education</a>
+                <a href="live-demo.html">Live Demo</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean">
+                            <span class="color-dot" style="background: #4ecdc4;"></span>
+                            Ocean
+                        </div>
+                        <div class="theme-option" data-theme="space">
+                            <span class="color-dot" style="background: #9b87f5;"></span>
+                            Space
+                        </div>
+                        <div class="theme-option" data-theme="desert">
+                            <span class="color-dot" style="background: #f4a261;"></span>
+                            Desert
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <span class="color-dot" style="background: #81c784;"></span>
+                            Forest
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <span class="color-dot" style="background: #ff9f4a;"></span>
+                            Sunset
+                        </div>
+                        <div class="theme-option" data-theme="arctic">
+                            <span class="color-dot" style="background: #76c7f0;"></span>
+                            Arctic
+                        </div>
+                        <div class="theme-option" data-theme="lavender">
+                            <span class="color-dot" style="background: #b19cd9;"></span>
+                            Lavender
+                        </div>
+                        <div class="theme-option" data-theme="midnight">
+                            <span class="color-dot" style="background: #7b2cbf;"></span>
+                            Midnight
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- REGISTER SECTION -->
+    <div class="register-page">
+        <div class="register-container" data-aos="fade-up">
+            <!-- Welcome Badge -->
+            <div class="welcome-badge">
+                <i class="fas fa-hand-wave"></i>
+                <span>Join AquaPoa Today</span>
+            </div>
+
+            <!-- Register Card -->
+            <div class="register-card">
+                <div class="register-header">
+                    <img src="images/Aqua-logo1.png" alt="AquaPoa" class="register-logo" onerror="this.src='https://via.placeholder.com/100x100?text=AP'">
+                    <h2>Create Account</h2>
+                    <p>Get started with AquaPoa in minutes</p>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="register-progress">
+                    <div class="progress-steps">
+                        <div class="step active" id="step1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Account</div>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Profile</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Preferences</div>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="step-number">4</div>
+                            <div class="step-label">Verify</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <form class="register-form" id="registerForm" onsubmit="handleRegister(event)">
+                    <!-- Step 1: Account Information -->
+                    <div class="form-step" id="step1-form">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Full Name *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email Address *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Phone Number</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="phone" placeholder="+254 700 000000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Profile Information -->
+                    <div class="form-step hidden" id="step2-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Date of Birth</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-calendar"></i>
+                                    <input type="date" id="dob">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-venus-mars"></i> Gender</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-venus-mars"></i>
+                                    <select id="gender">
+                                        <option value="">Select gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                        <option value="prefer-not">Prefer not to say</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" id="address" placeholder="Street address">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-city"></i> City</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-city"></i>
+                                    <input type="text" id="city" placeholder="City">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-flag"></i> Country</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-flag"></i>
+                                    <select id="country">
+                                        <option value="">Select country</option>
+                                        <option value="KE">Kenya</option>
+                                        <option value="UG">Uganda</option>
+                                        <option value="TZ">Tanzania</option>
+                                        <option value="RW">Rwanda</option>
+                                        <option value="ET">Ethiopia</option>
+                                        <option value="ZA">South Africa</option>
+                                        <option value="NG">Nigeria</option>
+                                        <option value="GH">Ghana</option>
+                                        <option value="US">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Preferences -->
+                    <div class="form-step hidden" id="step3-form">
+                        <div class="form-group">
+                            <label><i class="fas fa-palette"></i> Preferred Theme</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-palette"></i>
+                                <select id="theme">
+                                    <option value="ocean">Ocean (Default)</option>
+                                    <option value="space">Space</option>
+                                    <option value="desert">Desert</option>
+                                    <option value="forest">Forest</option>
+                                    <option value="sunset">Sunset</option>
+                                    <option value="arctic">Arctic</option>
+                                    <option value="lavender">Lavender</option>
+                                    <option value="midnight">Midnight</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-bell"></i> Notification Preferences</label>
+                            <div style="margin-left: 20px;">
+                                <div style="margin-bottom: 10px;">
+                                    <label style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" id="emailAlerts" checked>
+                                        <span>Email Alerts</span>
+                                    </label>
+                                </div>
+                                <div style="margin-bottom: 10px;">
+                                    <label style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" id="smsAlerts">
+                                        <span>SMS Alerts</span>
+                                    </label>
+                                </div>
+                                <div style="margin-bottom: 10px;">
+                                    <label style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="checkbox" id="pushAlerts" checked>
+                                        <span>Push Notifications</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-newspaper"></i> Newsletter</label>
+                            <div style="margin-left: 20px;">
+                                <label style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="newsletter">
+                                    <span>Send me updates and safety tips</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Verification -->
+                    <div class="form-step hidden" id="step4-form">
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" placeholder="Create a password" required onkeyup="checkPasswordStrength()">
+                                <i class="fas fa-eye toggle-password" onclick="togglePassword('password')"></i>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-segment" id="strength1"></div>
+                                    <div class="strength-segment" id="strength2"></div>
+                                    <div class="strength-segment" id="strength3"></div>
+                                </div>
+                                <div class="strength-text" id="strengthText">Enter a password</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-check-circle"></i> Confirm Password *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-check-circle"></i>
+                                <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                                <i class="fas fa-eye toggle-password" onclick="togglePassword('confirmPassword')"></i>
+                            </div>
+                            <div id="passwordMatch" style="font-size: 0.8rem; margin-top: 5px;"></div>
+                        </div>
+
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> *</label>
+                        </div>
+                    </div>
+
+                    <!-- Form Navigation -->
+                    <div class="form-navigation">
+                        <button type="button" class="nav-btn prev" id="prevBtn" onclick="prevStep()" disabled>
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" class="nav-btn next" id="nextBtn" onclick="nextStep()">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="submit" class="nav-btn submit" id="submitBtn" style="display: none;">
+                            <i class="fas fa-check-circle"></i> Create Account
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Social Register -->
+                <div class="social-register">
+                    <p>Or sign up with</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-microsoft"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-apple"></i></a>
+                    </div>
+                </div>
+
+                <!-- Login Link -->
+                <div class="login-link">
+                    Already have an account? <a href="login.html">Sign in</a>
+                </div>
+
+                <!-- Benefits Section -->
+                <div class="benefits-section">
+                    <h4><i class="fas fa-gem"></i> Why join AquaPoa?</h4>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time safety alerts</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Water quality monitoring</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Emergency notifications</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Educational resources</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 AI protection</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Community support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+            <div class="notification-dot"></div>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <img src="images/Aqua-logo1.png" alt="Aqua AI" onerror="this.src='https://via.placeholder.com/45x45?text=AI'">
+                <h3>Aqua AI</h3>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        👋 Welcome to AquaPoa! I can help you with registration. What would you like to know?
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask about registration...">
+                <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <div class="chatbot-suggestions">
+                <span class="suggestion-chip">How to register?</span>
+                <span class="suggestion-chip">Password requirements</span>
+                <span class="suggestion-chip">Benefits of joining</span>
+                <span class="suggestion-chip">Already have account?</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system protecting swimmers with advanced technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="educational.html"><i class="fas fa-chevron-right"></i> Education</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        if (bubblesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDelay = Math.random() * 8 + 's';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Theme dropdown
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+        
+        if (themeBtn && themeDropdown) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeDropdown.style.opacity = '1';
+                themeDropdown.style.visibility = 'visible';
+                themeDropdown.style.transform = 'translateY(0)';
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                    themeDropdown.style.opacity = '0';
+                    themeDropdown.style.visibility = 'hidden';
+                    themeDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+        }
+
+        // Multi-step form
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        window.nextStep = function() {
+            if (currentStep < totalSteps) {
+                // Validate current step
+                if (!validateStep(currentStep)) {
+                    return;
+                }
+                
+                // Hide current step
+                document.getElementById(`step${currentStep}-form`).classList.add('hidden');
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                document.getElementById(`step${currentStep}`).classList.add('completed');
+                
+                // Show next step
+                currentStep++;
+                document.getElementById(`step${currentStep}-form`).classList.remove('hidden');
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                
+                // Update buttons
+                document.getElementById('prevBtn').disabled = false;
+                
+                if (currentStep === totalSteps) {
+                    document.getElementById('nextBtn').style.display = 'none';
+                    document.getElementById('submitBtn').style.display = 'block';
+                }
+            }
+        };
+
+        window.prevStep = function() {
+            if (currentStep > 1) {
+                // Hide current step
+                document.getElementById(`step${currentStep}-form`).classList.add('hidden');
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                
+                // Show previous step
+                currentStep--;
+                document.getElementById(`step${currentStep}-form`).classList.remove('hidden');
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                document.getElementById(`step${currentStep}`).classList.remove('completed');
+                
+                // Update buttons
+                if (currentStep === 1) {
+                    document.getElementById('prevBtn').disabled = true;
+                }
+                
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+        };
+
+        function validateStep(step) {
+            switch(step) {
+                case 1:
+                    const name = document.getElementById('fullName').value;
+                    const email = document.getElementById('email').value;
+                    
+                    if (!name) {
+                        showNotification('Please enter your full name', 'warning');
+                        return false;
+                    }
+                    if (!email) {
+                        showNotification('Please enter your email', 'warning');
+                        return false;
+                    }
+                    if (!isValidEmail(email)) {
+                        showNotification('Please enter a valid email', 'warning');
+                        return false;
+                    }
+                    return true;
+                    
+                case 4:
+                    const password = document.getElementById('password').value;
+                    const confirm = document.getElementById('confirmPassword').value;
+                    const terms = document.getElementById('terms').checked;
+                    
+                    if (!password) {
+                        showNotification('Please enter a password', 'warning');
+                        return false;
+                    }
+                    if (password.length < 8) {
+                        showNotification('Password must be at least 8 characters', 'warning');
+                        return false;
+                    }
+                    if (password !== confirm) {
+                        showNotification('Passwords do not match', 'error');
+                        return false;
+                    }
+                    if (!terms) {
+                        showNotification('Please accept the terms and conditions', 'warning');
+                        return false;
+                    }
+                    return true;
+                    
+                default:
+                    return true;
+            }
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Password strength checker
+        window.checkPasswordStrength = function() {
+            const password = document.getElementById('password').value;
+            const strength1 = document.getElementById('strength1');
+            const strength2 = document.getElementById('strength2');
+            const strength3 = document.getElementById('strength3');
+            const strengthText = document.getElementById('strengthText');
+            
+            // Reset
+            strength1.className = 'strength-segment';
+            strength2.className = 'strength-segment';
+            strength3.className = 'strength-segment';
+            
+            if (!password) {
+                strengthText.textContent = 'Enter a password';
+                return;
+            }
+            
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+            
+            // Complexity checks
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            if (strength <= 2) {
+                strength1.classList.add('weak');
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#e74c3c';
+            } else if (strength <= 4) {
+                strength1.classList.add('medium');
+                strength2.classList.add('medium');
+                strengthText.textContent = 'Medium password';
+                strengthText.style.color = '#f39c12';
+            } else {
+                strength1.classList.add('strong');
+                strength2.classList.add('strong');
+                strength3.classList.add('strong');
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#2ecc71';
+            }
+        };
+
+        // Password toggle
+        window.togglePassword = function(fieldId) {
+            const field = document.getElementById(fieldId);
+            const icon = field.nextElementSibling;
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        };
+
+        // Password match checker
+        document.getElementById('confirmPassword').addEventListener('keyup', function() {
+            const password = document.getElementById('password').value;
+            const confirm = this.value;
+            const matchDiv = document.getElementById('passwordMatch');
+            
+            if (confirm && password !== confirm) {
+                matchDiv.textContent = '❌ Passwords do not match';
+                matchDiv.style.color = '#e74c3c';
+            } else if (confirm && password === confirm) {
+                matchDiv.textContent = '✅ Passwords match';
+                matchDiv.style.color = '#2ecc71';
+            } else {
+                matchDiv.textContent = '';
+            }
+        });
+
+        // Handle registration
+        window.handleRegister = function(event) {
+            event.preventDefault();
+            
+            // Validate final step
+            if (!validateStep(4)) {
+                return;
+            }
+            
+            // Get form data
+            const userData = {
+                name: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                dob: document.getElementById('dob').value,
+                gender: document.getElementById('gender').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                country: document.getElementById('country').value,
+                theme: document.getElementById('theme').value,
+                preferences: {
+                    emailAlerts: document.getElementById('emailAlerts').checked,
+                    smsAlerts: document.getElementById('smsAlerts').checked,
+                    pushAlerts: document.getElementById('pushAlerts').checked,
+                    newsletter: document.getElementById('newsletter').checked
+                },
+                password: document.getElementById('password').value,
+                registeredAt: new Date().toISOString()
+            };
+            
+            // Show success message
+            showNotification('✅ Account created successfully! Redirecting to login...', 'success');
+            
+            // In a real app, you'd send this to your backend
+            console.log('User registered:', userData);
+            
+            // Redirect to login after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        };
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Chatbot
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendMessage');
+
+        chatbotBtn.addEventListener('click', () => chatbotWindow.classList.toggle('active'));
+        closeChat.addEventListener('click', () => chatbotWindow.classList.remove('active'));
+
+        sendBtn.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addChatMessage(message, 'user');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                let response = '';
+                const lowerMsg = message.toLowerCase();
+
+                if (lowerMsg.includes('how to register') || lowerMsg.includes('sign up')) {
+                    response = "To register, just fill in your details in the 4-step form. You'll need to provide your name, email, and create a password.";
+                } else if (lowerMsg.includes('password')) {
+                    response = "Your password should be at least 8 characters long and include uppercase letters, numbers, and special characters for better security.";
+                } else if (lowerMsg.includes('benefit')) {
+                    response = "As a member, you'll get real-time safety alerts, water quality monitoring, emergency notifications, and access to educational resources!";
+                } else if (lowerMsg.includes('already have account')) {
+                    response = "If you already have an account, click the 'Sign in' link below the form to login.";
+                } else {
+                    response = "I can help you with registration! Ask me about:\n• How to register\n• Password requirements\n• Benefits of joining\n• Already have an account";
+                }
+
+                addChatMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function addChatMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `
+                <div class="message-content">${text}</div>
+                <span class="message-time">${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    </script>
+</body>
+</html>

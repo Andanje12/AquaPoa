@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture - AquaPoa AI Pool Safety</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Theme Variables */
+        :root {
+            --bg-gradient: linear-gradient(145deg, #0a2f44 0%, #1b4f6e 30%, #2c7da0 60%, #4ecdc4 100%);
+            --primary-color: #4ecdc4;
+            --secondary-color: #00a8ff;
+            --accent-color: #7fdbff;
+            --card-bg: rgba(78, 205, 196, 0.15);
+            --text-color: white;
+            --shadow-color: rgba(78, 205, 196, 0.3);
+            --navbar-bg: rgba(255,255,255,0.08);
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --success-color: #2ecc71;
+        }
+
+        [data-theme="space"] {
+            --bg-gradient: linear-gradient(145deg, #0b0b2b 0%, #1a1a4a 30%, #2d2d6e 60%, #4a4a9e 100%);
+            --primary-color: #9b87f5;
+            --secondary-color: #6b5ae8;
+            --card-bg: rgba(155, 135, 245, 0.15);
+            --text-color: white;
+            --shadow-color: rgba(155, 135, 245, 0.3);
+            --navbar-bg: rgba(155, 135, 245, 0.15);
+        }
+
+        [data-theme="desert"] {
+            --bg-gradient: linear-gradient(145deg, #d4a373 0%, #b5835a 30%, #9c6b43 60%, #7b4b2b 100%);
+            --primary-color: #f4a261;
+            --secondary-color: #e76f51;
+            --card-bg: rgba(244, 162, 97, 0.15);
+            --text-color: white;
+            --shadow-color: rgba(244, 162, 97, 0.3);
+            --navbar-bg: rgba(244, 162, 97, 0.15);
+        }
+
+        [data-theme="forest"] {
+            --bg-gradient: linear-gradient(145deg, #2d5a27 0%, #3b6e33 30%, #4a8240 60%, #5e9b4f 100%);
+            --primary-color: #81c784;
+            --secondary-color: #66bb6a;
+            --card-bg: rgba(129, 199, 132, 0.15);
+            --text-color: white;
+            --shadow-color: rgba(129, 199, 132, 0.3);
+            --navbar-bg: rgba(129, 199, 132, 0.15);
+        }
+
+        [data-theme="sunset"] {
+            --bg-gradient: linear-gradient(145deg, #ff6b6b 0%, #feca57 30%, #ff9f4a 60%, #ff6b6b 100%);
+            --primary-color: #ff9f4a;
+            --secondary-color: #ff6b6b;
+            --card-bg: rgba(255, 159, 74, 0.15);
+            --text-color: white;
+            --shadow-color: rgba(255, 159, 74, 0.3);
+            --navbar-bg: rgba(255, 159, 74, 0.15);
+        }
+
+        [data-theme="arctic"] {
+            --bg-gradient: linear-gradient(145deg, #a8e6cf 0%, #d4edf5 30%, #9fd9f2 60%, #76c7f0 100%);
+            --primary-color: #76c7f0;
+            --secondary-color: #54a0ff;
+            --card-bg: rgba(118, 199, 240, 0.15);
+            --text-color: #1e3c5c;
+            --shadow-color: rgba(118, 199, 240, 0.3);
+            --navbar-bg: rgba(118, 199, 240, 0.15);
+        }
+
+        [data-theme="lavender"] {
+            --bg-gradient: linear-gradient(145deg, #9b8bc6 0%, #b19cd9 30%, #c3aed6 60%, #d5b8ff 100%);
+            --primary-color: #b19cd9;
+            --secondary-color: #9b8bc6;
+            --card-bg: rgba(177, 156, 217, 0.15);
+            --text-color: white;
+            --shadow-color: rgba(177, 156, 217, 0.3);
+            --navbar-bg: rgba(177, 156, 217, 0.15);
+        }
+
+        [data-theme="midnight"] {
+            --bg-gradient: linear-gradient(145deg, #0f0f1a 0%, #1a1a2e 30%, #252542 60%, #2f2f55 100%);
+            --primary-color: #7b2cbf;
+            --secondary-color: #9d4edd;
+            --card-bg: rgba(123, 44, 191, 0.15);
+            --text-color: white;
+            --shadow-color: rgba(123, 44, 191, 0.3);
+            --navbar-bg: rgba(123, 44, 191, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            color: var(--text-color);
+            transition: background 0.5s ease;
+        }
+
+        /* Theme Background */
+        .theme-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: var(--bg-gradient);
+            overflow: hidden;
+            transition: background 0.5s ease;
+        }
+
+        .light-rays {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(45deg, transparent 0px, transparent 150px, rgba(255,255,255,0.02) 150px, rgba(255,255,255,0.02) 300px);
+            animation: lightMove 40s linear infinite;
+        }
+
+        @keyframes lightMove {
+            0% { transform: translate(0,0) rotate(0deg); }
+            100% { transform: translate(5%,5%) rotate(2deg); }
+        }
+
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(255,255,255,0.1));
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+            animation: bubbleFloat 15s ease-in infinite;
+        }
+
+        .bubble::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            width: 15%;
+            height: 15%;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+        }
+
+        @keyframes bubbleFloat {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1300px;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 70px;
+            padding: 12px 35px;
+            z-index: 1000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--shadow-color);
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-btn {
+            position: relative;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 2px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s;
+        }
+
+        .theme-btn i {
+            color: white;
+            font-size: 1.3rem;
+            transition: transform 0.5s;
+        }
+
+        .theme-btn:hover {
+            transform: rotate(180deg);
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+
+        .theme-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 220px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            z-index: 1001;
+        }
+
+        .theme-btn:hover + .theme-dropdown,
+        .theme-dropdown:hover {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .theme-option {
+            padding: 10px 15px;
+            margin: 5px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .theme-option:hover {
+            background: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .theme-option.active {
+            background: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .login-btn {
+            padding: 10px 28px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            white-space: nowrap;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+
+        /* Hero Section */
+        .arch-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 40px;
+            text-align: center;
+        }
+
+        .arch-hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .arch-hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 30px var(--shadow-color);
+        }
+
+        .arch-hero h1 span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .arch-hero p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 60px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 40px 0 30px;
+        }
+
+        /* Architecture Diagram */
+        .diagram-container {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+        }
+
+        .main-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .diagram-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .diagram-box {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            padding: 25px;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .diagram-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+            border-color: var(--secondary-color);
+        }
+
+        .diagram-box.large {
+            min-width: 300px;
+        }
+
+        .diagram-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .diagram-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .diagram-box p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .diagram-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(78, 205, 196, 0.2);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: var(--primary-color);
+            opacity: 0.5;
+        }
+
+        .arrow.vertical {
+            transform: rotate(90deg);
+        }
+
+        /* Flow Lines */
+        .flow-line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), transparent);
+            position: relative;
+        }
+
+        .flow-line::after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+            transition: all 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .card-content {
+            color: var(--text-color);
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .card-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .card-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-list li i {
+            color: var(--primary-color);
+        }
+
+        /* Tech Stack Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1300px;
+            margin: 40px auto;
+        }
+
+        .tech-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .tech-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .tech-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .tech-item p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Data Flow Steps */
+        .flow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+
+        .step-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .step-arrow {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            opacity: 0.5;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .feature-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        /* Timeline */
+        .pipeline-timeline {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .pipeline-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .pipeline-time {
+            min-width: 100px;
+            padding: 8px 15px;
+            background: var(--primary-color);
+            border-radius: 30px;
+            text-align: center;
+            font-weight: 600;
+            color: white;
+        }
+
+        .pipeline-content {
+            flex: 1;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .pipeline-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .pipeline-content p {
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 20px 40px;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5), transparent);
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .footer p {
+            color: var(--text-color);
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .footer h4 {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+        }
+
+        .footer-links a {
+            color: var(--text-color);
+            opacity: 0.7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .contact-info p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            opacity: 0.5;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            background: var(--primary-color);
+            opacity: 0.8;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9997;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            color: white;
+        }
+
+        .scroll-top.visible {
+            opacity: 0.8;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            width: 130px;
+            background: var(--primary-color);
+            opacity: 1;
+        }
+
+        .scroll-top i {
+            font-size: 1.2rem;
+            position: absolute;
+            left: 18px;
+        }
+
+        .scroll-top span {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .scroll-top:hover span {
+            opacity: 1;
+            transform: translateX(25px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            .flow-steps {
+                flex-direction: column;
+            }
+            .step-arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .arch-hero h1 {
+                font-size: 2.5rem;
+            }
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo" onclick="location.href='index.html'">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="catalogue/">Catalogue</a>
+                <a href="weather.html">Weather</a>
+                <a href="architecture.html" class="active">Architecture</a>
+                <a href="educational.html">Education</a>
+                <a href="live-demo.html">Live Demo</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean"><span class="color-dot" style="background: #4ecdc4;"></span> Ocean</div>
+                        <div class="theme-option" data-theme="space"><span class="color-dot" style="background: #9b87f5;"></span> Space</div>
+                        <div class="theme-option" data-theme="desert"><span class="color-dot" style="background: #f4a261;"></span> Desert</div>
+                        <div class="theme-option" data-theme="forest"><span class="color-dot" style="background: #81c784;"></span> Forest</div>
+                        <div class="theme-option" data-theme="sunset"><span class="color-dot" style="background: #ff9f4a;"></span> Sunset</div>
+                        <div class="theme-option" data-theme="arctic"><span class="color-dot" style="background: #76c7f0;"></span> Arctic</div>
+                        <div class="theme-option" data-theme="lavender"><span class="color-dot" style="background: #b19cd9;"></span> Lavender</div>
+                        <div class="theme-option" data-theme="midnight"><span class="color-dot" style="background: #7b2cbf;"></span> Midnight</div>
+                    </div>
+                </div>
+                
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="arch-hero">
+        <div class="arch-hero-content" data-aos="fade-up">
+            <h1>System <span>Architecture</span></h1>
+            <p>How AquaPoa integrates AI, IoT sensors, and cloud technology to keep your pool safe.</p>
+        </div>
+    </section>
+
+    <!-- HIGH-LEVEL ARCHITECTURE DIAGRAM -->
+    <section class="section">
+        <h2 class="section-title" data-aos="fade-up">High-Level <span>Architecture</span></h2>
+        
+        <div class="diagram-container" data-aos="fade-up">
+            <div class="main-diagram">
+                <!-- Edge Layer (Sensors) -->
+                <div class="diagram-row">
+                    <div class="diagram-box" data-aos="zoom-in">
+                        <div class="diagram-icon"><i class="fas fa-microchip"></i></div>
+                        <h3>Temperature Sensor</h3>
+                        <p>DS18B20</p>
+                        <span class="diagram-tag">Edge</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="diagram-icon"><i class="fas fa-flask"></i></div>
+                        <h3>pH Sensor</h3>
+                        <p>Analog pH Meter</p>
+                        <span class="diagram-tag">Edge</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="diagram-icon"><i class="fas fa-water"></i></div>
+                        <h3>Water Level</h3>
+                        <p>Ultrasonic</p>
+                        <span class="diagram-tag">Edge</span>
+                    </div>
+                </div>
+
+                <div class="diagram-row">
+                    <div class="diagram-box" data-aos="zoom-in">
+                        <div class="diagram-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Turbidity</h3>
+                        <p>Optical Sensor</p>
+                        <span class="diagram-tag">Edge</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="diagram-icon"><i class="fas fa-biohazard"></i></div>
+                        <h3>Urine Detection</h3>
+                        <p>Ammonia Sensor</p>
+                        <span class="diagram-tag">Edge</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="diagram-icon"><i class="fas fa-camera"></i></div>
+                        <h3>AI Camera</h3>
+                        <p>Computer Vision</p>
+                        <span class="diagram-tag">Edge</span>
+                    </div>
+                </div>
+
+                <!-- Gateway Layer -->
+                <div class="diagram-row" style="margin-top: 20px;">
+                    <div class="arrow vertical">↓</div>
+                </div>
+
+                <div class="diagram-row">
+                    <div class="diagram-box large" data-aos="zoom-in">
+                        <div class="diagram-icon"><i class="fas fa-network-wired"></i></div>
+                        <h3>IoT Gateway</h3>
+                        <p>Raspberry Pi / ESP32</p>
+                        <span class="diagram-tag">Edge Processing</span>
+                        <div style="margin-top: 10px; font-size: 0.85rem;">Data aggregation • Local alerts • Protocol conversion</div>
+                    </div>
+                </div>
+
+                <!-- Cloud Layer -->
+                <div class="diagram-row">
+                    <div class="arrow vertical">↓</div>
+                </div>
+
+                <div class="diagram-row">
+                    <div class="diagram-box" data-aos="zoom-in">
+                        <div class="diagram-icon"><i class="fas fa-cloud"></i></div>
+                        <h3>AWS IoT Core</h3>
+                        <p>MQTT Broker</p>
+                        <span class="diagram-tag">Cloud</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="diagram-icon"><i class="fas fa-database"></i></div>
+                        <h3>Time Series DB</h3>
+                        <p>InfluxDB</p>
+                        <span class="diagram-tag">Cloud</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="diagram-icon"><i class="fas fa-brain"></i></div>
+                        <h3>AI/ML Engine</h3>
+                        <p>TensorFlow</p>
+                        <span class="diagram-tag">Cloud</span>
+                    </div>
+                </div>
+
+                <!-- Application Layer -->
+                <div class="diagram-row">
+                    <div class="arrow vertical">↓</div>
+                </div>
+
+                <div class="diagram-row">
+                    <div class="diagram-box" data-aos="zoom-in">
+                        <div class="diagram-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3>Mobile App</h3>
+                        <p>React Native</p>
+                        <span class="diagram-tag">Client</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="diagram-icon"><i class="fas fa-tachometer-alt"></i></div>
+                        <h3>Dashboard</h3>
+                        <p>Web App</p>
+                        <span class="diagram-tag">Client</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="diagram-icon"><i class="fas fa-bell"></i></div>
+                        <h3>Alert System</h3>
+                        <p>SMS • WhatsApp</p>
+                        <span class="diagram-tag">Notifications</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THREE-TIER ARCHITECTURE -->
+    <section class="section">
+        <h2 class="section-title" data-aos="fade-up">Three-Tier <span>Architecture</span></h2>
+        
+        <div class="cards-grid">
+            <!-- Edge Tier -->
+            <div class="card" data-aos="flip-left">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Edge Tier</h3>
+                </div>
+                <div class="card-content">
+                    <p>Sensor layer with local processing for immediate alerts and reduced latency.</p>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Temperature monitoring (±0.5°C accuracy)</li>
+                        <li><i class="fas fa-check-circle"></i> pH sensing (0-14 range, 0.01 resolution)</li>
+                        <li><i class="fas fa-check-circle"></i> Water level detection (1cm accuracy)</li>
+                        <li><i class="fas fa-check-circle"></i> Turbidity measurement (0-1000 NTU)</li>
+                        <li><i class="fas fa-check-circle"></i> Urine detection via ammonia sensors</li>
+                        <li><i class="fas fa-check-circle"></i> AI-powered camera for drowning detection</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Cloud Tier -->
+            <div class="card" data-aos="flip-up">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Tier</h3>
+                </div>
+                <div class="card-content">
+                    <p>Centralized data processing, storage, and advanced analytics.</p>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> AWS IoT Core for device management</li>
+                        <li><i class="fas fa-check-circle"></i> Time-series database (10-year retention)</li>
+                        <li><i class="fas fa-check-circle"></i> TensorFlow AI models for pattern recognition</li>
+                        <li><i class="fas fa-check-circle"></i> REST APIs for data access</li>
+                        <li><i class="fas fa-check-circle"></i> Automated backup and disaster recovery</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Application Tier -->
+            <div class="card" data-aos="flip-right">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-laptop"></i></div>
+                    <h3>Application Tier</h3>
+                </div>
+                <div class="card-content">
+                    <p>User interfaces and notification systems for real-time monitoring.</p>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Responsive web dashboard</li>
+                        <li><i class="fas fa-check-circle"></i> Mobile apps (iOS/Android)</li>
+                        <li><i class="fas fa-check-circle"></i> SMS alerts via Twilio</li>
+                        <li><i class="fas fa-check-circle"></i> WhatsApp Business API integration</li>
+                        <li><i class="fas fa-check-circle"></i> Email reports and analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI MODEL ARCHITECTURE -->
+    <section class="section">
+        <h2 class="section-title" data-aos="fade-up">AI Model <span>Architecture</span></h2>
+        
+        <div class="diagram-container" data-aos="fade-up">
+            <div class="flow-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="fas fa-camera"></i></div>
+                    <h4>Video Input</h4>
+                    <p>30fps from pool cameras</p>
+                </div>
+                <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i class="fas fa-image"></i></div>
+                    <h4>Frame Extraction</h4>
+                    <p>Key frame sampling</p>
+                </div>
+                <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="fas fa-brain"></i></div>
+                    <h4>CNN Processing</h4>
+                    <p>YOLOv8 for detection</p>
+                </div>
+                <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>LSTM Analysis</h4>
+                    <p>Temporal pattern recognition</p>
+                </div>
+                <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h4>Alert Generation</h4>
+                    <p>If confidence >95%</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <h3 class="section-subtitle">Detection Pipeline</h3>
+                <div class="pipeline-timeline">
+                    <div class="pipeline-step">
+                        <div class="pipeline-time">0-10ms</div>
+                        <div class="pipeline-content">
+                            <h4>Frame Preprocessing</h4>
+                            <p>Resize to 640x640, normalize pixel values, data augmentation</p>
+                        </div>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-time">10-50ms</div>
+                        <div class="pipeline-content">
+                            <h4>Object Detection (YOLOv8)</h4>
+                            <p>Detect swimmers, identify poses, track movements</p>
+                        </div>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-time">50-80ms</div>
+                        <div class="pipeline-content">
+                            <h4>Behavior Analysis (LSTM)</h4>
+                            <p>Analyze motion patterns over 30-frame sequence</p>
+                        </div>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-time">80-100ms</div>
+                        <div class="pipeline-content">
+                            <h4>Drowning Classification</h4>
+                            <p>Distress vs normal swimming vs drowning</p>
+                        </div>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-time">100-120ms</div>
+                        <div class="pipeline-content">
+                            <h4>Alert Decision</h4>
+                            <p>Trigger alert if drowning probability >95% for 3 consecutive frames</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IOT SENSOR NETWORK -->
+    <section class="section">
+        <h2 class="section-title" data-aos="fade-up">IoT Sensor <span>Network</span></h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card" data-aos="zoom-in">
+                <div class="feature-icon"><i class="fas fa-thermometer-half"></i></div>
+                <h3>Temperature Monitoring</h3>
+                <p>DS18B20 digital sensors with ±0.5°C accuracy. Sampling rate: 1Hz. Alerts when temperature exceeds 30°C or drops below 24°C.</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-icon"><i class="fas fa-flask"></i></div>
+                <h3>pH Monitoring</h3>
+                <p>Analog pH meters with automated calibration. Range: 0-14, resolution 0.01. Alerts when pH <7.2 or >7.8.</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-icon"><i class="fas fa-water"></i></div>
+                <h3>Water Level</h3>
+                <p>Ultrasonic sensors with 1cm accuracy. Prevents pump damage. Alerts when level <50% or >95%.</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                <h3>Turbidity</h3>
+                <p>Optical sensors measuring light scattering. Range: 0-1000 NTU. Alerts when >5 NTU (reduced visibility).</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="feature-icon"><i class="fas fa-biohazard"></i></div>
+                <h3>Urine Detection</h3>
+                <p>Ammonia sensors with 0.1ppm sensitivity. Detects urine within 30 seconds. Alerts when ammonia >0.5ppm.</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="feature-icon"><i class="fas fa-tint"></i></div>
+                <h3>Chlorine Sensor</h3>
+                <p>Electrochemical sensors for free chlorine. Range: 0-10ppm. Alerts when chlorine <1ppm or >3ppm.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOUD INFRASTRUCTURE -->
+    <section class="section">
+        <h2 class="section-title" data-aos="fade-up">Cloud <span>Infrastructure</span></h2>
+        
+        <div class="diagram-container" data-aos="fade-up">
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i class="fas fa-cloud"></i>
+                    <h4>AWS IoT Core</h4>
+                    <p>MQTT broker for 10,000+ devices</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-database"></i>
+                    <h4>Amazon Timestream</h4>
+                    <p>Time-series data storage</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>SageMaker</h4>
+                    <p>AI model training & deployment</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-lambda"></i>
+                    <h4>AWS Lambda</h4>
+                    <p>Serverless alert processing</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-api"></i>
+                    <h4>API Gateway</h4>
+                    <p>REST endpoints for apps</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-s3"></i>
+                    <h4>S3 Storage</h4>
+                    <p>Video footage archive</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>QuickSight</h4>
+                    <p>Analytics dashboards</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>WAF & Shield</h4>
+                    <p>DDoS protection</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <p><strong>Data Flow:</strong> Sensors → IoT Core → Timestream → Lambda → API Gateway → Client Apps</p>
+                <p><strong>Latency:</strong> Edge to Cloud: ~100ms | End-to-end: <500ms</p>
+                <p><strong>Scalability:</strong> Horizontally scalable to 100,000+ pools</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDGE COMPUTING -->
+    <section class="section">
+        <h2 class="section-title" data-aos="fade-up">Edge <span>Computing</span></h2>
+        
+        <div class="cards-grid">
+            <div class="card" data-aos="fade-right">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Local Processing</h3>
+                </div>
+                <div class="card-content">
+                    <p>Raspberry Pi 4 or ESP32 gateway handles:</p>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Sensor data aggregation (10Hz)</li>
+                        <li><i class="fas fa-check-circle"></i> Protocol conversion (Modbus to MQTT)</li>
+                        <li><i class="fas fa-check-circle"></i> Local alert generation (<50ms)</li>
+                        <li><i class="fas fa-check-circle"></i> Buffering during internet outages (72hrs)</li>
+                        <li><i class="fas fa-check-circle"></i> Firmware OTA updates</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" data-aos="fade-up">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-video"></i></div>
+                    <h3>Edge AI</h3>
+                </div>
+                <div class="card-content">
+                    <p>On-device inference using TensorFlow Lite:</p>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Drowning detection (optimized YOLOv8)</li>
+                        <li><i class="fas fa-check-circle"></i> Motion tracking</li>
+                        <li><i class="fas fa-check-circle"></i> Privacy-preserving processing</li>
+                        <li><i class="fas fa-check-circle"></i> 10ms inference time</li>
+                        <li><i class="fas fa-check-circle"></i> 95% accuracy on edge</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" data-aos="fade-left">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Offline Mode</h3>
+                </div>
+                <div class="card-content">
+                    <p>Continuous operation during connectivity loss:</p>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Local storage (32GB microSD)</li>
+                        <li><i class="fas fa-check-circle"></i> SMS alerts via GSM module</li>
+                        <li><i class="fas fa-check-circle"></i> Automatic sync on reconnect</li>
+                        <li><i class="fas fa-check-circle"></i> Battery backup (8 hours)</li>
+                        <li><i class="fas fa-check-circle"></i> No data loss</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA FLOW DIAGRAM -->
+    <section class="section">
+        <h2 class="section-title" data-aos="fade-up">Data Flow <span>Diagram</span></h2>
+        
+        <div class="diagram-container" data-aos="fade-up">
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px;">
+                <div style="text-align: center;">
+                    <div style="background: var(--primary-color); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">
+                        <i class="fas fa-microchip" style="color: white; font-size: 1.8rem;"></i>
+                    </div>
+                    <h4>Sensors</h4>
+                    <p style="font-size: 0.9rem;">Raw data<br>100 samples/sec</p>
+                </div>
+                <div style="font-size: 2rem; color: var(--primary-color); align-self: center;">→</div>
+                <div style="text-align: center;">
+                    <div style="background: var(--secondary-color); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">
+                        <i class="fas fa-network-wired" style="color: white; font-size: 1.8rem;"></i>
+                    </div>
+                    <h4>Gateway</h4>
+                    <p style="font-size: 0.9rem;">Aggregation<br>10 samples/sec</p>
+                </div>
+                <div style="font-size: 2rem; color: var(--primary-color); align-self: center;">→</div>
+                <div style="text-align: center;">
+                    <div style="background: var(--warning-color); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">
+                        <i class="fas fa-cloud" style="color: white; font-size: 1.8rem;"></i>
+                    </div>
+                    <h4>Cloud</h4>
+                    <p style="font-size: 0.9rem;">Storage & AI<br>1 sample/sec</p>
+                </div>
+                <div style="font-size: 2rem; color: var(--primary-color); align-self: center;">→</div>
+                <div style="text-align: center;">
+                    <div style="background: var(--success-color); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">
+                        <i class="fas fa-mobile-alt" style="color: white; font-size: 1.8rem;"></i>
+                    </div>
+                    <h4>Client</h4>
+                    <p style="font-size: 0.9rem;">Dashboard<br>Real-time updates</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <h4 style="text-align: center; margin-bottom: 20px;">Data Pipeline Specifications</h4>
+                <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 20px;">
+                    <div>
+                        <p><strong>Ingestion:</strong> 100 MB/day per pool</p>
+                        <p><strong>Storage:</strong> 36 GB/year per pool</p>
+                        <p><strong>Retention:</strong> Raw: 30 days | Aggregated: 10 years</p>
+                    </div>
+                    <div>
+                        <p><strong>API Calls:</strong> 10,000/day per pool</p>
+                        <p><strong>Alert Latency:</strong> <2 seconds end-to-end</p>
+                        <p><strong>Uptime SLA:</strong> 99.9%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY ARCHITECTURE -->
+    <section class="section">
+        <h2 class="section-title" data-aos="fade-up">Security <span>Architecture</span></h2>
+        
+        <div class="cards-grid">
+            <div class="card" data-aos="fade-right">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Device Security</h3>
+                </div>
+                <div class="card-content">
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Unique X.509 certificates per device</li>
+                        <li><i class="fas fa-check-circle"></i> Secure boot and firmware signing</li>
+                        <li><i class="fas fa-check-circle"></i> Encrypted storage (AES-256)</li>
+                        <li><i class="fas fa-check-circle"></i> Tamper-evident enclosures</li>
+                        <li><i class="fas fa-check-circle"></i> Automatic security patches</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" data-aos="fade-up">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Network Security</h3>
+                </div>
+                <div class="card-content">
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> TLS 1.3 for all communications</li>
+                        <li><i class="fas fa-check-circle"></i> VPN for remote management</li>
+                        <li><i class="fas fa-check-circle"></i> DDoS protection (AWS Shield)</li>
+                        <li><i class="fas fa-check-circle"></i> Network segmentation (VPC)</li>
+                        <li><i class="fas fa-check-circle"></i> Intrusion detection (IDS/IPS)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" data-aos="fade-left">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>Data Security</h3>
+                </div>
+                <div class="card-content">
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Encryption at rest (AES-256)</li>
+                        <li><i class="fas fa-check-circle"></i> Encryption in transit (TLS)</li>
+                        <li><i class="fas fa-check-circle"></i> Role-based access control (RBAC)</li>
+                        <li><i class="fas fa-check-circle"></i> GDPR/CCPA compliance</li>
+                        <li><i class="fas fa-check-circle"></i> Regular security audits</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system with advanced edge computing and cloud architecture.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="catalogue/"><i class="fas fa-chevron-right"></i> Catalogue</a>
+                    <a href="weather.html"><i class="fas fa-chevron-right"></i> Weather</a>
+                    <a href="architecture.html"><i class="fas fa-chevron-right"></i> Architecture</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        for (let i = 0; i < 30; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 10;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDelay = Math.random() * 8 + 's';
+            bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            bubblesContainer.appendChild(bubble);
+        }
+
+        // Theme Switcher
+        const themeOptions = document.querySelectorAll('.theme-option');
+        const body = document.body;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+
+        themeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeDropdown.style.opacity = '1';
+            themeDropdown.style.visibility = 'visible';
+            themeDropdown.style.transform = 'translateY(0)';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                themeDropdown.style.opacity = '0';
+                themeDropdown.style.visibility = 'hidden';
+                themeDropdown.style.transform = 'translateY(-10px)';
+            }
+        });
+
+        const savedTheme = localStorage.getItem('aquapoa-theme') || 'ocean';
+        body.setAttribute('data-theme', savedTheme);
+        
+        themeOptions.forEach(option => {
+            if (option.dataset.theme === savedTheme) {
+                option.classList.add('active');
+            }
+            
+            option.addEventListener('click', () => {
+                const theme = option.dataset.theme;
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('aquapoa-theme', theme);
+                
+                themeOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                
+                themeDropdown.style.opacity = '0';
+                themeDropdown.style.visibility = 'hidden';
+                themeDropdown.style.transform = 'translateY(-10px)';
+            });
+        });
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,3505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Demo - AquaPoa AI Pool Safety</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chart.js Plugins for advanced charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    
+    <style>
+        /* Live Demo Page Specific Styles */
+        .demo-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 20px 40px;
+            text-align: center;
+        }
+
+        .demo-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .demo-hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 30px var(--shadow-color);
+        }
+
+        .demo-hero h1 span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .demo-hero p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Camera Section */
+        .camera-section {
+            padding: 20px 20px 40px;
+        }
+
+        .camera-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .camera-feed {
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            background: #1a1a2e;
+            aspect-ratio: 16/9;
+        }
+
+        #videoElement, #canvasElement {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #videoElement {
+            display: none;
+        }
+
+        #canvasElement {
+            display: block;
+        }
+
+        .camera-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+        }
+
+        .camera-placeholder i {
+            font-size: 5rem;
+            color: var(--primary-color);
+            opacity: 0.5;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .camera-badge {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .camera-badge i {
+            color: #2ecc71;
+        }
+
+        .detection-box {
+            position: absolute;
+            border: 2px solid var(--danger-color);
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 4px;
+            animation: pulse 1.5s infinite;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .detection-label {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            background: var(--danger-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .camera-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cam-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+        }
+
+        .cam-btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .cam-btn-secondary {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-color);
+        }
+
+        .cam-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .cam-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .camera-status {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-dot.active {
+            background: #2ecc71;
+            box-shadow: 0 0 20px #2ecc71;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.inactive {
+            background: #e74c3c;
+        }
+
+        /* New Camera Control Styles */
+        .camera-controls-group {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+        
+        #cameraSelect {
+            min-width: 200px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        #cameraSelect option {
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+        
+        #cameraSelect:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .motion-box {
+            position: absolute;
+            border: 2px solid #f39c12;
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 25;
+            animation: motionPulse 1s infinite;
+        }
+        
+        .wave-detected {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(46, 204, 113, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 30;
+            animation: wavePopup 0.5s ease;
+            white-space: nowrap;
+        }
+        
+        .face-box {
+            position: absolute;
+            border: 2px solid #3498db;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 26;
+        }
+        
+        @keyframes motionPulse {
+            0%, 100% { opacity: 1; border-color: #f39c12; }
+            50% { opacity: 0.5; border-color: #e67e22; }
+        }
+        
+        @keyframes wavePopup {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Metrics Grid */
+        .metrics-section {
+            padding: 40px 20px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 25px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .metric-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .metric-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .metric-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 5px;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1;
+        }
+
+        .metric-unit {
+            font-size: 1rem;
+            opacity: 0.6;
+            margin-left: 5px;
+        }
+
+        .metric-range {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+
+        .metric-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .metric-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .metric-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .status-badge.good { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; }
+        .status-badge.warning { background: #f39c12; box-shadow: 0 0 10px #f39c12; }
+        .status-badge.danger { background: #e74c3c; box-shadow: 0 0 10px #e74c3c; }
+
+        /* Detection Grid */
+        .detection-section {
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 40px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .detection-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .detection-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 25px;
+            transition: all 0.4s;
+        }
+
+        .detection-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .detection-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .detection-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detection-badge {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .detection-badge.safe {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .detection-badge.warning {
+            background: rgba(243, 156, 18, 0.2);
+            color: #f39c12;
+            animation: pulse 2s infinite;
+        }
+
+        .detection-badge.danger {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            animation: pulse 1s infinite;
+        }
+
+        .detection-count {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .detection-trend {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .trend-up { color: #e74c3c; }
+        .trend-down { color: #2ecc71; }
+
+        /* EXPANDED CHARTS SECTION */
+        .charts-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .charts-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .charts-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 25px;
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .chart-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-header h3 i {
+            color: var(--primary-color);
+        }
+
+        .chart-period {
+            padding: 5px 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .chart-wrapper {
+            height: 250px;
+            position: relative;
+        }
+
+        /* Gauge Chart */
+        .gauge-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .gauge-title {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .gauge-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .gauge-label {
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .gauge {
+            width: 180px;
+            height: 90px;
+            margin: 0 auto 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gauge-fill {
+            width: 180px;
+            height: 180px;
+            background: conic-gradient(var(--primary-color) 0deg, #f39c12 180deg, #e74c3c 360deg);
+            border-radius: 50%;
+            transform: rotate(0deg);
+            transition: transform 0.5s ease;
+        }
+
+        .gauge-cover {
+            width: 140px;
+            height: 140px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        /* Tables Section */
+        .tables-section {
+            padding: 40px 20px;
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .table-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 25px;
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .table-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px;
+            color: var(--text-color);
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .data-table td {
+            padding: 12px;
+            color: var(--text-color);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .data-table tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-indicator.safe { background: #2ecc71; }
+        .status-indicator.warning { background: #f39c12; }
+        .status-indicator.danger { background: #e74c3c; }
+
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-small-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-small-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .stat-small-label {
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Alerts Panel */
+        .alerts-panel {
+            max-width: 1300px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+        }
+
+        .alerts-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .alerts-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .alert-filter {
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .alert-filter:hover,
+        .alert-filter.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .alerts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .alert-item {
+            padding: 18px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border-left: 4px solid;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-item.high { border-left-color: #e74c3c; }
+        .alert-item.medium { border-left-color: #f39c12; }
+        .alert-item.low { border-left-color: #3498db; }
+
+        .alert-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .alert-type {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .alert-type.drowning { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+        .alert-type.injury { background: rgba(243, 156, 18, 0.2); color: #f39c12; }
+        .alert-type.quality { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+        .alert-type.intrusion { background: rgba(155, 89, 182, 0.2); color: #9b59b6; }
+        .alert-type.urine { background: rgba(155, 89, 182, 0.2); color: #9b59b6; }
+        .alert-type.motion { background: rgba(243, 156, 18, 0.2); color: #f39c12; }
+        .alert-type.wave { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+
+        .alert-message {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .alert-time {
+            color: var(--text-color);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .alert-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .alert-btn {
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .alert-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Simulation Controls */
+        .simulation-section {
+            padding: 20px 20px 60px;
+        }
+
+        .simulation-card {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+        }
+
+        .simulation-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .simulation-title i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .simulation-title h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .simulation-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .simulation-btn {
+            padding: 18px;
+            border-radius: 20px;
+            border: none;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .simulation-btn i {
+            font-size: 2rem;
+        }
+
+        .simulation-btn span {
+            font-weight: 600;
+        }
+
+        .simulation-btn small {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .simulation-btn:hover {
+            transform: translateY(-5px);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .simulation-btn.danger:hover {
+            background: #e74c3c;
+        }
+
+        /* Urine Monitoring Section */
+        .urine-section {
+            padding: 40px 20px;
+        }
+
+        .urine-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .urine-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 25px;
+        }
+
+        .urine-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .urine-header i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .urine-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .urine-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .urine-range {
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .urine-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .urine-progress-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .urine-progress-fill.safe { background: #2ecc71; }
+        .urine-progress-fill.warning { background: #f39c12; }
+        .urine-progress-fill.danger { background: #e74c3c; }
+
+        .chemical-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .chemical-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .chemical-item:last-child {
+            border-bottom: none;
+        }
+
+        .chemical-name {
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .chemical-value {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .metrics-grid,
+            .detection-grid,
+            .simulation-grid,
+            .charts-grid,
+            .charts-grid-3,
+            .charts-grid-4,
+            .stats-cards,
+            .tables-grid,
+            .urine-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .camera-controls-group {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .demo-hero h1 { font-size: 2.5rem; }
+            .metrics-grid,
+            .detection-grid,
+            .simulation-grid,
+            .charts-grid,
+            .charts-grid-3,
+            .charts-grid-4,
+            .stats-cards,
+            .tables-grid,
+            .urine-grid {
+                grid-template-columns: 1fr;
+            }
+            .camera-controls {
+                flex-direction: column;
+            }
+            .camera-controls button {
+                width: 100%;
+            }
+            .alert-filters {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            #cameraSelect {
+                width: 100%;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo" onclick="location.href='index.html'">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="catalogue/">Catalogue</a>
+                <a href="weather.html">Weather</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="educational.html">Education</a>
+                <a href="live-demo.html" class="active">Live Demo</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean">
+                            <span class="color-dot" style="background: #4ecdc4;"></span>
+                            Ocean
+                        </div>
+                        <div class="theme-option" data-theme="space">
+                            <span class="color-dot" style="background: #9b87f5;"></span>
+                            Space
+                        </div>
+                        <div class="theme-option" data-theme="desert">
+                            <span class="color-dot" style="background: #f4a261;"></span>
+                            Desert
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <span class="color-dot" style="background: #81c784;"></span>
+                            Forest
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <span class="color-dot" style="background: #ff9f4a;"></span>
+                            Sunset
+                        </div>
+                        <div class="theme-option" data-theme="arctic">
+                            <span class="color-dot" style="background: #76c7f0;"></span>
+                            Arctic
+                        </div>
+                        <div class="theme-option" data-theme="lavender">
+                            <span class="color-dot" style="background: #b19cd9;"></span>
+                            Lavender
+                        </div>
+                        <div class="theme-option" data-theme="midnight">
+                            <span class="color-dot" style="background: #7b2cbf;"></span>
+                            Midnight
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="demo-hero">
+        <div class="waves"></div>
+        <div class="waves waves-2"></div>
+        
+        <div class="demo-hero-content" data-aos="fade-up">
+            <h1>Live <span>Demo</span></h1>
+            <p>Experience AquaPoa in action. Watch real-time AI detection, water quality monitoring, and urine detection.</p>
+        </div>
+    </section>
+
+    <!-- CAMERA SECTION -->
+    <section class="camera-section">
+        <div class="camera-container" data-aos="fade-up">
+            <div class="camera-feed">
+                <video id="videoElement" autoplay playsinline></video>
+                <canvas id="canvasElement"></canvas>
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                    <i class="fas fa-video"></i>
+                    <p>Click "Start Camera" to begin</p>
+                </div>
+                
+                <!-- Camera Overlay -->
+                <div class="camera-overlay">
+                    <div class="camera-badge">
+                        <i class="fas fa-circle" id="recordingDot"></i>
+                        <span id="cameraStatusText">Offline</span>
+                    </div>
+                    <div class="camera-badge">
+                        <i class="fas fa-eye"></i>
+                        <span id="detectionCount">0</span> detections
+                    </div>
+                    <div class="camera-badge" id="motionBadge" style="display: none;">
+                        <i class="fas fa-running"></i>
+                        <span id="motionText">Motion Detected</span>
+                    </div>
+                    <div class="camera-badge" id="waveBadge" style="display: none;">
+                        <i class="fas fa-hand-peace"></i>
+                        <span id="waveText">Wave Detected</span>
+                    </div>
+                </div>
+                
+                <!-- Detection Box (shown during simulation) -->
+                <div id="detectionBox" class="detection-box" style="display: none;">
+                    <div class="detection-label" id="detectionLabel">Drowning Detected</div>
+                </div>
+                
+                <!-- Zoom Indicator -->
+                <div class="camera-badge" id="zoomIndicator" style="position: absolute; bottom: 20px; right: 20px; display: none;">
+                    <i class="fas fa-search-plus"></i>
+                    <span id="zoomLevel">1.0x</span>
+                </div>
+                
+                <!-- Motion boxes will be dynamically added here -->
+                <div id="motionBoxesContainer"></div>
+            </div>
+            
+            <div class="camera-controls">
+                <button class="cam-btn cam-btn-primary" id="startCamera">
+                    <i class="fas fa-play"></i> Start Camera
+                </button>
+                <button class="cam-btn cam-btn-secondary" id="stopCamera" disabled>
+                    <i class="fas fa-stop"></i> Stop Camera
+                </button>
+                <button class="cam-btn cam-btn-secondary" id="snapshotBtn" disabled>
+                    <i class="fas fa-camera"></i> Take Snapshot
+                </button>
+                
+                <!-- New Camera Controls -->
+                <div class="camera-controls-group">
+                    <select id="cameraSelect" class="cam-btn cam-btn-secondary" disabled>
+                        <option value="default">Built-in Camera</option>
+                    </select>
+                    
+                    <button class="cam-btn cam-btn-secondary" id="zoomInBtn" disabled title="Zoom In">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="cam-btn cam-btn-secondary" id="zoomOutBtn" disabled title="Zoom Out">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="cam-btn cam-btn-secondary" id="resetZoomBtn" disabled title="Reset Zoom">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    
+                    <button class="cam-btn cam-btn-secondary" id="fullscreenBtn" disabled title="Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    
+                    <button class="cam-btn cam-btn-secondary" id="motionToggleBtn" disabled title="Toggle Motion Detection">
+                        <i class="fas fa-person-walking"></i> Motion
+                    </button>
+                </div>
+            </div>
+            
+            <div class="camera-status" id="cameraStatus">
+                <span class="status-dot inactive" id="statusDot"></span>
+                <span id="statusText">Camera is offline. Click start to begin.</span>
+            </div>
+            
+            <!-- Motion Detection Status -->
+            <div class="camera-status" id="motionStatus" style="margin-top: 5px; display: none;">
+                <span class="status-dot" id="motionDot" style="background: #f39c12;"></span>
+                <span id="motionStatusText">Motion detection active</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS SECTION -->
+    <section class="metrics-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Live <span>Metrics</span>
+        </h2>
+        
+        <div class="metrics-grid" id="metricsGrid">
+            <!-- pH Level -->
+            <div class="metric-card" data-aos="zoom-in">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="fas fa-droplet"></i>
+                    </div>
+                    <h3>pH Level</h3>
+                </div>
+                <div class="metric-value">
+                    <span id="phValue">7.2</span><span class="metric-unit">pH</span>
+                </div>
+                <div class="metric-range">Safe: 6.5 - 8.5</div>
+                <div class="metric-progress">
+                    <div class="metric-progress-fill" id="phProgress" style="width: 72%"></div>
+                </div>
+                <div class="metric-status">
+                    <span class="status-badge good" id="phStatus"></span>
+                    <span id="phStatusText">Optimal</span>
+                </div>
+            </div>
+            
+            <!-- Temperature -->
+            <div class="metric-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <h3>Temperature</h3>
+                </div>
+                <div class="metric-value">
+                    <span id="tempValue">28</span><span class="metric-unit">°C</span>
+                </div>
+                <div class="metric-range">Ideal: 24 - 30°C</div>
+                <div class="metric-progress">
+                    <div class="metric-progress-fill" id="tempProgress" style="width: 80%"></div>
+                </div>
+                <div class="metric-status">
+                    <span class="status-badge good" id="tempStatus"></span>
+                    <span id="tempStatusText">Perfect</span>
+                </div>
+            </div>
+            
+            <!-- Water Level -->
+            <div class="metric-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3>Water Level</h3>
+                </div>
+                <div class="metric-value">
+                    <span id="waterValue">85</span><span class="metric-unit">%</span>
+                </div>
+                <div class="metric-range">Safe: 50 - 95%</div>
+                <div class="metric-progress">
+                    <div class="metric-progress-fill" id="waterProgress" style="width: 85%"></div>
+                </div>
+                <div class="metric-status">
+                    <span class="status-badge good" id="waterStatus"></span>
+                    <span id="waterStatusText">Normal</span>
+                </div>
+            </div>
+            
+            <!-- Turbidity -->
+            <div class="metric-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Turbidity</h3>
+                </div>
+                <div class="metric-value">
+                    <span id="turbidityValue">2.3</span><span class="metric-unit">NTU</span>
+                </div>
+                <div class="metric-range">Clear: &lt;5 NTU</div>
+                <div class="metric-progress">
+                    <div class="metric-progress-fill" id="turbidityProgress" style="width: 46%"></div>
+                </div>
+                <div class="metric-status">
+                    <span class="status-badge good" id="turbidityStatus"></span>
+                    <span id="turbidityStatusText">Clear</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- URINE MONITORING SECTION - NEW -->
+    <section class="urine-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Urine <span>Detection</span>
+        </h2>
+        
+        <div class="urine-grid">
+            <!-- Urine Risk Score -->
+            <div class="urine-card" data-aos="flip-left">
+                <div class="urine-header">
+                    <i class="fas fa-biohazard"></i>
+                    <h3>Urine Risk Score</h3>
+                </div>
+                <div class="urine-value" id="urineRiskScore">15</div>
+                <div class="urine-range">Safe: 0-10 | Alert: 10-30 | Danger: 30+</div>
+                <div class="urine-progress">
+                    <div class="urine-progress-fill" id="urineProgress" style="width: 15%; background: #2ecc71;"></div>
+                </div>
+                <div class="metric-status">
+                    <span class="status-badge good" id="urineStatus"></span>
+                    <span id="urineStatusText">Low Risk</span>
+                </div>
+            </div>
+            
+            <!-- Ammonia Level -->
+            <div class="urine-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="urine-header">
+                    <i class="fas fa-flask"></i>
+                    <h3>Ammonia Level</h3>
+                </div>
+                <div class="urine-value" id="ammoniaValue">0.5</div>
+                <div class="urine-range">Normal: &lt;0.5 ppm | Alert: 0.5-1.0 ppm</div>
+                <div class="urine-progress">
+                    <div class="urine-progress-fill" id="ammoniaProgress" style="width: 25%; background: #2ecc71;"></div>
+                </div>
+                <div class="metric-status">
+                    <span class="status-badge good" id="ammoniaStatus"></span>
+                    <span id="ammoniaStatusText">Normal</span>
+                </div>
+            </div>
+            
+            <!-- Conductivity -->
+            <div class="urine-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="urine-header">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Conductivity</h3>
+                </div>
+                <div class="urine-value" id="conductivityValue">520</div>
+                <div class="urine-range">Normal: 400-600 µS</div>
+                <div class="urine-progress">
+                    <div class="urine-progress-fill" id="conductivityProgress" style="width: 60%; background: #2ecc71;"></div>
+                </div>
+                <div class="metric-status">
+                    <span class="status-badge good" id="conductivityStatus"></span>
+                    <span id="conductivityStatusText">Normal</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETECTION GRID -->
+    <section class="detection-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Active <span>Detections</span>
+        </h2>
+        
+        <div class="detection-grid">
+            <!-- Drowning Detection -->
+            <div class="detection-card" data-aos="flip-left">
+                <div class="detection-header">
+                    <h3><i class="fas fa-water" style="color: var(--primary-color);"></i> Drowning</h3>
+                    <span class="detection-badge safe" id="drowningBadge">Safe</span>
+                </div>
+                <div class="detection-count" id="drowningCount">0</div>
+                <div class="detection-trend">
+                    <span>Last 24h</span>
+                    <span class="trend-down" id="drowningTrend"><i class="fas fa-arrow-down"></i> 0</span>
+                </div>
+            </div>
+            
+            <!-- Injury Detection -->
+            <div class="detection-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="detection-header">
+                    <h3><i class="fas fa-bolt" style="color: var(--warning-color);"></i> Injury</h3>
+                    <span class="detection-badge safe" id="injuryBadge">Safe</span>
+                </div>
+                <div class="detection-count" id="injuryCount">0</div>
+                <div class="detection-trend">
+                    <span>Last 24h</span>
+                    <span class="trend-down" id="injuryTrend"><i class="fas fa-arrow-down"></i> 0</span>
+                </div>
+            </div>
+            
+            <!-- Intrusion Detection -->
+            <div class="detection-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="detection-header">
+                    <h3><i class="fas fa-shield-alt" style="color: var(--secondary-color);"></i> Intrusion</h3>
+                    <span class="detection-badge safe" id="intrusionBadge">Safe</span>
+                </div>
+                <div class="detection-count" id="intrusionCount">0</div>
+                <div class="detection-trend">
+                    <span>Last 24h</span>
+                    <span class="trend-down" id="intrusionTrend"><i class="fas fa-arrow-down"></i> 0</span>
+                </div>
+            </div>
+            
+            <!-- Urine Detection -->
+            <div class="detection-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="detection-header">
+                    <h3><i class="fas fa-biohazard" style="color: var(--warning-color);"></i> Urine</h3>
+                    <span class="detection-badge safe" id="urineBadge">Safe</span>
+                </div>
+                <div class="detection-count" id="urineCount">0</div>
+                <div class="detection-trend">
+                    <span>Detections</span>
+                    <span class="trend-down" id="urineTrend"><i class="fas fa-arrow-down"></i> 0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS CARDS SECTION -->
+    <section class="metrics-section">
+        <h2 class="section-title" data-aos="fade-up">
+            System <span>Statistics</span>
+        </h2>
+        
+        <div class="stats-cards">
+            <div class="stat-small-card" data-aos="zoom-in">
+                <div class="stat-small-value" id="totalDetections">156</div>
+                <div class="stat-small-label">Total Detections</div>
+            </div>
+            <div class="stat-small-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-small-value" id="avgResponse">2.4s</div>
+                <div class="stat-small-label">Avg Response</div>
+            </div>
+            <div class="stat-small-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-small-value" id="uptime">99.9%</div>
+                <div class="stat-small-label">System Uptime</div>
+            </div>
+            <div class="stat-small-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-small-value" id="activeUsers">1,247</div>
+                <div class="stat-small-label">Active Users</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPANDED CHARTS SECTION -->
+    <section class="charts-container">
+        <h2 class="section-title" data-aos="fade-up">
+            Analytics <span>Dashboard</span>
+        </h2>
+
+        <!-- First Row - Line Charts -->
+        <div class="charts-grid">
+            <!-- pH History Chart -->
+            <div class="chart-card" data-aos="fade-right">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line" style="color: var(--primary-color);"></i> pH History (24h)</h3>
+                    <select class="chart-period" id="phPeriod">
+                        <option>24h</option>
+                        <option>7d</option>
+                        <option>30d</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="phChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Temperature History Chart -->
+            <div class="chart-card" data-aos="fade-left">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line" style="color: var(--warning-color);"></i> Temperature History (24h)</h3>
+                    <select class="chart-period" id="tempPeriod">
+                        <option>24h</option>
+                        <option>7d</option>
+                        <option>30d</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Row - Bar Chart and Pie Chart -->
+        <div class="charts-grid">
+            <!-- Alert Distribution Bar Chart -->
+            <div class="chart-card" data-aos="fade-right">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-bar" style="color: var(--primary-color);"></i> Alert Distribution</h3>
+                    <select class="chart-period" id="alertPeriod">
+                        <option>Today</option>
+                        <option>Week</option>
+                        <option>Month</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="alertBarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Alert Type Pie Chart -->
+            <div class="chart-card" data-aos="fade-left">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-pie" style="color: var(--warning-color);"></i> Alert Types</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="alertPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Third Row - Advanced Charts (4 columns) -->
+        <div class="charts-grid-4">
+            <!-- Histogram Chart -->
+            <div class="chart-card" data-aos="zoom-in">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-bar"></i> Histogram</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="histogramChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Gantt Chart -->
+            <div class="chart-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-gantt"></i> Detection Timeline</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="ganttChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Heatmap -->
+            <div class="chart-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="chart-header">
+                    <h3><i class="fas fa-fire"></i> Activity Heatmap</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="heatmapChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Radar Chart -->
+            <div class="chart-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-pie"></i> Water Quality Radar</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fourth Row - Bubble Chart -->
+        <div class="charts-grid">
+            <!-- Bubble Chart -->
+            <div class="chart-card" data-aos="fade-up">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-scatter"></i> Parameter Correlation</h3>
+                </div>
+                <div class="chart-wrapper" style="height: 300px;">
+                    <canvas id="bubbleChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Gauge Charts (3 columns) -->
+            <div class="charts-grid-3" style="grid-column: span 1;">
+                <!-- Safety Index Gauge -->
+                <div class="gauge-card" data-aos="zoom-in">
+                    <h3 class="gauge-title">Safety Index</h3>
+                    <div class="gauge">
+                        <div class="gauge-fill" id="safetyGauge" style="transform: rotate(0deg);"></div>
+                        <div class="gauge-cover"></div>
+                    </div>
+                    <div class="gauge-value" id="safetyValue">85%</div>
+                    <div class="gauge-label">Current Safety Level</div>
+                </div>
+
+                <!-- Water Quality Gauge -->
+                <div class="gauge-card" data-aos="zoom-in" data-aos-delay="100">
+                    <h3 class="gauge-title">Water Quality</h3>
+                    <div class="gauge">
+                        <div class="gauge-fill" id="qualityGauge" style="transform: rotate(0deg);"></div>
+                        <div class="gauge-cover"></div>
+                    </div>
+                    <div class="gauge-value" id="qualityValue">92%</div>
+                    <div class="gauge-label">Overall Quality</div>
+                </div>
+
+                <!-- System Health Gauge -->
+                <div class="gauge-card" data-aos="zoom-in" data-aos-delay="200">
+                    <h3 class="gauge-title">System Health</h3>
+                    <div class="gauge">
+                        <div class="gauge-fill" id="healthGauge" style="transform: rotate(0deg);"></div>
+                        <div class="gauge-cover"></div>
+                    </div>
+                    <div class="gauge-value" id="healthValue">98%</div>
+                    <div class="gauge-label">All Systems Online</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABLES SECTION -->
+    <section class="tables-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Detailed <span>Data</span>
+        </h2>
+
+        <div class="tables-grid">
+            <!-- Recent Incidents Table -->
+            <div class="table-card" data-aos="fade-right">
+                <div class="table-header">
+                    <h3><i class="fas fa-exclamation-triangle" style="color: var(--warning-color);"></i> Recent Incidents</h3>
+                    <button class="chart-period" onclick="exportTable('incidents')">Export</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incidentsTableBody">
+                            <tr>
+                                <td>09:45</td>
+                                <td>Drowning</td>
+                                <td>Deep End</td>
+                                <td><span class="status-indicator danger"></span> Critical</td>
+                            </tr>
+                            <tr>
+                                <td>09:23</td>
+                                <td>Injury</td>
+                                <td>Diving Board</td>
+                                <td><span class="status-indicator warning"></span> Medium</td>
+                            </tr>
+                            <tr>
+                                <td>08:56</td>
+                                <td>Intrusion</td>
+                                <td>Equipment</td>
+                                <td><span class="status-indicator safe"></span> Resolved</td>
+                            </tr>
+                            <tr>
+                                <td>08:12</td>
+                                <td>Water Quality</td>
+                                <td>Main Pool</td>
+                                <td><span class="status-indicator safe"></span> Normal</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Water Quality Log Table -->
+            <div class="table-card" data-aos="fade-left">
+                <div class="table-header">
+                    <h3><i class="fas fa-flask" style="color: var(--primary-color);"></i> Water Quality Log</h3>
+                    <button class="chart-period" onclick="exportTable('quality')">Export</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>pH</th>
+                                <th>Temp</th>
+                                <th>Ammonia</th>
+                                <th>Urine Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody id="qualityTableBody">
+                            <tr>
+                                <td>10:00</td>
+                                <td>7.2 <span class="status-indicator safe"></span></td>
+                                <td>28°C</td>
+                                <td>0.5 ppm</td>
+                                <td><span class="status-indicator safe"></span> Low</td>
+                            </tr>
+                            <tr>
+                                <td>09:00</td>
+                                <td>7.1 <span class="status-indicator safe"></span></td>
+                                <td>27°C</td>
+                                <td>0.4 ppm</td>
+                                <td><span class="status-indicator safe"></span> Low</td>
+                            </tr>
+                            <tr>
+                                <td>08:00</td>
+                                <td>7.3 <span class="status-indicator safe"></span></td>
+                                <td>26°C</td>
+                                <td>0.3 ppm</td>
+                                <td><span class="status-indicator safe"></span> Low</td>
+                            </tr>
+                            <tr>
+                                <td>07:00</td>
+                                <td>7.0 <span class="status-indicator safe"></span></td>
+                                <td>25°C</td>
+                                <td>0.2 ppm</td>
+                                <td><span class="status-indicator safe"></span> Low</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- URINE CHEMICAL MARKERS TABLE - NEW -->
+    <section class="tables-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Urine Chemical <span>Markers</span>
+        </h2>
+
+        <div class="table-card" data-aos="fade-up" style="max-width: 1300px; margin: 0 auto;">
+            <div class="table-header">
+                <h3><i class="fas fa-biohazard" style="color: var(--primary-color);"></i> Chemical Compounds in Urine</h3>
+                <button class="chart-period" onclick="exportTable('chemicals')">Export</button>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Compound</th>
+                            <th>Formula</th>
+                            <th>Threshold (ppm)</th>
+                            <th>Health Risk</th>
+                            <th>Detection Method</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chemicalsTableBody">
+                        <tr>
+                            <td>Urea</td>
+                            <td>CH₄N₂O</td>
+                            <td>5000</td>
+                            <td>Low</td>
+                            <td>Ammonia conversion</td>
+                        </tr>
+                        <tr>
+                            <td>Ammonia</td>
+                            <td>NH₃</td>
+                            <td>0.5</td>
+                            <td>Medium</td>
+                            <td>Conductivity</td>
+                        </tr>
+                        <tr>
+                            <td>Creatinine</td>
+                            <td>C₄H₇N₃O</td>
+                            <td>300</td>
+                            <td>Low</td>
+                            <td>UV absorption</td>
+                        </tr>
+                        <tr>
+                            <td>Uric Acid</td>
+                            <td>C₅H₄N₄O₃</td>
+                            <td>100</td>
+                            <td>Medium</td>
+                            <td>Enzymatic</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALERTS PANEL -->
+    <section class="alerts-panel" data-aos="fade-up">
+        <div class="alerts-header">
+            <h2><i class="fas fa-bell" style="color: var(--warning-color);"></i> Recent Alerts</h2>
+            <div class="alert-filters">
+                <button class="alert-filter active" data-filter="all">All</button>
+                <button class="alert-filter" data-filter="high">High</button>
+                <button class="alert-filter" data-filter="medium">Medium</button>
+                <button class="alert-filter" data-filter="low">Low</button>
+            </div>
+        </div>
+        
+        <div class="alerts-list" id="alertsList">
+            <!-- Initial alerts will be populated by JavaScript -->
+            <div class="alert-item low">
+                <div class="alert-info">
+                    <span class="alert-type quality">WATER QUALITY</span>
+                    <span class="alert-message">pH level normal - 7.2</span>
+                    <span class="alert-time">2 min ago</span>
+                </div>
+                <div class="alert-actions">
+                    <button class="alert-btn" onclick="acknowledgeAlert(this)">Acknowledge</button>
+                </div>
+            </div>
+            <div class="alert-item medium">
+                <div class="alert-info">
+                    <span class="alert-type injury">INJURY</span>
+                    <span class="alert-message">Minor slip near diving board</span>
+                    <span class="alert-time">15 min ago</span>
+                </div>
+                <div class="alert-actions">
+                    <button class="alert-btn" onclick="acknowledgeAlert(this)">Acknowledge</button>
+                </div>
+            </div>
+            <div class="alert-item high">
+                <div class="alert-info">
+                    <span class="alert-type urine">URINE DETECTED</span>
+                    <span class="alert-message">Elevated ammonia levels - 1.2 ppm</span>
+                    <span class="alert-time">25 min ago</span>
+                </div>
+                <div class="alert-actions">
+                    <button class="alert-btn" onclick="acknowledgeAlert(this)">Acknowledge</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULATION CONTROLS -->
+    <section class="simulation-section">
+        <div class="simulation-card" data-aos="zoom-in">
+            <div class="simulation-title">
+                <i class="fas fa-sliders-h"></i>
+                <h2>Simulation Controls</h2>
+            </div>
+            
+            <div class="simulation-grid">
+                <button class="simulation-btn" onclick="simulateDrowning()">
+                    <i class="fas fa-water" style="color: var(--danger-color);"></i>
+                    <span>Simulate Drowning</span>
+                    <small>High Priority</small>
+                </button>
+                
+                <button class="simulation-btn" onclick="simulateInjury()">
+                    <i class="fas fa-bolt" style="color: var(--warning-color);"></i>
+                    <span>Simulate Injury</span>
+                    <small>Medium Priority</small>
+                </button>
+                
+                <button class="simulation-btn" onclick="simulateIntrusion()">
+                    <i class="fas fa-shield-alt" style="color: var(--secondary-color);"></i>
+                    <span>Simulate Intrusion</span>
+                    <small>High Priority</small>
+                </button>
+                
+                <button class="simulation-btn" onclick="simulateUrine()">
+                    <i class="fas fa-biohazard" style="color: var(--warning-color);"></i>
+                    <span>Simulate Urine</span>
+                    <small>Medium Priority</small>
+                </button>
+                
+                <button class="simulation-btn danger" onclick="simulateEmergency()">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Emergency Test</span>
+                    <small>Critical</small>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+            <div class="notification-dot"></div>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <img src="images/Aqua-logo1.png" alt="Aqua AI" onerror="this.src='https://via.placeholder.com/45x45?text=AI'">
+                <h3>Aqua AI</h3>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        🌊 I'm monitoring the live demo. Current pH: 7.2, Temperature: 28°C, Urine Risk: Low
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask about current readings...">
+                <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <div class="chatbot-suggestions">
+                <span class="suggestion-chip">Current pH</span>
+                <span class="suggestion-chip">Temperature</span>
+                <span class="suggestion-chip">Urine risk</span>
+                <span class="suggestion-chip">Ammonia level</span>
+                <span class="suggestion-chip">Any alerts?</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system protecting swimmers with advanced technology including urine detection.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="catalogue/"><i class="fas fa-chevron-right"></i> Catalogue</a>
+                    <a href="weather.html"><i class="fas fa-chevron-right"></i> Weather</a>
+                    <a href="architecture.html"><i class="fas fa-chevron-right"></i> Architecture</a>
+                    <a href="educational.html"><i class="fas fa-chevron-right"></i> Education</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        if (bubblesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDelay = Math.random() * 8 + 's';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Theme dropdown toggle
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+        
+        if (themeBtn && themeDropdown) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeDropdown.style.opacity = '1';
+                themeDropdown.style.visibility = 'visible';
+                themeDropdown.style.transform = 'translateY(0)';
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                    themeDropdown.style.opacity = '0';
+                    themeDropdown.style.visibility = 'hidden';
+                    themeDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+        }
+
+        // ========================================
+        // CAMERA INTEGRATION WITH ENHANCED FEATURES
+        // ========================================
+        
+        const video = document.getElementById('videoElement');
+        const canvas = document.getElementById('canvasElement');
+        const ctx = canvas.getContext('2d');
+        const placeholder = document.getElementById('cameraPlaceholder');
+        const startBtn = document.getElementById('startCamera');
+        const stopBtn = document.getElementById('stopCamera');
+        const snapshotBtn = document.getElementById('snapshotBtn');
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        const recordingDot = document.getElementById('recordingDot');
+        const cameraStatusText = document.getElementById('cameraStatusText');
+        const detectionCountSpan = document.getElementById('detectionCount');
+        const detectionBox = document.getElementById('detectionBox');
+        const detectionLabel = document.getElementById('detectionLabel');
+        const cameraSelect = document.getElementById('cameraSelect');
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const resetZoomBtn = document.getElementById('resetZoomBtn');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const zoomIndicator = document.getElementById('zoomIndicator');
+        const zoomLevel = document.getElementById('zoomLevel');
+        const motionBadge = document.getElementById('motionBadge');
+        const motionText = document.getElementById('motionText');
+        const waveBadge = document.getElementById('waveBadge');
+        const motionStatus = document.getElementById('motionStatus');
+        const motionToggleBtn = document.getElementById('motionToggleBtn');
+        const motionBoxesContainer = document.getElementById('motionBoxesContainer');
+        
+        let stream = null;
+        let isActive = false;
+        let detectionInterval = null;
+        let detectionCount = 0;
+        let currentZoom = 1.0;
+        const MIN_ZOOM = 1.0;
+        const MAX_ZOOM = 3.0;
+        let devices = [];
+        let motionDetectionEnabled = true;
+        let lastMotionFrame = null;
+        let motionBoxes = [];
+        let waveDetectionCooldown = false;
+        
+        // Get available cameras
+        async function getCameras() {
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const videoDevices = devices.filter(device => device.kind === 'videoinput');
+                
+                cameraSelect.innerHTML = '';
+                videoDevices.forEach((device, index) => {
+                    const option = document.createElement('option');
+                    option.value = device.deviceId;
+                    option.text = device.label || `Camera ${index + 1}`;
+                    cameraSelect.appendChild(option);
+                });
+                
+                if (videoDevices.length === 0) {
+                    const option = document.createElement('option');
+                    option.value = 'default';
+                    option.text = 'No cameras found';
+                    cameraSelect.appendChild(option);
+                }
+            } catch (error) {
+                console.error('Error getting cameras:', error);
+            }
+        }
+        
+        // Start camera
+        startBtn.addEventListener('click', async () => {
+            try {
+                const constraints = {
+                    video: {
+                        deviceId: cameraSelect.value !== 'default' ? { exact: cameraSelect.value } : undefined,
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 },
+                        facingMode: 'user'
+                    },
+                    audio: false
+                };
+                
+                stream = await navigator.mediaDevices.getUserMedia(constraints);
+                
+                video.srcObject = stream;
+                await video.play();
+                
+                // Set canvas dimensions
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                
+                // Hide placeholder
+                placeholder.style.display = 'none';
+                video.style.display = 'block';
+                
+                // Update UI
+                isActive = true;
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                snapshotBtn.disabled = false;
+                zoomInBtn.disabled = false;
+                zoomOutBtn.disabled = false;
+                resetZoomBtn.disabled = false;
+                fullscreenBtn.disabled = false;
+                motionToggleBtn.disabled = false;
+                cameraSelect.disabled = true;
+                
+                statusDot.className = 'status-dot active';
+                statusText.textContent = 'Camera is active - AI detection running';
+                recordingDot.className = 'fas fa-circle';
+                recordingDot.style.color = '#e74c3c';
+                cameraStatusText.textContent = 'Live';
+                
+                // Show motion status
+                motionStatus.style.display = 'flex';
+                
+                // Get available cameras
+                await getCameras();
+                
+                // Start drawing video to canvas
+                drawVideo();
+                
+                // Start random detection simulation
+                startDetections();
+                
+                // Start motion detection
+                startMotionDetection();
+                
+                showNotification('Camera started successfully', 'success');
+                
+            } catch (error) {
+                console.error('Camera error:', error);
+                showNotification('Could not access camera. Please check permissions.', 'error');
+            }
+        });
+        
+        // Stop camera
+        stopBtn.addEventListener('click', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+                video.style.display = 'none';
+                placeholder.style.display = 'flex';
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Clear motion boxes
+                motionBoxesContainer.innerHTML = '';
+                motionBoxes = [];
+                
+                // Update UI
+                isActive = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                snapshotBtn.disabled = true;
+                zoomInBtn.disabled = true;
+                zoomOutBtn.disabled = true;
+                resetZoomBtn.disabled = true;
+                fullscreenBtn.disabled = true;
+                motionToggleBtn.disabled = true;
+                cameraSelect.disabled = false;
+                
+                statusDot.className = 'status-dot inactive';
+                statusText.textContent = 'Camera is offline. Click start to begin.';
+                recordingDot.style.color = '#e74c3c';
+                cameraStatusText.textContent = 'Offline';
+                
+                // Hide motion status
+                motionStatus.style.display = 'none';
+                motionBadge.style.display = 'none';
+                waveBadge.style.display = 'none';
+                zoomIndicator.style.display = 'none';
+                
+                // Stop detections
+                if (detectionInterval) {
+                    clearInterval(detectionInterval);
+                    detectionInterval = null;
+                }
+                
+                // Stop motion detection
+                stopMotionDetection();
+                
+                // Hide detection box
+                detectionBox.style.display = 'none';
+                
+                showNotification('Camera stopped', 'info');
+            }
+        });
+        
+        // Take snapshot
+        snapshotBtn.addEventListener('click', () => {
+            if (!isActive) return;
+            
+            // Apply zoom to canvas
+            ctx.save();
+            ctx.scale(currentZoom, currentZoom);
+            ctx.drawImage(video, 0, 0, canvas.width / currentZoom, canvas.height / currentZoom);
+            ctx.restore();
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.download = `aquapoa-snapshot-${Date.now()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            showNotification('📸 Snapshot saved!', 'success');
+        });
+        
+        // Zoom functions
+        zoomInBtn.addEventListener('click', () => {
+            if (currentZoom < MAX_ZOOM) {
+                currentZoom = Math.min(currentZoom + 0.25, MAX_ZOOM);
+                updateZoom();
+            }
+        });
+        
+        zoomOutBtn.addEventListener('click', () => {
+            if (currentZoom > MIN_ZOOM) {
+                currentZoom = Math.max(currentZoom - 0.25, MIN_ZOOM);
+                updateZoom();
+            }
+        });
+        
+        resetZoomBtn.addEventListener('click', () => {
+            currentZoom = MIN_ZOOM;
+            updateZoom();
+        });
+        
+        function updateZoom() {
+            zoomLevel.textContent = currentZoom.toFixed(1) + 'x';
+            zoomIndicator.style.display = 'flex';
+            
+            // Hide zoom indicator after 2 seconds
+            setTimeout(() => {
+                if (currentZoom === MIN_ZOOM) {
+                    zoomIndicator.style.display = 'none';
+                }
+            }, 2000);
+        }
+        
+        // Fullscreen
+        fullscreenBtn.addEventListener('click', () => {
+            const cameraFeed = document.querySelector('.camera-feed');
+            if (cameraFeed.requestFullscreen) {
+                cameraFeed.requestFullscreen();
+            }
+        });
+        
+        // Camera switch
+        cameraSelect.addEventListener('change', async () => {
+            if (isActive) {
+                await stopBtn.click();
+                await startBtn.click();
+            }
+        });
+        
+        // Motion detection toggle
+        motionToggleBtn.addEventListener('click', () => {
+            motionDetectionEnabled = !motionDetectionEnabled;
+            motionToggleBtn.style.background = motionDetectionEnabled ? 'var(--primary-color)' : '';
+            showNotification(`Motion detection ${motionDetectionEnabled ? 'enabled' : 'disabled'}`, 'info');
+            
+            if (!motionDetectionEnabled) {
+                motionBoxesContainer.innerHTML = '';
+                motionBoxes = [];
+                motionBadge.style.display = 'none';
+            }
+        });
+        
+        // Draw video to canvas continuously with zoom
+        function drawVideo() {
+            if (!isActive) return;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Apply zoom
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const sourceWidth = video.videoWidth / currentZoom;
+            const sourceHeight = video.videoHeight / currentZoom;
+            const sourceX = (video.videoWidth - sourceWidth) / 2;
+            const sourceY = (video.videoHeight - sourceHeight) / 2;
+            
+            ctx.drawImage(
+                video, 
+                sourceX, sourceY, sourceWidth, sourceHeight,
+                0, 0, canvas.width, canvas.height
+            );
+            
+            // Draw detection grid
+            drawDetectionGrid();
+            
+            requestAnimationFrame(drawVideo);
+        }
+        
+        // Draw detection grid overlay
+        function drawDetectionGrid() {
+            ctx.strokeStyle = 'rgba(78, 205, 196, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            
+            // Vertical lines
+            for (let x = 0; x < canvas.width; x += 50) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            
+            // Horizontal lines
+            for (let y = 0; y < canvas.height; y += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(y, canvas.height);
+                ctx.stroke();
+            }
+            
+            ctx.setLineDash([]);
+        }
+        
+        // Motion Detection
+        function startMotionDetection() {
+            if (!isActive) return;
+            
+            // Capture frame every 200ms for motion detection
+            motionInterval = setInterval(() => {
+                if (!isActive || !motionDetectionEnabled) return;
+                
+                // Capture current frame
+                const frameCanvas = document.createElement('canvas');
+                frameCanvas.width = video.videoWidth;
+                frameCanvas.height = video.videoHeight;
+                const frameCtx = frameCanvas.getContext('2d');
+                frameCtx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+                
+                const imageData = frameCtx.getImageData(0, 0, frameCanvas.width, frameCanvas.height);
+                
+                if (lastMotionFrame) {
+                    // Compare frames
+                    const motion = detectMotion(lastMotionFrame, imageData);
+                    
+                    if (motion.detected) {
+                        // Show motion badge
+                        motionBadge.style.display = 'flex';
+                        motionText.textContent = `Motion (${motion.regions.length})`;
+                        
+                        // Draw motion boxes
+                        drawMotionBoxes(motion.regions);
+                        
+                        // Check for wave
+                        if (!waveDetectionCooldown) {
+                            checkForWave(motion.regions);
+                        }
+                        
+                        // Add motion alert occasionally
+                        if (Math.random() < 0.01) {
+                            addAlert('motion', 'low', 'Motion detected in pool area');
+                        }
+                    } else {
+                        motionBadge.style.display = 'none';
+                        // Clear motion boxes if no motion
+                        if (motionBoxes.length > 0) {
+                            motionBoxes = [];
+                            motionBoxesContainer.innerHTML = '';
+                        }
+                    }
+                }
+                
+                lastMotionFrame = imageData;
+            }, 200);
+        }
+        
+        function stopMotionDetection() {
+            if (motionInterval) {
+                clearInterval(motionInterval);
+                motionInterval = null;
+            }
+            lastMotionFrame = null;
+        }
+        
+        function detectMotion(frame1, frame2) {
+            const width = frame1.width;
+            const height = frame1.height;
+            const data1 = frame1.data;
+            const data2 = frame2.data;
+            
+            const regionSize = 20;
+            const threshold = 30;
+            const motionThreshold = 10;
+            
+            let motionRegions = [];
+            let motionPixels = 0;
+            
+            for (let y = 0; y < height; y += regionSize) {
+                for (let x = 0; x < width; x += regionSize) {
+                    let diff = 0;
+                    let count = 0;
+                    
+                    for (let ry = 0; ry < regionSize && y + ry < height; ry++) {
+                        for (let rx = 0; rx < regionSize && x + rx < width; rx++) {
+                            const i = ((y + ry) * width + (x + rx)) * 4;
+                            
+                            const rDiff = Math.abs(data1[i] - data2[i]);
+                            const gDiff = Math.abs(data1[i + 1] - data2[i + 1]);
+                            const bDiff = Math.abs(data1[i + 2] - data2[i + 2]);
+                            
+                            diff += (rDiff + gDiff + bDiff) / 3;
+                            count++;
+                        }
+                    }
+                    
+                    const avgDiff = diff / count;
+                    
+                    if (avgDiff > threshold) {
+                        motionRegions.push({
+                            x: x,
+                            y: y,
+                            width: regionSize,
+                            height: regionSize,
+                            intensity: avgDiff
+                        });
+                        motionPixels += regionSize * regionSize;
+                    }
+                }
+            }
+            
+            const motionPercentage = (motionPixels / (width * height)) * 100;
+            
+            return {
+                detected: motionRegions.length > motionThreshold,
+                regions: motionRegions,
+                percentage: motionPercentage
+            };
+        }
+        
+        function drawMotionBoxes(regions) {
+            motionBoxesContainer.innerHTML = '';
+            motionBoxes = regions;
+            
+            regions.forEach((region, index) => {
+                const box = document.createElement('div');
+                box.className = 'motion-box';
+                box.style.left = (region.x * (canvas.width / video.videoWidth)) + 'px';
+                box.style.top = (region.y * (canvas.height / video.videoHeight)) + 'px';
+                box.style.width = (region.width * (canvas.width / video.videoWidth)) + 'px';
+                box.style.height = (region.height * (canvas.height / video.videoHeight)) + 'px';
+                box.style.borderColor = `rgba(243, 156, 18, ${region.intensity / 100})`;
+                box.id = `motion-box-${index}`;
+                motionBoxesContainer.appendChild(box);
+            });
+        }
+        
+        function checkForWave(regions) {
+            // Simple wave detection - look for large connected motion regions
+            if (regions.length > 15) {
+                waveDetectionCooldown = true;
+                
+                // Show wave badge
+                waveBadge.style.display = 'flex';
+                waveText.textContent = 'Wave!';
+                
+                // Create wave popup
+                const wavePopup = document.createElement('div');
+                wavePopup.className = 'wave-detected';
+                wavePopup.textContent = '👋 Wave Detected!';
+                document.querySelector('.camera-feed').appendChild(wavePopup);
+                
+                // Add alert
+                addAlert('wave', 'low', 'Wave detected - Someone waving at camera');
+                
+                // Update detection count
+                detectionCount++;
+                detectionCountSpan.textContent = detectionCount;
+                
+                // Remove popup after 2 seconds
+                setTimeout(() => {
+                    wavePopup.remove();
+                    waveBadge.style.display = 'none';
+                    waveDetectionCooldown = false;
+                }, 2000);
+            }
+        }
+        
+        // Random detection simulation
+        function startDetections() {
+            detectionInterval = setInterval(() => {
+                if (!isActive) return;
+                
+                // Random chance to show detection (5%)
+                if (Math.random() < 0.05) {
+                    detectionCount++;
+                    detectionCountSpan.textContent = detectionCount;
+                    
+                    // Random position for detection box
+                    const x = Math.random() * (canvas.width - 200);
+                    const y = Math.random() * (canvas.height - 200);
+                    
+                    detectionBox.style.display = 'block';
+                    detectionBox.style.left = x + 'px';
+                    detectionBox.style.top = y + 'px';
+                    detectionBox.style.width = '200px';
+                    detectionBox.style.height = '200px';
+                    
+                    // Random detection type
+                    const types = ['Drowning Detected', 'Suspicious Movement', 'Child Alone', 'Distress Signal', 'Urine Detected'];
+                    const colors = ['#e74c3c', '#f39c12', '#3498db', '#e74c3c', '#9b59b6'];
+                    const random = Math.floor(Math.random() * types.length);
+                    
+                    detectionLabel.textContent = types[random];
+                    detectionBox.style.borderColor = colors[random];
+                    detectionLabel.style.background = colors[random];
+                    
+                    // Hide after 3 seconds
+                    setTimeout(() => {
+                        detectionBox.style.display = 'none';
+                    }, 3000);
+                }
+            }, 8000);
+        }
+
+        // ========================================
+        // LIVE DATA UPDATES
+        // ========================================
+        
+        // Initialize all values
+        let ph = 7.2;
+        let temp = 28;
+        let waterLevel = 85;
+        let turbidity = 2.3;
+        let urineRisk = 15;
+        let ammonia = 0.5;
+        let conductivity = 520;
+        
+        // Drowning count
+        let drowningCount = 0;
+        let injuryCount = 0;
+        let intrusionCount = 0;
+        let urineCount = 0;
+        
+        // Update metrics every 3 seconds
+        setInterval(() => {
+            // Randomly fluctuate values to simulate real data
+            ph = 7 + Math.random() * 1.5;
+            temp = 26 + Math.random() * 4;
+            waterLevel = 80 + Math.random() * 15;
+            turbidity = 1 + Math.random() * 3;
+            urineRisk = Math.floor(5 + Math.random() * 30);
+            ammonia = (0.2 + Math.random() * 1.5).toFixed(1);
+            conductivity = 400 + Math.floor(Math.random() * 300);
+            
+            // Update pH
+            document.getElementById('phValue').textContent = ph.toFixed(1);
+            const phPercent = ((ph - 6) / (9 - 6)) * 100;
+            document.getElementById('phProgress').style.width = Math.min(100, Math.max(0, phPercent)) + '%';
+            
+            // Update pH status
+            const phStatus = document.getElementById('phStatus');
+            const phStatusText = document.getElementById('phStatusText');
+            if (ph >= 6.5 && ph <= 8.5) {
+                phStatus.className = 'status-badge good';
+                phStatusText.textContent = 'Optimal';
+            } else if (ph < 6.5 || ph > 8.5) {
+                phStatus.className = 'status-badge warning';
+                phStatusText.textContent = 'Warning';
+            }
+            
+            // Update Temperature
+            document.getElementById('tempValue').textContent = Math.round(temp);
+            const tempPercent = ((temp - 20) / (35 - 20)) * 100;
+            document.getElementById('tempProgress').style.width = Math.min(100, Math.max(0, tempPercent)) + '%';
+            
+            // Update temperature status
+            const tempStatus = document.getElementById('tempStatus');
+            const tempStatusText = document.getElementById('tempStatusText');
+            if (temp >= 24 && temp <= 30) {
+                tempStatus.className = 'status-badge good';
+                tempStatusText.textContent = 'Perfect';
+            } else if (temp < 24 || temp > 30) {
+                tempStatus.className = 'status-badge warning';
+                tempStatusText.textContent = 'Warning';
+            }
+            
+            // Update Water Level
+            document.getElementById('waterValue').textContent = Math.round(waterLevel);
+            document.getElementById('waterProgress').style.width = waterLevel + '%';
+            
+            // Update water level status
+            const waterStatus = document.getElementById('waterStatus');
+            const waterStatusText = document.getElementById('waterStatusText');
+            if (waterLevel >= 50 && waterLevel <= 95) {
+                waterStatus.className = 'status-badge good';
+                waterStatusText.textContent = 'Normal';
+            } else {
+                waterStatus.className = 'status-badge warning';
+                waterStatusText.textContent = 'Warning';
+            }
+            
+            // Update Turbidity
+            document.getElementById('turbidityValue').textContent = turbidity.toFixed(1);
+            const turbPercent = (turbidity / 10) * 100;
+            document.getElementById('turbidityProgress').style.width = Math.min(100, turbPercent) + '%';
+            
+            // Update turbidity status
+            const turbStatus = document.getElementById('turbidityStatus');
+            const turbStatusText = document.getElementById('turbidityStatusText');
+            if (turbidity < 5) {
+                turbStatus.className = 'status-badge good';
+                turbStatusText.textContent = 'Clear';
+            } else {
+                turbStatus.className = 'status-badge warning';
+                turbStatusText.textContent = 'Cloudy';
+            }
+            
+            // Update Urine Risk
+            document.getElementById('urineRiskScore').textContent = urineRisk;
+            const urinePercent = (urineRisk / 50) * 100;
+            const urineProgress = document.getElementById('urineProgress');
+            urineProgress.style.width = Math.min(100, urinePercent) + '%';
+            
+            // Update urine risk status
+            const urineStatus = document.getElementById('urineStatus');
+            const urineStatusText = document.getElementById('urineStatusText');
+            if (urineRisk < 10) {
+                urineProgress.style.background = '#2ecc71';
+                urineStatus.className = 'status-badge good';
+                urineStatusText.textContent = 'Low Risk';
+                document.getElementById('urineBadge').className = 'detection-badge safe';
+                document.getElementById('urineBadge').textContent = 'Safe';
+            } else if (urineRisk >= 10 && urineRisk < 30) {
+                urineProgress.style.background = '#f39c12';
+                urineStatus.className = 'status-badge warning';
+                urineStatusText.textContent = 'Medium Risk';
+                document.getElementById('urineBadge').className = 'detection-badge warning';
+                document.getElementById('urineBadge').textContent = 'Warning';
+            } else {
+                urineProgress.style.background = '#e74c3c';
+                urineStatus.className = 'status-badge danger';
+                urineStatusText.textContent = 'High Risk';
+                document.getElementById('urineBadge').className = 'detection-badge danger';
+                document.getElementById('urineBadge').textContent = 'Alert';
+            }
+            
+            // Update Ammonia
+            document.getElementById('ammoniaValue').textContent = ammonia;
+            const ammoniaPercent = (ammonia / 2) * 100;
+            const ammoniaProgress = document.getElementById('ammoniaProgress');
+            ammoniaProgress.style.width = Math.min(100, ammoniaPercent) + '%';
+            
+            // Update ammonia status
+            const ammoniaStatus = document.getElementById('ammoniaStatus');
+            const ammoniaStatusText = document.getElementById('ammoniaStatusText');
+            if (ammonia < 0.5) {
+                ammoniaProgress.style.background = '#2ecc71';
+                ammoniaStatus.className = 'status-badge good';
+                ammoniaStatusText.textContent = 'Normal';
+            } else if (ammonia >= 0.5 && ammonia < 1) {
+                ammoniaProgress.style.background = '#f39c12';
+                ammoniaStatus.className = 'status-badge warning';
+                ammoniaStatusText.textContent = 'Elevated';
+            } else {
+                ammoniaProgress.style.background = '#e74c3c';
+                ammoniaStatus.className = 'status-badge danger';
+                ammoniaStatusText.textContent = 'High';
+            }
+            
+            // Update Conductivity
+            document.getElementById('conductivityValue').textContent = conductivity;
+            const condPercent = ((conductivity - 200) / (800 - 200)) * 100;
+            const condProgress = document.getElementById('conductivityProgress');
+            condProgress.style.width = Math.min(100, Math.max(0, condPercent)) + '%';
+            
+            // Update conductivity status
+            const condStatus = document.getElementById('conductivityStatus');
+            const condStatusText = document.getElementById('conductivityStatusText');
+            if (conductivity >= 400 && conductivity <= 600) {
+                condProgress.style.background = '#2ecc71';
+                condStatus.className = 'status-badge good';
+                condStatusText.textContent = 'Normal';
+            } else if (conductivity < 400 || conductivity > 600) {
+                condProgress.style.background = '#f39c12';
+                condStatus.className = 'status-badge warning';
+                condStatusText.textContent = 'Abnormal';
+            }
+            
+            // Update gauge values
+            updateGauges();
+            
+            // Random chance to increment detection counts
+            if (Math.random() < 0.2) {
+                drowningCount += Math.floor(Math.random() * 2);
+                document.getElementById('drowningCount').textContent = drowningCount;
+                document.getElementById('drowningTrend').innerHTML = `<i class="fas fa-arrow-up"></i> +${Math.floor(Math.random() * 3)}`;
+                
+                if (drowningCount > 0) {
+                    document.getElementById('drowningBadge').className = 'detection-badge warning';
+                    document.getElementById('drowningBadge').textContent = 'Warning';
+                }
+            }
+            
+            if (Math.random() < 0.15) {
+                injuryCount += Math.floor(Math.random() * 2);
+                document.getElementById('injuryCount').textContent = injuryCount;
+                document.getElementById('injuryTrend').innerHTML = `<i class="fas fa-arrow-up"></i> +${Math.floor(Math.random() * 2)}`;
+                
+                if (injuryCount > 0) {
+                    document.getElementById('injuryBadge').className = 'detection-badge warning';
+                    document.getElementById('injuryBadge').textContent = 'Warning';
+                }
+            }
+            
+            if (Math.random() < 0.1) {
+                intrusionCount += Math.floor(Math.random() * 2);
+                document.getElementById('intrusionCount').textContent = intrusionCount;
+                document.getElementById('intrusionTrend').innerHTML = `<i class="fas fa-arrow-up"></i> +${Math.floor(Math.random() * 2)}`;
+                
+                if (intrusionCount > 0) {
+                    document.getElementById('intrusionBadge').className = 'detection-badge warning';
+                    document.getElementById('intrusionBadge').textContent = 'Warning';
+                }
+            }
+            
+            if (urineRisk > 20 && Math.random() < 0.3) {
+                urineCount++;
+                document.getElementById('urineCount').textContent = urineCount;
+                document.getElementById('urineTrend').innerHTML = `<i class="fas fa-arrow-up"></i> +1`;
+            }
+            
+            // Update stats
+            document.getElementById('totalDetections').textContent = 156 + Math.floor(Math.random() * 10);
+            document.getElementById('avgResponse').textContent = (2.4 + Math.random() * 0.5).toFixed(1) + 's';
+            
+        }, 3000);
+        
+        // Update gauges
+        function updateGauges() {
+            const safetyValue = 70 + Math.floor(Math.random() * 25);
+            const qualityValue = 75 + Math.floor(Math.random() * 20);
+            const healthValue = 95 + Math.floor(Math.random() * 5);
+            
+            document.getElementById('safetyValue').textContent = safetyValue + '%';
+            document.getElementById('qualityValue').textContent = qualityValue + '%';
+            document.getElementById('healthValue').textContent = healthValue + '%';
+            
+            // Rotate gauges
+            document.getElementById('safetyGauge').style.transform = `rotate(${safetyValue * 1.8}deg)`;
+            document.getElementById('qualityGauge').style.transform = `rotate(${qualityValue * 1.8}deg)`;
+            document.getElementById('healthGauge').style.transform = `rotate(${healthValue * 1.8}deg)`;
+        }
+        
+        // Initialize charts
+        function initCharts() {
+            const labels = [];
+            for (let i = 23; i >= 0; i--) {
+                labels.push(i + ':00');
+            }
+            
+            // Generate random data
+            const phData = [];
+            const tempData = [];
+            for (let i = 0; i < 24; i++) {
+                phData.push((7 + Math.random() * 1.5).toFixed(1));
+                tempData.push((26 + Math.random() * 4).toFixed(1));
+            }
+            
+            // pH Chart
+            const phCtx = document.getElementById('phChart').getContext('2d');
+            new Chart(phCtx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'pH Level',
+                        data: phData,
+                        borderColor: '#4ecdc4',
+                        backgroundColor: 'rgba(78, 205, 196, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            min: 6,
+                            max: 9,
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { maxRotation: 45, minRotation: 45 }
+                        }
+                    }
+                }
+            });
+            
+            // Temperature Chart
+            const tempCtx = document.getElementById('tempChart').getContext('2d');
+            new Chart(tempCtx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Temperature °C',
+                        data: tempData,
+                        borderColor: '#ff9f4a',
+                        backgroundColor: 'rgba(255, 159, 74, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            min: 20,
+                            max: 35,
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { maxRotation: 45, minRotation: 45 }
+                        }
+                    }
+                }
+            });
+            
+            // Alert Bar Chart
+            const barCtx = document.getElementById('alertBarChart').getContext('2d');
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Drowning', 'Injury', 'Intrusion', 'Water Quality', 'Urine', 'Other'],
+                    datasets: [{
+                        label: 'Alerts by Type',
+                        data: [12, 8, 5, 15, 7, 3],
+                        backgroundColor: [
+                            '#e74c3c',
+                            '#f39c12',
+                            '#9b59b6',
+                            '#3498db',
+                            '#9b59b6',
+                            '#95a5a6'
+                        ],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+            
+            // Alert Pie Chart
+            const pieCtx = document.getElementById('alertPieChart').getContext('2d');
+            new Chart(pieCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Drowning', 'Injury', 'Intrusion', 'Water Quality', 'Urine', 'Other'],
+                    datasets: [{
+                        data: [12, 8, 5, 15, 7, 3],
+                        backgroundColor: [
+                            '#e74c3c',
+                            '#f39c12',
+                            '#9b59b6',
+                            '#3498db',
+                            '#9b59b6',
+                            '#95a5a6'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: 'var(--text-color)' }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+            
+            // Histogram Chart
+            const histCtx = document.getElementById('histogramChart').getContext('2d');
+            new Chart(histCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['0-10', '11-20', '21-30', '31-40', '41-50'],
+                    datasets: [{
+                        label: 'Frequency',
+                        data: [5, 12, 8, 3, 2],
+                        backgroundColor: 'rgba(78, 205, 196, 0.7)',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        }
+                    }
+                }
+            });
+            
+            // Gantt Chart (simplified as stacked bar)
+            const ganttCtx = document.getElementById('ganttChart').getContext('2d');
+            new Chart(ganttCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Drowning', 'Injury', 'Urine', 'Intrusion'],
+                    datasets: [
+                        {
+                            label: 'Detection Duration (min)',
+                            data: [45, 30, 60, 20],
+                            backgroundColor: '#4ecdc4',
+                            borderRadius: 5
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        }
+                    }
+                }
+            });
+            
+            // Heatmap (simplified as bar chart with color gradient)
+            const heatCtx = document.getElementById('heatmapChart').getContext('2d');
+            new Chart(heatCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Activity Level',
+                        data: [65, 75, 80, 70, 85, 95, 90],
+                        backgroundColor: (context) => {
+                            const value = context.dataset.data[context.dataIndex];
+                            if (value < 70) return 'rgba(46, 204, 113, 0.7)';
+                            if (value < 85) return 'rgba(241, 196, 15, 0.7)';
+                            return 'rgba(231, 76, 60, 0.7)';
+                        },
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        }
+                    }
+                }
+            });
+            
+            // Radar Chart
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['pH', 'Temperature', 'Turbidity', 'Chlorine', 'Ammonia', 'Conductivity'],
+                    datasets: [{
+                        label: 'Current Values',
+                        data: [7.2, 28, 2.3, 1.5, 0.5, 520],
+                        backgroundColor: 'rgba(78, 205, 196, 0.2)',
+                        borderColor: '#4ecdc4',
+                        pointBackgroundColor: '#4ecdc4',
+                        pointBorderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        r: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            pointLabels: { color: 'var(--text-color)' }
+                        }
+                    }
+                }
+            });
+            
+            // Bubble Chart
+            const bubbleCtx = document.getElementById('bubbleChart').getContext('2d');
+            new Chart(bubbleCtx, {
+                type: 'bubble',
+                data: {
+                    datasets: [
+                        {
+                            label: 'pH vs Temperature',
+                            data: [
+                                { x: 7.2, y: 28, r: 10 },
+                                { x: 7.5, y: 29, r: 12 },
+                                { x: 6.8, y: 26, r: 8 },
+                                { x: 8.2, y: 30, r: 15 },
+                                { x: 7.0, y: 27, r: 9 }
+                            ],
+                            backgroundColor: 'rgba(78, 205, 196, 0.7)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'pH Level', color: 'var(--text-color)' },
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            min: 6,
+                            max: 9
+                        },
+                        y: {
+                            title: { display: true, text: 'Temperature °C', color: 'var(--text-color)' },
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            min: 20,
+                            max: 35
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+        
+        // Initialize charts on load
+        initCharts();
+        updateGauges();
+        
+        // Get available cameras on load
+        getCameras();
+
+        // ========================================
+        // SIMULATION FUNCTIONS
+        // ========================================
+        
+        window.simulateDrowning = function() {
+            showNotification('🚨 DROWNING ALERT - Check camera feed!', 'error');
+            
+            // Show detection box on camera
+            if (isActive && detectionBox) {
+                detectionBox.style.display = 'block';
+                detectionBox.style.left = '30%';
+                detectionBox.style.top = '30%';
+                detectionBox.style.width = '200px';
+                detectionBox.style.height = '200px';
+                detectionLabel.textContent = 'DROWNING DETECTED';
+                detectionLabel.style.background = '#e74c3c';
+                detectionBox.style.borderColor = '#e74c3c';
+                
+                setTimeout(() => {
+                    detectionBox.style.display = 'none';
+                }, 5000);
+            }
+            
+            // Add alert to panel
+            addAlert('drowning', 'high', '⚠️ DROWNING DETECTED in deep end - Immediate action required!');
+            
+            // Increment count
+            drowningCount++;
+            document.getElementById('drowningCount').textContent = drowningCount;
+            document.getElementById('drowningBadge').className = 'detection-badge danger';
+            document.getElementById('drowningBadge').textContent = 'ALERT';
+            document.getElementById('drowningTrend').innerHTML = '<i class="fas fa-arrow-up"></i> +1';
+        };
+
+        window.simulateInjury = function() {
+            showNotification('⚠️ Injury detected - Check pool area', 'warning');
+            
+            // Add alert to panel
+            addAlert('injury', 'medium', '⚠️ Injury detected near diving board');
+            
+            // Increment count
+            injuryCount++;
+            document.getElementById('injuryCount').textContent = injuryCount;
+            document.getElementById('injuryBadge').className = 'detection-badge warning';
+            document.getElementById('injuryBadge').textContent = 'Warning';
+            document.getElementById('injuryTrend').innerHTML = '<i class="fas fa-arrow-up"></i> +1';
+        };
+
+        window.simulateIntrusion = function() {
+            showNotification('🚫 Intrusion detected - Unauthorized access', 'warning');
+            
+            // Add alert to panel
+            addAlert('intrusion', 'high', '🚫 Unauthorized access - Equipment room');
+            
+            // Increment count
+            intrusionCount++;
+            document.getElementById('intrusionCount').textContent = intrusionCount;
+            document.getElementById('intrusionBadge').className = 'detection-badge danger';
+            document.getElementById('intrusionBadge').textContent = 'ALERT';
+            document.getElementById('intrusionTrend').innerHTML = '<i class="fas fa-arrow-up"></i> +1';
+        };
+
+        window.simulateUrine = function() {
+            showNotification('🧪 Urine detected - Water quality affected', 'warning');
+            
+            // Add alert to panel
+            addAlert('urine', 'medium', '🧪 Urine detected - Ammonia levels elevated');
+            
+            // Increment urine count
+            urineCount++;
+            document.getElementById('urineCount').textContent = urineCount;
+            document.getElementById('urineBadge').className = 'detection-badge warning';
+            document.getElementById('urineBadge').textContent = 'Warning';
+            document.getElementById('urineTrend').innerHTML = '<i class="fas fa-arrow-up"></i> +1';
+            
+            // Update urine risk
+            document.getElementById('urineRiskScore').textContent = 35;
+            document.getElementById('urineProgress').style.width = '70%';
+            document.getElementById('urineProgress').style.background = '#e74c3c';
+            document.getElementById('urineStatus').className = 'status-badge danger';
+            document.getElementById('urineStatusText').textContent = 'High Risk';
+        };
+
+        window.simulateEmergency = function() {
+            showNotification('🔴 EMERGENCY TEST - Contact Brian: 0703 475452', 'error');
+            
+            // Add multiple alerts
+            addAlert('emergency', 'high', '🔴 EMERGENCY - Contact Brian: 0703 475452');
+            addAlert('emergency', 'high', '🔴 EMERGENCY - Contact Douglas: 0746 462294');
+            
+            // Show detection box
+            if (isActive && detectionBox) {
+                detectionBox.style.display = 'block';
+                detectionBox.style.left = '40%';
+                detectionBox.style.top = '40%';
+                detectionBox.style.width = '250px';
+                detectionBox.style.height = '250px';
+                detectionLabel.textContent = 'EMERGENCY - CALL ADMIN';
+                detectionLabel.style.background = '#e74c3c';
+                detectionBox.style.borderColor = '#e74c3c';
+                detectionBox.style.borderWidth = '4px';
+                
+                setTimeout(() => {
+                    detectionBox.style.display = 'none';
+                }, 8000);
+            }
+        };
+
+        // Helper to add alert to panel
+        function addAlert(type, severity, message) {
+            const alertsList = document.getElementById('alertsList');
+            const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            
+            const alertHtml = `
+                <div class="alert-item ${severity}">
+                    <div class="alert-info">
+                        <span class="alert-type ${type}">${type.toUpperCase()}</span>
+                        <span class="alert-message">${message}</span>
+                        <span class="alert-time">${time}</span>
+                    </div>
+                    <div class="alert-actions">
+                        <button class="alert-btn" onclick="acknowledgeAlert(this)">Acknowledge</button>
+                    </div>
+                </div>
+            `;
+            
+            alertsList.insertAdjacentHTML('afterbegin', alertHtml);
+            
+            // Keep only last 10 alerts
+            while (alertsList.children.length > 10) {
+                alertsList.removeChild(alertsList.lastChild);
+            }
+        }
+
+        // Acknowledge alert
+        window.acknowledgeAlert = function(btn) {
+            const alertItem = btn.closest('.alert-item');
+            alertItem.style.opacity = '0.5';
+            btn.textContent = 'Acknowledged';
+            btn.disabled = true;
+            showNotification('Alert acknowledged', 'success');
+        };
+
+        // Filter alerts
+        document.querySelectorAll('.alert-filter').forEach(filter => {
+            filter.addEventListener('click', () => {
+                document.querySelectorAll('.alert-filter').forEach(f => f.classList.remove('active'));
+                filter.classList.add('active');
+                
+                const filterValue = filter.dataset.filter;
+                const alerts = document.querySelectorAll('.alert-item');
+                
+                alerts.forEach(alert => {
+                    if (filterValue === 'all' || alert.classList.contains(filterValue)) {
+                        alert.style.display = 'flex';
+                    } else {
+                        alert.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Export table function
+        window.exportTable = function(type) {
+            showNotification(`Exporting ${type} data...`, 'info');
+        };
+
+        // Chatbot functionality
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendMessage');
+        const chatMessages = document.getElementById('chatMessages');
+        const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+        chatbotBtn.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+        });
+
+        sendBtn.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage(message, 'user');
+            chatInput.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                let response = '';
+                const lowerMsg = message.toLowerCase();
+                
+                if (lowerMsg.includes('ph')) {
+                    response = `Current pH level is ${ph.toFixed(1)} which is ${ph >= 6.5 && ph <= 8.5 ? 'optimal' : 'outside safe range'}.`;
+                } else if (lowerMsg.includes('temp') || lowerMsg.includes('temperature')) {
+                    response = `Current water temperature is ${Math.round(temp)}°C which is ${temp >= 24 && temp <= 30 ? 'perfect for swimming' : 'outside ideal range'}.`;
+                } else if (lowerMsg.includes('urine') || lowerMsg.includes('ammonia')) {
+                    response = `Urine risk score: ${urineRisk}. Ammonia level: ${ammonia} ppm. ${urineRisk < 10 ? 'Water is clean.' : urineRisk < 30 ? 'Moderate contamination detected.' : 'High contamination - treatment recommended.'}`;
+                } else if (lowerMsg.includes('alert')) {
+                    response = `There are ${document.querySelectorAll('.alert-item').length} active alerts.`;
+                } else if (lowerMsg.includes('quality')) {
+                    response = `Water quality: pH ${ph.toFixed(1)}, Temperature ${Math.round(temp)}°C, Turbidity ${turbidity.toFixed(1)} NTU, Urine Risk: ${urineRisk}. All parameters normal.`;
+                } else if (lowerMsg.includes('motion')) {
+                    response = `Motion detection is ${motionDetectionEnabled ? 'active' : 'disabled'}. Currently tracking ${motionBoxes.length} motion regions.`;
+                } else if (lowerMsg.includes('wave')) {
+                    response = `Wave detection is active. Try waving at the camera!`;
+                } else if (lowerMsg.includes('zoom')) {
+                    response = `Current zoom level is ${currentZoom.toFixed(1)}x. Use the zoom buttons to adjust.`;
+                } else {
+                    response = `Current readings: pH ${ph.toFixed(1)}, Temperature ${Math.round(temp)}°C, Water Level ${Math.round(waterLevel)}%, Urine Risk: ${urineRisk}. Motion: ${motionBoxes.length} regions. Ask me about specific metrics!`;
+                }
+                
+                addChatMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function addChatMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = text;
+            
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'message-time';
+            timeSpan.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.appendChild(contentDiv);
+            messageDiv.appendChild(timeSpan);
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Suggestion chips
+        suggestionChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chatInput.value = chip.textContent;
+                sendChatMessage();
+            });
+        });
+
+        // Notification function
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.position = 'fixed';
+            notification.style.top = '100px';
+            notification.style.right = '30px';
+            notification.style.padding = '15px 25px';
+            notification.style.borderRadius = '50px';
+            notification.style.background = type === 'error' ? 'rgba(231, 76, 60, 0.9)' : 
+                                            type === 'warning' ? 'rgba(243, 156, 18, 0.9)' : 
+                                            'rgba(46, 204, 113, 0.9)';
+            notification.style.color = 'white';
+            notification.style.backdropFilter = 'blur(10px)';
+            notification.style.zIndex = '9999';
+            notification.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+            notification.style.animation = 'slideIn 0.3s ease';
+            notification.innerHTML = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

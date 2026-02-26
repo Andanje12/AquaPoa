@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AquaPoa AI Pool Safety</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Additional About Page Specific Styles */
+        .about-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 60px;
+            text-align: center;
+        }
+
+        .about-hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .about-hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 30px var(--shadow-color);
+        }
+
+        .about-hero h1 span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Mission & Vision Cards */
+        .mission-vision {
+            padding: 80px 20px;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mv-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 50px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            animation: cardShimmer 6s linear infinite;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .mv-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3rem;
+            color: white;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        .mv-card h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .mv-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Stats Section */
+        .about-stats {
+            padding: 60px 20px 100px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            transition: all 0.4s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        /* Safety Parameters Section - NEW */
+        .safety-parameters {
+            padding: 80px 20px;
+        }
+
+        .parameters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .parameter-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+            transition: all 0.4s;
+        }
+
+        .parameter-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .parameter-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .parameter-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .parameter-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .parameter-range {
+            background: rgba(255,255,255,0.05);
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .parameter-desc {
+            color: var(--text-color);
+            opacity: 0.9;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .parameter-impact {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        .impact-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .impact-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .impact-list li {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .impact-list li i {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 70px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .section-title span::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .team-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .team-card:hover .team-image {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .team-info .role {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .team-info .bio {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .team-social a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 80px 20px;
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, var(--primary-color), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.4s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            box-shadow: 0 0 30px var(--primary-color);
+            z-index: 2;
+        }
+
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .timeline-desc {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        /* Technology Stack */
+        .tech-section {
+            padding: 80px 20px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tech-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            transition: all 0.4s;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .tech-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        .tech-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .tech-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* Why It Matters Section - NEW */
+        .why-matters {
+            padding: 80px 20px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .matters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .matters-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .matters-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .matters-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .matters-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .matters-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cta-card {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 60px;
+            color: white;
+        }
+
+        .cta-card h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-card p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 16px 42px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-btn-light {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .cta-btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .parameters-grid,
+            .matters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-hero h1 { font-size: 3.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .tech-grid { grid-template-columns: repeat(2, 1fr); }
+            .timeline::before { left: 30px; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-content { width: calc(100% - 60px); margin-left: 60px; }
+            .timeline-dot { left: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 { font-size: 2.5rem; }
+            .mv-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .tech-grid { grid-template-columns: 1fr; }
+            .parameters-grid,
+            .matters-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-card { padding: 40px 20px; }
+            .cta-card h2 { font-size: 2rem; }
+            .cta-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR - Only Home, About, Education, Live Demo, FAQ, Contact -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo" onclick="location.href='index.html'">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="educational.html">Education</a>
+                <a href="live-demo.html">Live Demo</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean">
+                            <span class="color-dot" style="background: #4ecdc4;"></span>
+                            Ocean
+                        </div>
+                        <div class="theme-option" data-theme="space">
+                            <span class="color-dot" style="background: #9b87f5;"></span>
+                            Space
+                        </div>
+                        <div class="theme-option" data-theme="desert">
+                            <span class="color-dot" style="background: #f4a261;"></span>
+                            Desert
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <span class="color-dot" style="background: #81c784;"></span>
+                            Forest
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <span class="color-dot" style="background: #ff9f4a;"></span>
+                            Sunset
+                        </div>
+                        <div class="theme-option" data-theme="arctic">
+                            <span class="color-dot" style="background: #76c7f0;"></span>
+                            Arctic
+                        </div>
+                        <div class="theme-option" data-theme="lavender">
+                            <span class="color-dot" style="background: #b19cd9;"></span>
+                            Lavender
+                        </div>
+                        <div class="theme-option" data-theme="midnight">
+                            <span class="color-dot" style="background: #7b2cbf;"></span>
+                            Midnight
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ABOUT HERO SECTION -->
+    <section class="about-hero">
+        <div class="waves"></div>
+        <div class="waves waves-2"></div>
+        
+        <div class="about-hero-content" data-aos="fade-up">
+            <h1>About <span>AquaPoa</span></h1>
+            <p>We're on a mission to make swimming pools safer using cutting-edge artificial intelligence and real-time monitoring systems.</p>
+        </div>
+    </section>
+
+    <!-- MISSION & VISION -->
+    <section class="mission-vision">
+        <div class="mv-grid">
+            <div class="mv-card" data-aos="flip-right">
+                <div class="mv-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h2>Our Mission</h2>
+                <p>To eliminate drowning incidents worldwide through advanced AI technology, providing real-time monitoring and instant alerts that save lives.</p>
+            </div>
+            
+            <div class="mv-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="mv-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h2>Our Vision</h2>
+                <p>A world where every swimming pool is equipped with intelligent safety systems, making water activities safe for everyone, everywhere.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="about-stats">
+        <div class="stats-grid">
+            <div class="stat-item" data-aos="zoom-in">
+                <div class="stat-number counter" data-target="99.9">0</div>
+                <div class="stat-label">Detection Accuracy</div>
+            </div>
+            
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-number counter" data-target="10">0</div>
+                <div class="stat-label">Response (seconds)</div>
+            </div>
+            
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-number counter" data-target="24">0</div>
+                <div class="stat-label">Hour Monitoring</div>
+            </div>
+            
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-number counter" data-target="100">0</div>
+                <div class="stat-label">Pools Protected</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFETY PARAMETERS SECTION - NEW (Why these matter) -->
+    <section class="safety-parameters">
+        <h2 class="section-title" data-aos="fade-up">
+            Why These <span>Parameters</span> Matter
+        </h2>
+        
+        <div class="parameters-grid">
+            <!-- Temperature -->
+            <div class="parameter-card" data-aos="fade-right">
+                <div class="parameter-header">
+                    <div class="parameter-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h3>Temperature</h3>
+                </div>
+                <div class="parameter-range">Ideal: 24°C - 30°C</div>
+                <p class="parameter-desc">
+                    Water temperature affects both safety and comfort. Temperatures above 30°C promote bacterial growth, while below 24°C can cause hypothermia and muscle cramps.
+                </p>
+                <div class="parameter-impact">
+                    <div class="impact-title">Health Impact:</div>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-circle"></i> >30°C: Bacteria multiply rapidly, increased infection risk</li>
+                        <li><i class="fas fa-circle"></i> 24-30°C: Ideal for swimming, safe bacteria levels</li>
+                        <li><i class="fas fa-circle"></i> <24°C: Risk of hypothermia, muscle cramps</li>
+                        <li><i class="fas fa-circle"></i> Sudden changes can cause shock or drowning</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- pH Level -->
+            <div class="parameter-card" data-aos="fade-up">
+                <div class="parameter-header">
+                    <div class="parameter-icon">
+                        <i class="fas fa-droplet"></i>
+                    </div>
+                    <h3>pH Level</h3>
+                </div>
+                <div class="parameter-range">Ideal: 7.2 - 7.8</div>
+                <p class="parameter-desc">
+                    pH measures how acidic or basic the water is. It directly affects chlorine effectiveness, swimmer comfort, and equipment longevity.
+                </p>
+                <div class="parameter-impact">
+                    <div class="impact-title">Health Impact:</div>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-circle"></i> <7.0: Acidic water causes eye/skin irritation</li>
+                        <li><i class="fas fa-circle"></i> 7.2-7.8: Chlorine works best, comfortable for swimmers</li>
+                        <li><i class="fas fa-circle"></i> >8.0: Chlorine ineffective, scale formation</li>
+                        <li><i class="fas fa-circle"></i> Unbalanced pH = eye burning, dry skin, damaged hair</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chlorine -->
+            <div class="parameter-card" data-aos="fade-left">
+                <div class="parameter-header">
+                    <div class="parameter-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Chlorine</h3>
+                </div>
+                <div class="parameter-range">Ideal: 1.0 - 3.0 ppm</div>
+                <p class="parameter-desc">
+                    Chlorine kills bacteria, viruses, and algae. Proper levels ensure water is disinfected without causing irritation to swimmers.
+                </p>
+                <div class="parameter-impact">
+                    <div class="impact-title">Health Impact:</div>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-circle"></i> <1.0 ppm: Bacteria survive, infection risk high</li>
+                        <li><i class="fas fa-circle"></i> 1-3 ppm: Safe disinfection, no irritation</li>
+                        <li><i class="fas fa-circle"></i> >3 ppm: Eye/skin irritation, breathing issues</li>
+                        <li><i class="fas fa-circle"></i> Chloramines cause "pool smell" and red eyes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="parameters-grid" style="margin-top: 30px;">
+            <!-- Water Level -->
+            <div class="parameter-card" data-aos="fade-right">
+                <div class="parameter-header">
+                    <div class="parameter-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3>Water Level</h3>
+                </div>
+                <div class="parameter-range">Ideal: 50% - 95%</div>
+                <p class="parameter-desc">
+                    Proper water level ensures skimmers work correctly and pumps don't run dry, preventing equipment damage and maintaining circulation.
+                </p>
+                <div class="parameter-impact">
+                    <div class="impact-title">Safety Impact:</div>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-circle"></i> Low level: Pump damage, poor circulation</li>
+                        <li><i class="fas fa-circle"></i> Ideal: Efficient skimming, proper filtration</li>
+                        <li><i class="fas fa-circle"></i> High level: Skimmers ineffective, debris accumulates</li>
+                        <li><i class="fas fa-circle"></i> Affects chemical distribution across pool</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Turbidity -->
+            <div class="parameter-card" data-aos="fade-up">
+                <div class="parameter-header">
+                    <div class="parameter-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Turbidity</h3>
+                </div>
+                <div class="parameter-range">Ideal: <5 NTU</div>
+                <p class="parameter-desc">
+                    Turbidity measures water clarity. Cloudy water can hide swimmers in distress and indicates poor filtration or contamination.
+                </p>
+                <div class="parameter-impact">
+                    <div class="impact-title">Safety Impact:</div>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-circle"></i> <2 NTU: Crystal clear, easy to spot swimmers</li>
+                        <li><i class="fas fa-circle"></i> 2-5 NTU: Slightly cloudy, reduced visibility</li>
+                        <li><i class="fas fa-circle"></i> >5 NTU: Can't see bottom, drowning risk high</li>
+                        <li><i class="fas fa-circle"></i> Bacteria can hide in cloudy water</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Urine Detection -->
+            <div class="parameter-card" data-aos="fade-left">
+                <div class="parameter-header">
+                    <div class="parameter-icon">
+                        <i class="fas fa-biohazard"></i>
+                    </div>
+                    <h3>Urine Detection</h3>
+                </div>
+                <div class="parameter-range">Safe: 0-10 Risk Score</div>
+                <p class="parameter-desc">
+                    Urine reacts with chlorine to form chloramines, which cause eye irritation, respiratory issues, and that "pool smell".
+                </p>
+                <div class="parameter-impact">
+                    <div class="impact-title">Health Impact:</div>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-circle"></i> Ammonia: Indicates urine contamination</li>
+                        <li><i class="fas fa-circle"></i> Chloramines: Cause red eyes, asthma symptoms</li>
+                        <li><i class="fas fa-circle"></i> High levels: Can trigger allergic reactions</li>
+                        <li><i class="fas fa-circle"></i> Affects air quality around pool</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY IT MATTERS SECTION - Additional explanations -->
+    <section class="why-matters">
+        <h2 class="section-title" data-aos="fade-up">
+            What Makes <span>Water Safe?</span>
+        </h2>
+        
+        <div class="matters-grid">
+            <div class="matters-card" data-aos="zoom-in">
+                <div class="matters-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Drowning Prevention</h3>
+                <p>Our AI detects drowning within 10 seconds, 3x faster than human lifeguards. Clear water (low turbidity) is essential for accurate detection.</p>
+            </div>
+            
+            <div class="matters-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="matters-icon">
+                    <i class="fas fa-bacteria"></i>
+                </div>
+                <h3>Bacteria Control</h3>
+                <p>Proper chlorine and pH levels kill E. coli, Salmonella, and Cryptosporidium. 1 ppm chlorine kills most bacteria in under 1 minute.</p>
+            </div>
+            
+            <div class="matters-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="matters-icon">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <h3>Respiratory Health</h3>
+                <p>Chloramines from urine cause asthma attacks and lung irritation. Our urine detection prevents chloramine formation before it starts.</p>
+            </div>
+            
+            <div class="matters-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="matters-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>Swimmer Comfort</h3>
+                <p>Balanced pH (7.2-7.8) prevents red eyes and dry skin. 90% of swimmers report discomfort when pH is outside ideal range.</p>
+            </div>
+            
+            <div class="matters-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="matters-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Temperature Safety</h3>
+                <p>Water above 30°C breeds Legionella bacteria. Below 24°C increases drowning risk by 40% due to muscle cramps and hypothermia.</p>
+            </div>
+            
+            <div class="matters-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="matters-icon">
+                    <i class="fas fa-child"></i>
+                </div>
+                <h3>Child Safety</h3>
+                <p>Children are more vulnerable to contaminated water. Their developing immune systems require strict water quality standards.</p>
+            </div>
+            
+            <div class="matters-card" data-aos="zoom-in" data-aos-delay="600">
+                <div class="matters-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <h3>Air Quality</h3>
+                <p>Pool air quality affects lifeguards and swimmers. Chloramines evaporate and cause "lifeguard lung" over time.</p>
+            </div>
+            
+            <div class="matters-card" data-aos="zoom-in" data-aos-delay="700">
+                <div class="matters-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Long-term Health</h3>
+                <p>Regular exposure to improperly treated water can cause chronic skin conditions, respiratory disease, and weakened immune system.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section class="team-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Meet Our <span>Team</span>
+        </h2>
+        
+        <div class="team-grid">
+            <!-- Brian -->
+            <div class="team-card" data-aos="flip-right">
+                <img src="images/profile/brian.jpg" alt="Brian Kipngeno" class="team-image" onerror="this.src='https://ui-avatars.com/api/?name=Brian+Kipngeno&background=4ecdc4&color=fff&size=400'">
+                <div class="team-info">
+                    <h3>Brian Kipngeno</h3>
+                    <div class="role">Founder & Lead Developer</div>
+                    <p class="bio">AI specialist with 8+ years experience in computer vision and machine learning. Passionate about using technology to save lives.</p>
+                    <div class="team-social">
+                        <a href="tel:+254703475452"><i class="fas fa-phone"></i></a>
+                        <a href="https://wa.me/254703475452"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:brian@aquapoa.com"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Douglas -->
+            <div class="team-card" data-aos="flip-left" data-aos-delay="200">
+                <img src="images/profile/douglas.jpg" alt="Douglas Andanje" class="team-image" onerror="this.src='https://ui-avatars.com/api/?name=Douglas+Andanje&background=00a8ff&color=fff&size=400'">
+                <div class="team-info">
+                    <h3>Douglas Andanje</h3>
+                    <div class="role">Co-Founder & Safety Expert</div>
+                    <p class="bio">Former lifeguard with 10+ years of water safety experience. Combines practical knowledge with technology to create effective solutions.</p>
+                    <div class="team-social">
+                        <a href="tel:+254746462294"><i class="fas fa-phone"></i></a>
+                        <a href="https://wa.me/254746462294"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:douglas@aquapoa.com"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section class="timeline-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Our <span>Journey</span>
+        </h2>
+        
+        <div class="timeline">
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-title">The Idea is Born</div>
+                    <div class="timeline-desc">Brian and Douglas, frustrated by preventable drowning incidents, decide to combine AI technology with water safety.</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-title">First Prototype</div>
+                    <div class="timeline-desc">Developed the first working prototype achieving 95% accuracy in drowning detection.</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-title">AquaPoa Founded</div>
+                    <div class="timeline-desc">Officially launched AquaPoa with the mission to make pools safer using AI.</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-title">First Installation</div>
+                    <div class="timeline-desc">Installed the system in 10 local pools, receiving positive feedback and valuable data.</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-title">Expansion</div>
+                    <div class="timeline-desc">Expanding to 100+ pools across East Africa, saving more lives every day.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY STACK -->
+    <section class="tech-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Our <span>Technology</span>
+        </h2>
+        
+        <div class="tech-grid">
+            <div class="tech-card" data-aos="zoom-in">
+                <i class="fas fa-brain tech-icon"></i>
+                <h3>AI & Machine Learning</h3>
+                <p>Advanced neural networks for real-time detection and analysis of drowning, injuries, and water quality.</p>
+            </div>
+            
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-video tech-icon"></i>
+                <h3>Computer Vision</h3>
+                <p>High-accuracy visual recognition of swimmers, potential dangers, and urine detection through water color analysis.</p>
+            </div>
+            
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-cloud-sun tech-icon"></i>
+                <h3>IoT Sensors</h3>
+                <p>Real-time monitoring of pH, temperature, turbidity, chlorine, and ammonia levels with 99.9% accuracy.</p>
+            </div>
+            
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-bell tech-icon"></i>
+                <h3>Instant Alert System</h3>
+                <p>Multi-channel notifications via SMS, WhatsApp, and app for immediate emergency response within 10 seconds.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="cta-card" data-aos="zoom-in">
+            <h2>Join Us in Saving Lives</h2>
+            <p>Be part of the mission to make swimming pools safer for everyone.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="cta-btn cta-btn-light">
+                    <i class="fas fa-handshake"></i> Partner With Us
+                </a>
+                <a href="live-demo.html" class="cta-btn cta-btn-outline">
+                    <i class="fas fa-play"></i> See Live Demo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+            <div class="notification-dot"></div>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <img src="images/Aqua-logo1.png" alt="Aqua AI" onerror="this.src='https://via.placeholder.com/45x45?text=AI'">
+                <h3>Aqua AI</h3>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        🌊 Hi! I'm Aqua AI. Ask me about our team, mission, or why water parameters matter!
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask about our company...">
+                <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <div class="chatbot-suggestions">
+                <span class="suggestion-chip">Who founded AquaPoa?</span>
+                <span class="suggestion-chip">Why does pH matter?</span>
+                <span class="suggestion-chip">What is urine risk?</span>
+                <span class="suggestion-chip">Safe temperature range</span>
+                <span class="suggestion-chip">Contact Brian</span>
+                <span class="suggestion-chip">Your technology</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER - Updated with correct links -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system protecting swimmers with advanced technology including urine detection and water quality monitoring.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="educational.html"><i class="fas fa-chevron-right"></i> Education</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        if (bubblesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDelay = Math.random() * 8 + 's';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseFloat(counter.dataset.target);
+                    const duration = 2000;
+                    const step = target / (duration / 10);
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            if (Number.isInteger(target)) {
+                                counter.textContent = Math.floor(current);
+                            } else {
+                                counter.textContent = current.toFixed(1);
+                            }
+                        }
+                    }, 10);
+                    
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => observer.observe(counter));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Theme dropdown toggle
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+        
+        if (themeBtn && themeDropdown) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeDropdown.style.opacity = '1';
+                themeDropdown.style.visibility = 'visible';
+                themeDropdown.style.transform = 'translateY(0)';
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                    themeDropdown.style.opacity = '0';
+                    themeDropdown.style.visibility = 'hidden';
+                    themeDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+        }
+
+        // Chatbot functionality
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendMessage');
+        const chatMessages = document.getElementById('chatMessages');
+        const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+        chatbotBtn.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+        });
+
+        sendBtn.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            addChatMessage(message, 'user');
+            chatInput.value = '';
+            
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                removeTypingIndicator();
+                const response = getAIResponse(message);
+                addChatMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function addChatMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = text;
+            
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'message-time';
+            const now = new Date();
+            timeSpan.textContent = now.getHours() + ':' + now.getMinutes().toString().padStart(2, '0');
+            
+            messageDiv.appendChild(contentDiv);
+            messageDiv.appendChild(timeSpan);
+            chatMessages.appendChild(messageDiv);
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function getAIResponse(message) {
+            const lowerMsg = message.toLowerCase();
+            
+            if (lowerMsg.includes('brian') || lowerMsg.includes('founder')) {
+                return "👨‍💼 Brian Kipngeno is our Founder & Lead Developer. Contact: +254 703 475452";
+            }
+            else if (lowerMsg.includes('douglas') || lowerMsg.includes('co-founder')) {
+                return "👨‍💼 Douglas Andanje is our Co-Founder & Safety Expert. Contact: +254 746 462294";
+            }
+            else if (lowerMsg.includes('ph')) {
+                return "🧪 pH should be 7.2-7.8. Below 7.0 causes eye irritation, above 8.0 makes chlorine ineffective.";
+            }
+            else if (lowerMsg.includes('temperature') || lowerMsg.includes('temp')) {
+                return "🌡️ Ideal water temperature: 24°C - 30°C. Above 30°C grows bacteria, below 24°C risks hypothermia.";
+            }
+            else if (lowerMsg.includes('chlorine')) {
+                return "🧪 Chlorine should be 1-3 ppm. Too low = bacteria, too high = skin/eye irritation.";
+            }
+            else if (lowerMsg.includes('urine') || lowerMsg.includes('ammonia')) {
+                return "🚽 Urine reacts with chlorine to form chloramines - that 'pool smell'. Causes red eyes and breathing issues.";
+            }
+            else if (lowerMsg.includes('turbidity') || lowerMsg.includes('clear')) {
+                return "👁️ Turbidity should be <5 NTU. Cloudy water hides swimmers and indicates contamination.";
+            }
+            else if (lowerMsg.includes('mission')) {
+                return "🎯 Our mission: Eliminate drowning incidents worldwide through AI technology.";
+            }
+            else if (lowerMsg.includes('vision')) {
+                return "👁️ Our vision: A world where every pool has intelligent safety systems.";
+            }
+            else {
+                return "I'm Aqua AI. Ask me about pH, temperature, chlorine, urine detection, or our team!";
+            }
+        }
+
+        suggestionChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chatInput.value = chip.textContent;
+                sendChatMessage();
+            });
+        });
+    </script>
+</body>
+</html>

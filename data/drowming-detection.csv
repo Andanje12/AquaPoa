@@ -1,0 +1,16 @@
+timestamp,detection_status,confidence,zone,alert_sent,response_time
+2024-01-15 08:23,false,0,Zone A,false,0
+2024-01-15 09:15,false,0,Zone B,false,0
+2024-01-15 10:30,false,0,Zone A,false,0
+2024-01-15 11:45,false,0,Zone C,false,0
+2024-01-15 12:20,true,95,Zone B,true,8
+2024-01-15 12:21,false,0,Zone B,false,0
+2024-01-15 13:10,false,0,Zone A,false,0
+2024-01-15 14:25,false,0,Zone C,false,0
+2024-01-15 15:30,false,0,Zone A,false,0
+2024-01-15 16:15,false,0,Zone B,false,0
+2024-01-15 17:00,false,0,Zone C,false,0
+2024-01-15 18:30,true,87,Zone A,true,12
+2024-01-15 18:31,false,0,Zone A,false,0
+2024-01-15 19:45,false,0,Zone B,false,0
+2024-01-15 20:20,false,0,Zone C,false,0

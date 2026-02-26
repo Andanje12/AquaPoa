@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Resources - AquaPoa AI Pool Safety</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Additional Educational Page Specific Styles */
+        .edu-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 60px;
+            text-align: center;
+        }
+
+        .edu-hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .edu-hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 30px var(--shadow-color);
+        }
+
+        .edu-hero h1 span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .edu-hero p {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            padding: 40px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .stat-box i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .stat-box .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-box .label {
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Topic Cards */
+        .topics-section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 50px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .topic-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .topic-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .topic-card:hover .topic-image {
+            transform: scale(1.05);
+        }
+
+        .topic-content {
+            padding: 30px;
+        }
+
+        .topic-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .topic-content p {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .topic-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-color);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .topic-meta i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+
+        /* Swimming History Timeline */
+        .history-section {
+            padding: 80px 20px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, var(--primary-color), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            position: relative;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            box-shadow: 0 0 30px var(--primary-color);
+            z-index: 2;
+        }
+
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        /* Safety Tips Grid */
+        .safety-section {
+            padding: 80px 20px;
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .safety-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .safety-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .safety-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .safety-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .safety-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .safety-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .safety-card .tip-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            font-weight: 900;
+            opacity: 0.1;
+            color: var(--primary-color);
+        }
+
+        /* Drowning Prevention */
+        .prevention-section {
+            padding: 60px 20px;
+        }
+
+        .prevention-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .prevention-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 40px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .prevention-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .prevention-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .prevention-content p {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .prevention-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .prevention-content li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+        }
+
+        .prevention-content li i {
+            color: var(--success-color);
+        }
+
+        /* Kids Corner */
+        .kids-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(var(--primary-color-rgb), 0.1), rgba(var(--secondary-color-rgb), 0.1));
+        }
+
+        .kids-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .kids-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .kids-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .kids-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9f4a, #ff6b6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .kids-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .kids-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .kids-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff9f4a, #ff6b6b);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .kids-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+
+        /* Facts Slider */
+        .facts-section {
+            padding: 80px 20px;
+        }
+
+        .facts-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .fact-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: all 0.4s;
+        }
+
+        .fact-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .fact-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .fact-content {
+            flex: 1;
+        }
+
+        .fact-content h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .fact-content p {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Download Section */
+        .download-section {
+            padding: 60px 20px;
+        }
+
+        .download-card {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .download-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .download-left i {
+            font-size: 4rem;
+            color: white;
+        }
+
+        .download-left h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .download-left p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .download-btn {
+            padding: 18px 45px;
+            background: white;
+            border: none;
+            border-radius: 60px;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .safety-grid { grid-template-columns: repeat(2, 1fr); }
+            .kids-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 992px) {
+            .edu-hero h1 { font-size: 3.5rem; }
+            .topics-grid { grid-template-columns: repeat(2, 1fr); }
+            .prevention-grid { grid-template-columns: 1fr; }
+            .facts-slider { grid-template-columns: 1fr; }
+            .timeline::before { left: 30px; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-content { width: calc(100% - 60px); margin-left: 60px; }
+            .timeline-dot { left: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .edu-hero h1 { font-size: 2.8rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .topics-grid { grid-template-columns: 1fr; }
+            .safety-grid { grid-template-columns: 1fr; }
+            .kids-grid { grid-template-columns: 1fr; }
+            .prevention-card { flex-direction: column; text-align: center; }
+            .download-card { flex-direction: column; text-align: center; }
+            .download-left { flex-direction: column; }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="educational.html" class="active">Education</a>
+                <a href="live-demo.html">Live Demo</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean">
+                            <span class="color-dot" style="background: #4ecdc4;"></span>
+                            Ocean
+                        </div>
+                        <div class="theme-option" data-theme="space">
+                            <span class="color-dot" style="background: #9b87f5;"></span>
+                            Space
+                        </div>
+                        <div class="theme-option" data-theme="desert">
+                            <span class="color-dot" style="background: #f4a261;"></span>
+                            Desert
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <span class="color-dot" style="background: #81c784;"></span>
+                            Forest
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <span class="color-dot" style="background: #ff9f4a;"></span>
+                            Sunset
+                        </div>
+                        <div class="theme-option" data-theme="arctic">
+                            <span class="color-dot" style="background: #76c7f0;"></span>
+                            Arctic
+                        </div>
+                        <div class="theme-option" data-theme="lavender">
+                            <span class="color-dot" style="background: #b19cd9;"></span>
+                            Lavender
+                        </div>
+                        <div class="theme-option" data-theme="midnight">
+                            <span class="color-dot" style="background: #7b2cbf;"></span>
+                            Midnight
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="edu-hero">
+        <div class="waves"></div>
+        <div class="waves waves-2"></div>
+        
+        <div class="edu-hero-content" data-aos="fade-up">
+            <h1>Swimming <span>Education</span></h1>
+            <p>Learn about swimming history, water safety, and how to prevent drowning. Knowledge saves lives.</p>
+        </div>
+    </section>
+
+    <!-- QUICK STATS -->
+    <section class="quick-stats">
+        <div class="stats-grid">
+            <div class="stat-box" data-aos="zoom-in">
+                <i class="fas fa-water"></i>
+                <div class="number counter" data-target="15000">0</div>
+                <div class="label">Years of Swimming History</div>
+            </div>
+            <div class="stat-box" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="number counter" data-target="236000">0</div>
+                <div class="label">Annual Drowning Deaths</div>
+            </div>
+            <div class="stat-box" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-child"></i>
+                <div class="number counter" data-target="40">0</div>
+                <div class="label">% of Drowning Victims are Children</div>
+            </div>
+            <div class="stat-box" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-shield-alt"></i>
+                <div class="number counter" data-target="88">0</div>
+                <div class="label">% Preventable with Proper Safety</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPICS CARDS -->
+    <section class="topics-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Learn <span>Swimming</span>
+        </h2>
+        
+        <div class="topics-grid">
+            <div class="topic-card" data-aos="flip-left">
+                <img src="images/educational/swimming-history.jpg" alt="Swimming History" class="topic-image" onerror="this.src='https://via.placeholder.com/400x200?text=Swimming+History'">
+                <div class="topic-content">
+                    <h3>History of Swimming</h3>
+                    <p>From ancient civilizations to Olympic sport - explore how swimming evolved through the ages.</p>
+                    <div class="topic-meta">
+                        <span><i class="far fa-clock"></i> 15 min read</span>
+                        <span><i class="far fa-bookmark"></i> History</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="topic-card" data-aos="flip-left" data-aos-delay="100">
+                <img src="images/educational/swimming-pool.jpg" alt="Pool Types" class="topic-image" onerror="this.src='https://via.placeholder.com/400x200?text=Pool+Types'">
+                <div class="topic-content">
+                    <h3>Types of Swimming Pools</h3>
+                    <p>Learn about different pool types, their features, and safety requirements for each.</p>
+                    <div class="topic-meta">
+                        <span><i class="far fa-clock"></i> 10 min read</span>
+                        <span><i class="far fa-bookmark"></i> Facilities</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="topic-card" data-aos="flip-left" data-aos-delay="200">
+                <img src="images/educational/drowning-prevention.jpg" alt="Drowning Prevention" class="topic-image" onerror="this.src='https://via.placeholder.com/400x200?text=Drowning+Prevention'">
+                <div class="topic-content">
+                    <h3>Drowning Prevention</h3>
+                    <p>Essential tips and strategies to prevent drowning in pools, beaches, and open water.</p>
+                    <div class="topic-meta">
+                        <span><i class="far fa-clock"></i> 12 min read</span>
+                        <span><i class="far fa-bookmark"></i> Safety</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SWIMMING HISTORY TIMELINE -->
+    <section class="history-section">
+        <h2 class="section-title" data-aos="fade-up">
+            History of <span>Swimming</span>
+        </h2>
+        
+        <div class="timeline">
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">4000 BCE</div>
+                    <div class="timeline-title">Ancient Egypt</div>
+                    <p>Earliest depictions of swimming found in Egyptian cave paintings and hieroglyphics.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2000 BCE</div>
+                    <div class="timeline-title">Ancient Greece</div>
+                    <p>Swimming included in education for warriors. Plato said "a man who couldn't swim was uneducated."</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1538</div>
+                    <div class="timeline-title">First Swimming Book</div>
+                    <p>Nikolaus Wynmann wrote "The Swimmer or A Dialogue on the Art of Swimming" - first swimming manual.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1837</div>
+                    <div class="timeline-title">First Swimming Organization</div>
+                    <p>National Swimming Society formed in England, organizing competitions.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1896</div>
+                    <div class="timeline-title">Olympic Debut</div>
+                    <p>Swimming becomes an Olympic sport in Athens, Greece with 4 events.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1908</div>
+                    <div class="timeline-title">FINA Founded</div>
+                    <p>International Swimming Federation (FINA) established to govern international competition.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-title">AquaPoa Founded</div>
+                    <p>AI-powered pool safety system launched to prevent drowning using advanced technology.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFETY TIPS -->
+    <section class="safety-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Water <span>Safety</span> Tips
+        </h2>
+        
+        <div class="safety-grid">
+            <div class="safety-card" data-aos="zoom-in">
+                <div class="safety-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <span class="tip-number">01</span>
+                <h3>Never Swim Alone</h3>
+                <p>Always swim with a buddy. Even experienced swimmers can get into trouble.</p>
+            </div>
+            
+            <div class="safety-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="safety-icon">
+                    <i class="fas fa-child"></i>
+                </div>
+                <span class="tip-number">02</span>
+                <h3>Supervise Children</h3>
+                <p>Watch children constantly. Drowning is silent and can happen in seconds.</p>
+            </div>
+            
+            <div class="safety-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="safety-icon">
+                    <i class="fas fa-life-ring"></i>
+                </div>
+                <span class="tip-number">03</span>
+                <h3>Learn CPR</h3>
+                <p>CPR saves lives. Every second counts in a drowning emergency.</p>
+            </div>
+            
+            <div class="safety-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="safety-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <span class="tip-number">04</span>
+                <h3>Know the Signs</h3>
+                <p>Learn to recognize drowning: head low, mouth at water level, glassy eyes.</p>
+            </div>
+            
+            <div class="safety-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="safety-icon">
+                    <i class="fas fa-fence"></i>
+                </div>
+                <span class="tip-number">05</span>
+                <h3>Secure the Pool</h3>
+                <p>Install fences, gates, and pool covers to prevent unsupervised access.</p>
+            </div>
+            
+            <div class="safety-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="safety-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <span class="tip-number">06</span>
+                <h3>Keep Emergency Numbers</h3>
+                <p>Post emergency contacts: Brian (0703 475452) and Douglas (0746 462294).</p>
+            </div>
+            
+            <div class="safety-card" data-aos="zoom-in" data-aos-delay="600">
+                <div class="safety-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <span class="tip-number">07</span>
+                <h3>Check Weather</h3>
+                <p>Avoid swimming during thunderstorms or extreme weather conditions.</p>
+            </div>
+            
+            <div class="safety-card" data-aos="zoom-in" data-aos-delay="700">
+                <div class="safety-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <span class="tip-number">08</span>
+                <h3>Monitor Water Quality</h3>
+                <p>Check pH, temperature, and clarity regularly. Cloudy water can hide dangers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DROWNING PREVENTION -->
+    <section class="prevention-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Drowning <span>Prevention</span>
+        </h2>
+        
+        <div class="prevention-grid">
+            <div class="prevention-card" data-aos="fade-right">
+                <div class="prevention-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="prevention-content">
+                    <h3>Layers of Protection</h3>
+                    <p>Multiple safety barriers prevent drowning:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Pool fences with self-closing gates</li>
+                        <li><i class="fas fa-check-circle"></i> Pool covers and alarms</li>
+                        <li><i class="fas fa-check-circle"></i> Constant adult supervision</li>
+                        <li><i class="fas fa-check-circle"></i> Swimming lessons for all ages</li>
+                        <li><i class="fas fa-check-circle"></i> AI monitoring systems like AquaPoa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="prevention-card" data-aos="fade-left">
+                <div class="prevention-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="prevention-content">
+                    <h3>Emergency Response</h3>
+                    <p>What to do in a drowning emergency:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Call for help immediately</li>
+                        <li><i class="fas fa-check-circle"></i> Remove person from water</li>
+                        <li><i class="fas fa-check-circle"></i> Check breathing and pulse</li>
+                        <li><i class="fas fa-check-circle"></i> Start CPR immediately</li>
+                        <li><i class="fas fa-check-circle"></i> Contact Brian: 0703 475452</li>
+                        <li><i class="fas fa-check-circle"></i> Contact Douglas: 0746 462294</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KIDS CORNER -->
+    <section class="kids-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Kids' <span>Corner</span>
+        </h2>
+        
+        <div class="kids-grid">
+            <div class="kids-card" data-aos="zoom-in">
+                <div class="kids-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>Coloring Pages</h3>
+                <p>Fun swimming safety coloring pages for kids to learn while having fun.</p>
+                <button class="kids-btn" onclick="downloadColoring()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+            
+            <div class="kids-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="kids-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>Safety Games</h3>
+                <p>Interactive games that teach water safety rules in a fun way.</p>
+                <button class="kids-btn" onclick="playGames()">
+                    <i class="fas fa-play"></i> Play Now
+                </button>
+            </div>
+            
+            <div class="kids-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="kids-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>Videos</h3>
+                <p>Educational videos about swimming safety for children.</p>
+                <button class="kids-btn" onclick="watchVideos()">
+                    <i class="fas fa-play"></i> Watch
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERESTING FACTS -->
+    <section class="facts-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Interesting <span>Facts</span>
+        </h2>
+        
+        <div class="facts-slider">
+            <div class="fact-card" data-aos="fade-right">
+                <div class="fact-number">1</div>
+                <div class="fact-content">
+                    <h4>Drowning is silent</h4>
+                    <p>Unlike movies, real drowning is quick and silent - no splashing or yelling.</p>
+                </div>
+            </div>
+            
+            <div class="fact-card" data-aos="fade-left">
+                <div class="fact-number">2</div>
+                <div class="fact-content">
+                    <h4>Seconds matter</h4>
+                    <p>A child can drown in just 20-60 seconds - less time than you think.</p>
+                </div>
+            </div>
+            
+            <div class="fact-card" data-aos="fade-right">
+                <div class="fact-number">3</div>
+                <div class="fact-content">
+                    <h4>Leading cause</h4>
+                    <p>Drowning is the leading cause of accidental death for children 1-4 years old.</p>
+                </div>
+            </div>
+            
+            <div class="fact-card" data-aos="fade-left">
+                <div class="fact-number">4</div>
+                <div class="fact-content">
+                    <h4>Quick response saves</h4>
+                    <p>Immediate CPR can double or triple chances of survival.</p>
+                </div>
+            </div>
+            
+            <div class="fact-card" data-aos="fade-right">
+                <div class="fact-number">5</div>
+                <div class="fact-content">
+                    <h4>Swimming lessons help</h4>
+                    <p>Formal swimming lessons reduce drowning risk by 88% for children.</p>
+                </div>
+            </div>
+            
+            <div class="fact-card" data-aos="fade-left">
+                <div class="fact-number">6</div>
+                <div class="fact-content">
+                    <h4>AI can help</h4>
+                    <p>AI detection systems like AquaPoa can spot drowning in under 10 seconds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD SECTION -->
+    <section class="download-section">
+        <div class="download-card" data-aos="zoom-in">
+            <div class="download-left">
+                <i class="fas fa-file-pdf"></i>
+                <div>
+                    <h3>Water Safety Guide</h3>
+                    <p>Complete PDF guide with safety tips for all ages</p>
+                </div>
+            </div>
+            <button class="download-btn" onclick="downloadGuide()">
+                <i class="fas fa-download"></i> Download Free Guide
+            </button>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+            <div class="notification-dot"></div>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <img src="images/Aqua-logo1.png" alt="Aqua AI" onerror="this.src='https://via.placeholder.com/45x45?text=AI'">
+                <h3>Aqua AI</h3>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        🌊 Hi! Ask me about swimming history, safety tips, or drowning prevention!
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask about swimming education...">
+                <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <div class="chatbot-suggestions">
+                <span class="suggestion-chip">Swimming history</span>
+                <span class="suggestion-chip">Safety tips</span>
+                <span class="suggestion-chip">Drowning facts</span>
+                <span class="suggestion-chip">CPR steps</span>
+                <span class="suggestion-chip">Kids safety</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system protecting swimmers with advanced technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="educational.html"><i class="fas fa-chevron-right"></i> Education</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        if (bubblesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDelay = Math.random() * 8 + 's';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Theme dropdown toggle
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+        
+        if (themeBtn && themeDropdown) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeDropdown.style.opacity = '1';
+                themeDropdown.style.visibility = 'visible';
+                themeDropdown.style.transform = 'translateY(0)';
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                    themeDropdown.style.opacity = '0';
+                    themeDropdown.style.visibility = 'hidden';
+                    themeDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+        }
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.dataset.target);
+                    const duration = 2000;
+                    const step = target / (duration / 10);
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            counter.textContent = target.toLocaleString();
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current).toLocaleString();
+                        }
+                    }, 10);
+                    
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => observer.observe(counter));
+
+        // Download functions
+        window.downloadGuide = function() {
+            showNotification('📚 Water Safety Guide downloaded!', 'success');
+        };
+
+        window.downloadColoring = function() {
+            showNotification('🎨 Coloring pages downloaded!', 'success');
+        };
+
+        window.playGames = function() {
+            showNotification('🎮 Games feature coming soon!', 'info');
+        };
+
+        window.watchVideos = function() {
+            showNotification('📺 Videos feature coming soon!', 'info');
+        };
+    </script>
+</body>
+</html>

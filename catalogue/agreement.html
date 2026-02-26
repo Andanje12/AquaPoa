@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agreement - AquaPoa AI Pool Safety</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Copy base styles from terms.html */
+        :root { --bg-gradient: linear-gradient(145deg, #0a2f44 0%, #1b4f6e 30%, #2c7da0 60%, #4ecdc4 100%); --primary-color: #4ecdc4; --secondary-color: #00a8ff; --card-bg: rgba(78, 205, 196, 0.15); --text-color: white; --shadow-color: rgba(78, 205, 196, 0.3); --navbar-bg: rgba(255,255,255,0.08); }
+        [data-theme="space"] { --bg-gradient: linear-gradient(145deg, #0b0b2b 0%, #1a1a4a 30%, #2d2d6e 60%, #4a4a9e 100%); --primary-color: #9b87f5; --secondary-color: #6b5ae8; --card-bg: rgba(155, 135, 245, 0.15); --text-color: white; --shadow-color: rgba(155, 135, 245, 0.3); --navbar-bg: rgba(155, 135, 245, 0.15); }
+        [data-theme="desert"] { --bg-gradient: linear-gradient(145deg, #d4a373 0%, #b5835a 30%, #9c6b43 60%, #7b4b2b 100%); --primary-color: #f4a261; --secondary-color: #e76f51; --card-bg: rgba(244, 162, 97, 0.15); --text-color: white; --shadow-color: rgba(244, 162, 97, 0.3); --navbar-bg: rgba(244, 162, 97, 0.15); }
+        [data-theme="forest"] { --bg-gradient: linear-gradient(145deg, #2d5a27 0%, #3b6e33 30%, #4a8240 60%, #5e9b4f 100%); --primary-color: #81c784; --secondary-color: #66bb6a; --card-bg: rgba(129, 199, 132, 0.15); --text-color: white; --shadow-color: rgba(129, 199, 132, 0.3); --navbar-bg: rgba(129, 199, 132, 0.15); }
+        [data-theme="sunset"] { --bg-gradient: linear-gradient(145deg, #ff6b6b 0%, #feca57 30%, #ff9f4a 60%, #ff6b6b 100%); --primary-color: #ff9f4a; --secondary-color: #ff6b6b; --card-bg: rgba(255, 159, 74, 0.15); --text-color: white; --shadow-color: rgba(255, 159, 74, 0.3); --navbar-bg: rgba(255, 159, 74, 0.15); }
+        [data-theme="arctic"] { --bg-gradient: linear-gradient(145deg, #a8e6cf 0%, #d4edf5 30%, #9fd9f2 60%, #76c7f0 100%); --primary-color: #76c7f0; --secondary-color: #54a0ff; --card-bg: rgba(118, 199, 240, 0.15); --text-color: #1e3c5c; --shadow-color: rgba(118, 199, 240, 0.3); --navbar-bg: rgba(118, 199, 240, 0.15); }
+        [data-theme="lavender"] { --bg-gradient: linear-gradient(145deg, #9b8bc6 0%, #b19cd9 30%, #c3aed6 60%, #d5b8ff 100%); --primary-color: #b19cd9; --secondary-color: #9b8bc6; --card-bg: rgba(177, 156, 217, 0.15); --text-color: white; --shadow-color: rgba(177, 156, 217, 0.3); --navbar-bg: rgba(177, 156, 217, 0.15); }
+        [data-theme="midnight"] { --bg-gradient: linear-gradient(145deg, #0f0f1a 0%, #1a1a2e 30%, #252542 60%, #2f2f55 100%); --primary-color: #7b2cbf; --secondary-color: #9d4edd; --card-bg: rgba(123, 44, 191, 0.15); --text-color: white; --shadow-color: rgba(123, 44, 191, 0.3); --navbar-bg: rgba(123, 44, 191, 0.15); }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; color: var(--text-color); transition: background 0.5s ease; }
+
+        /* Theme Background */
+        .theme-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: var(--bg-gradient); overflow: hidden; }
+        .light-rays { position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: repeating-linear-gradient(45deg, transparent 0px, transparent 150px, rgba(255,255,255,0.02) 150px, rgba(255,255,255,0.02) 300px); animation: lightMove 40s linear infinite; }
+        @keyframes lightMove { 0% { transform: translate(0,0) rotate(0deg); } 100% { transform: translate(5%,5%) rotate(2deg); } }
+        .bubbles { position: absolute; width: 100%; height: 100%; z-index: -1; opacity: 0.4; }
+        .bubble { position: absolute; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(255,255,255,0.1)); border-radius: 50%; animation: bubbleFloat 15s ease-in infinite; }
+        .bubble::after { content: ''; position: absolute; top: 15%; left: 15%; width: 15%; height: 15%; background: rgba(255,255,255,0.8); border-radius: 50%; }
+        @keyframes bubbleFloat { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 20% { opacity: 0.5; } 80% { opacity: 0.3; } 100% { transform: translateY(-100vh) scale(1.2); opacity: 0; } }
+
+        /* Navbar */
+        .navbar { position: fixed; top: 25px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1300px; background: var(--navbar-bg); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: 70px; padding: 12px 35px; z-index: 1000; }
+        .navbar-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .logo img { width: 40px; height: 40px; border-radius: 50%; }
+        .logo span { font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #fff, var(--primary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-color); text-decoration: none; font-weight: 500; font-size: 0.95rem; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a.active { color: var(--primary-color); }
+        .navbar-actions { display: flex; align-items: center; gap: 15px; }
+        .theme-btn { width: 45px; height: 45px; border-radius: 50%; background: var(--primary-color); border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; }
+        .theme-btn i { color: white; font-size: 1.3rem; }
+        .theme-btn:hover { transform: rotate(180deg); }
+        .theme-dropdown { position: absolute; top: 60px; right: 0; width: 220px; background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 15px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; z-index: 1001; }
+        .theme-btn:hover + .theme-dropdown, .theme-dropdown:hover { opacity: 1; visibility: visible; transform: translateY(0); }
+        .theme-option { padding: 10px 15px; margin: 5px 0; border-radius: 12px; cursor: pointer; transition: all 0.3s; color: white; display: flex; align-items: center; gap: 12px; }
+        .theme-option:hover, .theme-option.active { background: var(--primary-color); }
+        .color-dot { width: 20px; height: 20px; border-radius: 50%; display: inline-block; }
+        .login-btn { padding: 10px 28px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50px; color: white; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; white-space: nowrap; }
+        .login-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px var(--shadow-color); }
+
+        /* Hero */
+        .page-hero { min-height: 30vh; display: flex; align-items: center; justify-content: center; padding: 120px 20px 40px; text-align: center; }
+        .page-hero h1 { font-size: 3.5rem; font-weight: 900; }
+        .page-hero h1 span { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Subnav */
+        .catalogue-subnav { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; padding: 20px; }
+        .subnav-item { padding: 12px 25px; border-radius: 50px; background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); color: var(--text-color); text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .subnav-item:hover, .subnav-item.active { background: var(--primary-color); transform: translateY(-3px); box-shadow: 0 10px 20px var(--shadow-color); }
+
+        /* Agreement Container */
+        .agreement-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 40px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+        }
+
+        .agreement-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .agreement-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .agreement-header p {
+            opacity: 0.8;
+        }
+
+        .agreement-section {
+            margin-bottom: 40px;
+        }
+
+        .agreement-section h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .agreement-section h4 {
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+            color: var(--text-color);
+        }
+
+        .agreement-section p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .agreement-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .agreement-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .agreement-list li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .signature-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .signature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .signature-field {
+            margin-bottom: 20px;
+        }
+
+        .signature-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .signature-field input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .signature-field input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .checkbox-field input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-submit {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+
+        /* Footer */
+        .footer { padding: 80px 20px 40px; background: linear-gradient(0deg, rgba(0,0,0,0.5), transparent); margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; max-width: 1200px; margin: 0 auto; }
+        .footer-logo { width: 70px; height: 70px; border-radius: 50%; margin-bottom: 20px; }
+        .footer p { color: var(--text-color); opacity: 0.7; line-height: 1.6; }
+        .social-links { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        .social-links a { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: var(--text-color); transition: all 0.3s; text-decoration: none; }
+        .social-links a:hover { background: var(--primary-color); color: white; transform: translateY(-5px); }
+        .footer h4 { color: var(--text-color); font-size: 1.3rem; margin-bottom: 25px; }
+        .footer-links a { color: var(--text-color); opacity: 0.7; text-decoration: none; display: block; margin-bottom: 12px; transition: all 0.3s; }
+        .footer-links a:hover { color: var(--primary-color); transform: translateX(5px); }
+        .contact-info p { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .contact-info i { color: var(--primary-color); }
+        .footer-bottom { text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--text-color); opacity: 0.5; }
+
+        /* Scroll to Top */
+        .scroll-top { position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px; border-radius: 30px; background: var(--primary-color); opacity: 0.8; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9997; opacity: 0; visibility: hidden; transition: all 0.4s; color: white; }
+        .scroll-top.visible { opacity: 0.8; visibility: visible; }
+        .scroll-top:hover { width: 130px; }
+        .scroll-top i { font-size: 1.2rem; position: absolute; left: 18px; }
+        .scroll-top span { opacity: 0; transform: translateX(20px); transition: all 0.3s; white-space: nowrap; }
+        .scroll-top:hover span { opacity: 1; transform: translateX(25px); }
+
+        @media (max-width: 768px) {
+            .agreement-container { padding: 20px; }
+            .signature-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <div class="theme-bg"><div class="light-rays"></div><div class="bubbles" id="bubbles"></div></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo" onclick="location.href='../index.html'">
+                <img src="../images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../educational.html">Education</a>
+                <a href="../live-demo.html">Live Demo</a>
+                <a href="../faq.html">FAQ</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+            <div class="navbar-actions">
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn"><i class="fas fa-palette"></i></div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean"><span class="color-dot" style="background: #4ecdc4;"></span> Ocean</div>
+                        <div class="theme-option" data-theme="space"><span class="color-dot" style="background: #9b87f5;"></span> Space</div>
+                        <div class="theme-option" data-theme="desert"><span class="color-dot" style="background: #f4a261;"></span> Desert</div>
+                        <div class="theme-option" data-theme="forest"><span class="color-dot" style="background: #81c784;"></span> Forest</div>
+                        <div class="theme-option" data-theme="sunset"><span class="color-dot" style="background: #ff9f4a;"></span> Sunset</div>
+                        <div class="theme-option" data-theme="arctic"><span class="color-dot" style="background: #76c7f0;"></span> Arctic</div>
+                        <div class="theme-option" data-theme="lavender"><span class="color-dot" style="background: #b19cd9;"></span> Lavender</div>
+                        <div class="theme-option" data-theme="midnight"><span class="color-dot" style="background: #7b2cbf;"></span> Midnight</div>
+                    </div>
+                </div>
+                <a href="../login.html" class="login-btn"><i class="fas fa-user"></i> Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div data-aos="fade-up">
+            <h1>Service <span>Agreement</span></h1>
+            <p>Pool Safety Monitoring and Maintenance Agreement</p>
+        </div>
+    </section>
+
+    <!-- Subnav -->
+    <div class="catalogue-subnav" data-aos="fade-up">
+        <a href="index.html" class="subnav-item">Overview</a>
+        <a href="pricing.html" class="subnav-item">Pricing</a>
+        <a href="terms.html" class="subnav-item">Terms</a>
+        <a href="agreement.html" class="subnav-item active">Agreement</a>
+        <a href="maintenance.html" class="subnav-item">Maintenance</a>
+        <a href="sensor-pricing.html" class="subnav-item">Sensor Plans</a>
+    </div>
+
+    <!-- Agreement Form -->
+    <div class="agreement-container" data-aos="fade-up">
+        <div class="agreement-header">
+            <h2>POOL SAFETY MONITORING AND MAINTENANCE AGREEMENT</h2>
+            <p>This Agreement is made on this ___ day of __________ 2026</p>
+        </div>
+
+        <div class="agreement-section">
+            <h3>BETWEEN:</h3>
+            <p><strong>AquaPoa Safety Systems</strong>, a technology company operating in Kenya, having its principal office in Eldoret, Kenya (hereinafter referred to as "The Service Provider")</p>
+            
+            <h3>AND</h3>
+            <p><strong><span id="clientNameDisplay">________________________</span></strong> of P.O. Box ____________________________ (hereinafter referred to as "The Client")</p>
+        </div>
+
+        <div class="agreement-section">
+            <h3>1. PURPOSE OF AGREEMENT</h3>
+            <p>This Agreement governs the installation, monitoring, maintenance, and subscription services of the AquaPoa Pool Safety Monitoring System at the Client's swimming pool facility located at:</p>
+            <p style="margin-top: 10px;"><strong>Pool Location:</strong> _________________________________________</p>
+        </div>
+
+        <div class="agreement-section">
+            <h3>2. SCOPE OF SERVICES</h3>
+            <p>The Service Provider shall:</p>
+            <h4>a) Supply and install:</h4>
+            <ul class="agreement-list">
+                <li>Temperature sensor(s)</li>
+                <li>pH monitoring sensor(s)</li>
+                <li>Water level sensor(s)</li>
+                <li>Processing unit</li>
+                <li>Monitoring dashboard system</li>
+                <li>Urine detection sensors (optional)</li>
+            </ul>
+            <h4>b) Provide:</h4>
+            <ul class="agreement-list">
+                <li>Real-time monitoring</li>
+                <li>SMS and/or dashboard alerts</li>
+                <li>Data storage</li>
+                <li>Maintenance services (as per selected plan)</li>
+            </ul>
+        </div>
+
+        <div class="agreement-section">
+            <h3>3. CONTRACT TERM</h3>
+            <p>This Agreement shall remain valid for:</p>
+            <div style="display: flex; gap: 30px; margin: 20px 0;">
+                <label><input type="radio" name="term" value="12"> ☐ 12 Months</label>
+                <label><input type="radio" name="term" value="24"> ☐ 24 Months</label>
+                <label><input type="radio" name="term" value="36"> ☐ 36 Months</label>
+            </div>
+            <p>Starting from the installation date.</p>
+            <p>Automatic renewal unless terminated in writing 30 days before expiry.</p>
+        </div>
+
+        <div class="agreement-section">
+            <h3>4. PAYMENT TERMS</h3>
+            <h4>4.1 Installation Fees</h4>
+            <p>The Client agrees to pay: KES ____________________</p>
+            <p>Payment Structure:</p>
+            <ul class="agreement-list">
+                <li>70% deposit before installation</li>
+                <li>30% upon completion</li>
+                <li>OR Lease Model as separately agreed</li>
+            </ul>
+
+            <h4>4.2 Monthly Subscription Fee</h4>
+            <p>The Client agrees to pay: KES ____________________ per month</p>
+            <p>Payable on or before the 5th day of each month.</p>
+            <div class="warning-box" style="background: rgba(231, 76, 60, 0.1); border-left: 4px solid #e74c3c; padding: 15px; border-radius: 10px; margin-top: 10px;">
+                <strong>Failure to pay within 14 days may result in temporary suspension of:</strong>
+                <ul class="agreement-list" style="margin-top: 10px;">
+                    <li>Cloud services</li>
+                    <li>SMS alerts</li>
+                    <li>Dashboard access</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="agreement-section">
+            <h3>5. MAINTENANCE & SUPPORT</h3>
+            <p>Maintenance shall be provided according to the selected plan:</p>
+            <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap;">
+                <label><input type="radio" name="maintenance" value="basic"> ☐ Basic Plan</label>
+                <label><input type="radio" name="maintenance" value="standard"> ☐ Standard Plan</label>
+                <label><input type="radio" name="maintenance" value="premium"> ☐ Premium Plan</label>
+            </div>
+            <p>Maintenance includes:</p>
+            <ul class="agreement-list">
+                <li>Sensor recalibration</li>
+                <li>Software updates</li>
+                <li>Technical support</li>
+                <li>Scheduled inspections</li>
+            </ul>
+            <p>Emergency call-outs outside plan coverage may attract additional charges.</p>
+        </div>
+
+        <div class="agreement-section">
+            <h3>6. WARRANTY</h3>
+            <p>Hardware warranty period: ____ months.</p>
+            <p>Warranty covers:</p>
+            <ul class="agreement-list">
+                <li>Manufacturing defects</li>
+                <li>Faulty components (not caused by misuse)</li>
+            </ul>
+            <div class="warning-box" style="background: rgba(231, 76, 60, 0.1); border-left: 4px solid #e74c3c; padding: 15px; border-radius: 10px;">
+                <strong>Warranty excludes:</strong>
+                <ul class="agreement-list" style="margin-top: 10px;">
+                    <li>Physical damage</li>
+                    <li>Chemical misuse damage</li>
+                    <li>Electrical surges without protection</li>
+                    <li>Unauthorized tampering</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="agreement-section">
+            <h3>7. CLIENT RESPONSIBILITIES</h3>
+            <p>The Client shall:</p>
+            <ul class="agreement-list">
+                <li>Provide stable electricity supply</li>
+                <li>Provide internet connectivity (if required)</li>
+                <li>Allow access for maintenance</li>
+                <li>Maintain proper chemical handling practices</li>
+            </ul>
+        </div>
+
+        <div class="agreement-section">
+            <h3>8. LIMITATION OF LIABILITY</h3>
+            <p>AquaPoa is a monitoring and alert system.</p>
+            <p>It does NOT replace:</p>
+            <ul class="agreement-list">
+                <li>Lifeguards</li>
+                <li>Pool supervisors</li>
+                <li>Manual safety inspections</li>
+            </ul>
+            <p>The Service Provider shall not be held liable for injuries, accidents, or losses resulting from:</p>
+            <ul class="agreement-list">
+                <li>Failure by the Client to act on alerts</li>
+                <li>Misuse of the pool</li>
+                <li>Unauthorized tampering</li>
+                <li>Force majeure events</li>
+            </ul>
+        </div>
+
+        <div class="agreement-section">
+            <h3>9. TERMINATION</h3>
+            <ul class="agreement-list">
+                <li>Either party may terminate this Agreement by giving 30 days written notice</li>
+                <li>Outstanding balances must be settled before termination</li>
+                <li>Early termination before contract expiry may attract penalty fees equivalent to 2 months subscription</li>
+            </ul>
+        </div>
+
+        <div class="agreement-section">
+            <h3>10. CONFIDENTIALITY</h3>
+            <p>Both parties agree to keep confidential:</p>
+            <ul class="agreement-list">
+                <li>System data</li>
+                <li>Technical details</li>
+                <li>Commercial terms</li>
+            </ul>
+        </div>
+
+        <div class="agreement-section">
+            <h3>11. DISPUTE RESOLUTION</h3>
+            <ul class="agreement-list">
+                <li>Any dispute arising from this Agreement shall first be resolved amicably</li>
+                <li>If unresolved, the dispute shall be referred to arbitration in Kenya in accordance with Kenyan law</li>
+                <li>Jurisdiction: Courts of Kenya</li>
+            </ul>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="signature-box">
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">SIGNATURES</h3>
+            
+            <div class="signature-row">
+                <div class="signature-field">
+                    <label>Signed for and on behalf of AquaPoa Safety Systems:</label>
+                    <input type="text" placeholder="Name" id="providerName">
+                </div>
+                <div class="signature-field">
+                    <label>Title:</label>
+                    <input type="text" placeholder="Title" id="providerTitle">
+                </div>
+            </div>
+            
+            <div class="signature-row">
+                <div class="signature-field">
+                    <label>Signature:</label>
+                    <input type="text" placeholder="Signature">
+                </div>
+                <div class="signature-field">
+                    <label>Date:</label>
+                    <input type="date" id="providerDate">
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary-color); margin: 30px 0 20px;">CLIENT</h3>
+
+            <div class="signature-row">
+                <div class="signature-field">
+                    <label>Signed for and on behalf of the Client:</label>
+                    <input type="text" placeholder="Name" id="clientName">
+                </div>
+                <div class="signature-field">
+                    <label>Title:</label>
+                    <input type="text" placeholder="Title" id="clientTitle">
+                </div>
+            </div>
+            
+            <div class="signature-row">
+                <div class="signature-field">
+                    <label>Signature:</label>
+                    <input type="text" placeholder="Signature">
+                </div>
+                <div class="signature-field">
+                    <label>Date:</label>
+                    <input type="date" id="clientDate">
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary-color); margin: 30px 0 20px;">ADVOCATE ATTESTATION SECTION</h3>
+
+            <div class="signature-row">
+                <div class="signature-field">
+                    <label>DRAWN & FILED BY:</label>
+                    <input type="text" placeholder="Name of Advocate">
+                </div>
+                <div class="signature-field">
+                    <label>Advocate of the High Court of Kenya</label>
+                    <input type="text" placeholder="P.O. Box">
+                </div>
+            </div>
+
+            <div class="signature-row">
+                <div class="signature-field">
+                    <label>Signature & Stamp:</label>
+                    <input type="text" placeholder="Signature">
+                </div>
+                <div class="signature-field">
+                    <label>Date:</label>
+                    <input type="date">
+                </div>
+            </div>
+
+            <div class="checkbox-field">
+                <input type="checkbox" id="agreeTerms">
+                <label for="agreeTerms">I have read and agree to the Terms & Conditions and this Agreement</label>
+            </div>
+
+            <button class="btn-submit" onclick="submitAgreement()">Submit Agreement</button>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="../images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system with tailored solutions for every client.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="../index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="../about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="../live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="../contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        for (let i = 0; i < 30; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 10;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDelay = Math.random() * 8 + 's';
+            bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            bubblesContainer.appendChild(bubble);
+        }
+
+        // Theme Switcher
+        const themeOptions = document.querySelectorAll('.theme-option');
+        const body = document.body;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+
+        themeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeDropdown.style.opacity = '1';
+            themeDropdown.style.visibility = 'visible';
+            themeDropdown.style.transform = 'translateY(0)';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                themeDropdown.style.opacity = '0';
+                themeDropdown.style.visibility = 'hidden';
+                themeDropdown.style.transform = 'translateY(-10px)';
+            }
+        });
+
+        const savedTheme = localStorage.getItem('aquapoa-theme') || 'ocean';
+        body.setAttribute('data-theme', savedTheme);
+        
+        themeOptions.forEach(option => {
+            if (option.dataset.theme === savedTheme) option.classList.add('active');
+            option.addEventListener('click', () => {
+                const theme = option.dataset.theme;
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('aquapoa-theme', theme);
+                themeOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                themeDropdown.style.opacity = '0';
+                themeDropdown.style.visibility = 'hidden';
+            });
+        });
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) scrollBtn.classList.add('visible');
+            else scrollBtn.classList.remove('visible');
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Update client name display
+        document.getElementById('clientName').addEventListener('input', function(e) {
+            document.getElementById('clientNameDisplay').textContent = e.target.value || '________________________';
+        });
+
+        // Submit agreement
+        window.submitAgreement = function() {
+            const agreeCheck = document.getElementById('agreeTerms');
+            if (!agreeCheck.checked) {
+                alert('Please agree to the terms and conditions');
+                return;
+            }
+            alert('Agreement submitted successfully! A copy will be sent to your email.');
+        };
+    </script>
+</body>
+</html>

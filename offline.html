@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - AquaPoa</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        .offline-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .offline-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .offline-icon {
+            font-size: 8rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        .offline-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .offline-message {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .offline-tips {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .offline-tips h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .offline-tips ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .offline-tips li {
+            color: var(--text-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .offline-tips li i {
+            color: var(--primary-color);
+            width: 20px;
+        }
+
+        .offline-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .offline-btn {
+            padding: 16px 42px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .offline-btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .offline-btn-secondary {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-color);
+        }
+
+        .offline-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .retry-indicator {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text-color);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .retry-indicator i {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .offline-title { font-size: 2rem; }
+            .offline-icon { font-size: 6rem; }
+            .offline-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <div class="offline-page">
+        <div class="offline-content" data-aos="fade-up">
+            <div class="offline-icon">
+                <i class="fas fa-wifi-slash"></i>
+            </div>
+            
+            <h1 class="offline-title">You're Offline</h1>
+            <p class="offline-message">Don't worry! You can still access some features while waiting for the connection to return.</p>
+            
+            <div class="offline-tips">
+                <h3><i class="fas fa-lightbulb"></i> What you can do:</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Review safety tips (cached)</li>
+                    <li><i class="fas fa-check-circle"></i> Check emergency contacts</li>
+                    <li><i class="fas fa-check-circle"></i> View your profile (cached)</li>
+                    <li><i class="fas fa-check-circle"></i> Read educational content</li>
+                </ul>
+            </div>
+            
+            <div class="offline-buttons">
+                <a href="educational.html" class="offline-btn offline-btn-primary">
+                    <i class="fas fa-book"></i> Safety Tips
+                </a>
+                <a href="contact.html" class="offline-btn offline-btn-secondary">
+                    <i class="fas fa-phone-alt"></i> Emergency Contacts
+                </a>
+            </div>
+            
+            <div class="retry-indicator">
+                <i class="fas fa-sync-alt"></i>
+                <span>Auto-reconnecting...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        for (let i = 0; i < 20; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 10;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDelay = Math.random() * 8 + 's';
+            bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            bubblesContainer.appendChild(bubble);
+        }
+
+        // Check connection periodically
+        setInterval(() => {
+            if (navigator.onLine) {
+                window.location.href = 'index.html';
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

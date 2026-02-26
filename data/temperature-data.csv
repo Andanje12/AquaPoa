@@ -1,0 +1,25 @@
+timestamp,temp_celsius,status,pool_section
+2024-01-15 00:00,26.5,optimal,shallow
+2024-01-15 01:00,26.2,optimal,shallow
+2024-01-15 02:00,26.0,optimal,shallow
+2024-01-15 03:00,25.8,optimal,shallow
+2024-01-15 04:00,25.7,optimal,shallow
+2024-01-15 05:00,25.9,optimal,shallow
+2024-01-15 06:00,26.5,optimal,shallow
+2024-01-15 07:00,27.2,optimal,deep
+2024-01-15 08:00,28.0,optimal,deep
+2024-01-15 09:00,28.5,optimal,deep
+2024-01-15 10:00,29.1,optimal,deep
+2024-01-15 11:00,29.8,optimal,deep
+2024-01-15 12:00,30.2,warning,deep
+2024-01-15 13:00,30.5,warning,deep
+2024-01-15 14:00,30.8,warning,deep
+2024-01-15 15:00,30.6,warning,deep
+2024-01-15 16:00,30.1,warning,deep
+2024-01-15 17:00,29.5,optimal,deep
+2024-01-15 18:00,28.8,optimal,deep
+2024-01-15 19:00,28.2,optimal,shallow
+2024-01-15 20:00,27.8,optimal,shallow
+2024-01-15 21:00,27.2,optimal,shallow
+2024-01-15 22:00,26.8,optimal,shallow
+2024-01-15 23:00,26.4,optimal,shallow

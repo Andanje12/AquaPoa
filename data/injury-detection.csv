@@ -1,0 +1,11 @@
+timestamp,injury_type,severity,camera_id,response_time,resolved
+2024-01-15 09:30,slip,low,CAM1,45,true
+2024-01-15 10:15,cut,medium,CAM2,30,true
+2024-01-15 11:20,head impact,high,CAM3,15,true
+2024-01-15 12:45,slip,low,CAM1,60,true
+2024-01-15 14:30,cramp,medium,CAM2,25,true
+2024-01-15 15:15,fall,high,CAM3,10,true
+2024-01-15 16:40,slip,low,CAM1,50,true
+2024-01-15 17:25,cut,low,CAM2,40,true
+2024-01-15 18:50,head impact,high,CAM3,20,true
+2024-01-15 19:35,slip,medium,CAM1,35,false

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AquaPoa AI Pool Safety</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Additional Contact Page Specific Styles */
+        .contact-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 60px;
+            text-align: center;
+        }
+
+        .contact-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .contact-hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 30px var(--shadow-color);
+        }
+
+        .contact-hero h1 span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-hero p {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Contact Cards Grid */
+        .contact-cards {
+            padding: 80px 20px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            animation: cardShimmer 6s linear infinite;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .card-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: white;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        .contact-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .contact-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .contact-detail {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 15px;
+        }
+
+        .contact-card .small-text {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-top: 10px;
+        }
+
+        /* Admin Contact Section */
+        .admin-contact-section {
+            padding: 60px 20px;
+        }
+
+        .admin-contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .admin-contact-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            transition: all 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-contact-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+        }
+
+        .admin-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .admin-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .admin-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .admin-role {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .admin-contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .admin-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .admin-contact-item:hover {
+            background: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .admin-contact-item i {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .admin-contact-item span {
+            flex: 1;
+            text-align: left;
+        }
+
+        .admin-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .admin-social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .admin-social a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            padding: 80px 20px;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 60px;
+            padding: 50px;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: var(--text-color);
+        }
+
+        .form-title span {
+            color: var(--primary-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--shadow-color);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-color);
+            opacity: 0.5;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .form-checkbox input {
+            width: auto;
+        }
+
+        .form-checkbox label {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 40px 20px 80px;
+        }
+
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .map-placeholder i {
+            font-size: 5rem;
+            color: var(--primary-color);
+            opacity: 0.5;
+        }
+
+        .map-placeholder p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            padding: 30px;
+            border-radius: 60px;
+            margin: 40px auto;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 20px 40px rgba(255,71,87,0.3);
+        }
+
+        .emergency-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .emergency-banner-left i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .emergency-banner-left h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .emergency-banner-left p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+
+        .emergency-banner-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .emergency-btn {
+            padding: 15px 35px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            color: #ff4757;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .emergency-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* FAQ Link */
+        .faq-link {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .faq-link a {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: var(--card-bg);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .faq-link a:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .contact-hero h1 { font-size: 3.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .emergency-banner { flex-direction: column; text-align: center; }
+            .emergency-banner-left { flex-direction: column; }
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 { font-size: 2.8rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .admin-contact-grid { grid-template-columns: 1fr; }
+            .form-container { padding: 30px; }
+            .emergency-banner-right { flex-direction: column; width: 100%; }
+            .emergency-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="educational.html">Education</a>
+                <a href="live-demo.html">Live Demo</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html" class="active">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean">
+                            <span class="color-dot" style="background: #4ecdc4;"></span>
+                            Ocean
+                        </div>
+                        <div class="theme-option" data-theme="space">
+                            <span class="color-dot" style="background: #9b87f5;"></span>
+                            Space
+                        </div>
+                        <div class="theme-option" data-theme="desert">
+                            <span class="color-dot" style="background: #f4a261;"></span>
+                            Desert
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <span class="color-dot" style="background: #81c784;"></span>
+                            Forest
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <span class="color-dot" style="background: #ff9f4a;"></span>
+                            Sunset
+                        </div>
+                        <div class="theme-option" data-theme="arctic">
+                            <span class="color-dot" style="background: #76c7f0;"></span>
+                            Arctic
+                        </div>
+                        <div class="theme-option" data-theme="lavender">
+                            <span class="color-dot" style="background: #b19cd9;"></span>
+                            Lavender
+                        </div>
+                        <div class="theme-option" data-theme="midnight">
+                            <span class="color-dot" style="background: #7b2cbf;"></span>
+                            Midnight
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTACT HERO SECTION -->
+    <section class="contact-hero">
+        <div class="waves"></div>
+        <div class="waves waves-2"></div>
+        
+        <div class="contact-hero-content" data-aos="fade-up">
+            <h1>Get In <span>Touch</span></h1>
+            <p>Have questions about AquaPoa? We're here to help 24/7. Reach out to us anytime.</p>
+        </div>
+    </section>
+
+    <!-- QUICK CONTACT CARDS -->
+    <section class="contact-cards">
+        <div class="cards-grid">
+            <!-- Phone Card -->
+            <div class="contact-card" data-aos="flip-left" onclick="window.location.href='tel:+254703475452'">
+                <div class="card-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>Call Us</h3>
+                <p>24/7 Emergency Support</p>
+                <div class="contact-detail">Brian: +254 703 475452</div>
+                <div class="contact-detail">Douglas: +254 746 462294</div>
+                <div class="small-text">Click to call instantly</div>
+            </div>
+            
+            <!-- WhatsApp Card -->
+            <div class="contact-card" data-aos="flip-left" data-aos-delay="100" onclick="window.open('https://wa.me/254703475452', '_blank')">
+                <div class="card-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3>WhatsApp</h3>
+                <p>Instant messaging</p>
+                <div class="contact-detail">Primary: +254 703 475452</div>
+                <div class="contact-detail">Secondary: +254 746 462294</div>
+                <div class="small-text">Click to chat</div>
+            </div>
+            
+            <!-- Email Card -->
+            <div class="contact-card" data-aos="flip-left" data-aos-delay="200" onclick="window.location.href='mailto:info@aquapoa.com'">
+                <div class="card-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Us</h3>
+                <p>General inquiries</p>
+                <div class="contact-detail">info@aquapoa.com</div>
+                <div class="contact-detail">support@aquapoa.com</div>
+                <div class="small-text">Click to send email</div>
+            </div>
+            
+            <!-- Location Card -->
+            <div class="contact-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="card-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Visit Us</h3>
+                <p>Headquarters</p>
+                <div class="contact-detail">Nairobi, Kenya</div>
+                <div class="contact-detail">Westlands Business Park</div>
+                <div class="small-text">Mon-Fri: 9am - 6pm</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMERGENCY BANNER -->
+    <div class="container" data-aos="zoom-in">
+        <div class="emergency-banner">
+            <div class="emergency-banner-left">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <h3>Emergency?</h3>
+                    <p>Immediate assistance available 24/7</p>
+                </div>
+            </div>
+            <div class="emergency-banner-right">
+                <a href="tel:+254703475452" class="emergency-btn">
+                    <i class="fas fa-phone-alt"></i> Brian
+                </a>
+                <a href="tel:+254746462294" class="emergency-btn">
+                    <i class="fas fa-phone-alt"></i> Douglas
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN CONTACT SECTION -->
+    <section class="admin-contact-section">
+        <h2 class="section-title" data-aos="fade-up">
+            Direct <span>Contact</span>
+        </h2>
+        
+        <div class="admin-contact-grid">
+            <!-- Brian Card -->
+            <div class="admin-contact-card" data-aos="flip-right">
+                <img src="images/profile/brian.jpg" alt="Brian Kipngeno" class="admin-image" onerror="this.src='https://ui-avatars.com/api/?name=Brian+Kipngeno&background=4ecdc4&color=fff&size=400'">
+                <div class="admin-info">
+                    <h3>Brian Kipngeno</h3>
+                    <div class="admin-role">Lead System Administrator</div>
+                    
+                    <div class="admin-contact-details">
+                        <div class="admin-contact-item" onclick="window.location.href='tel:+254703475452'">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+254 703 475452</span>
+                        </div>
+                        <div class="admin-contact-item" onclick="window.open('https://wa.me/254703475452', '_blank')">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </div>
+                        <div class="admin-contact-item" onclick="window.location.href='mailto:brian@aquapoa.com'">
+                            <i class="fas fa-envelope"></i>
+                            <span>brian@aquapoa.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Douglas Card -->
+            <div class="admin-contact-card" data-aos="flip-left" data-aos-delay="200">
+                <img src="images/profile/douglas.jpg" alt="Douglas Andanje" class="admin-image" onerror="this.src='https://ui-avatars.com/api/?name=Douglas+Andanje&background=00a8ff&color=fff&size=400'">
+                <div class="admin-info">
+                    <h3>Douglas Andanje</h3>
+                    <div class="admin-role">Safety Operations Manager</div>
+                    
+                    <div class="admin-contact-details">
+                        <div class="admin-contact-item" onclick="window.location.href='tel:+254746462294'">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+254 746 462294</span>
+                        </div>
+                        <div class="admin-contact-item" onclick="window.open('https://wa.me/254746462294', '_blank')">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </div>
+                        <div class="admin-contact-item" onclick="window.location.href='mailto:douglas@aquapoa.com'">
+                            <i class="fas fa-envelope"></i>
+                            <span>douglas@aquapoa.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+    <section class="contact-form-section">
+        <div class="form-container" data-aos="fade-up">
+            <h2 class="form-title">Send Us a <span>Message</span></h2>
+            
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Subject *</label>
+                        <select id="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Technical Support</option>
+                            <option value="sales">Sales & Partnerships</option>
+                            <option value="emergency">Emergency</option>
+                            <option value="feedback">Feedback</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Message *</label>
+                        <textarea id="message" placeholder="Type your message here..." required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-checkbox">
+                    <input type="checkbox" id="consent" required>
+                    <label for="consent">I agree to the privacy policy and consent to being contacted</label>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="map-section">
+        <div class="map-container" data-aos="zoom-in">
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <p>📍 Nairobi, Kenya - Westlands Business Park</p>
+                <p style="font-size: 1rem; opacity: 0.7;">Interactive map would be embedded here</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ LINK -->
+    <div class="faq-link">
+        <a href="faq.html">
+            <i class="fas fa-question-circle"></i>
+            Visit our FAQ page for quick answers
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+            <div class="notification-dot"></div>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <img src="images/Aqua-logo1.png" alt="Aqua AI" onerror="this.src='https://via.placeholder.com/45x45?text=AI'">
+                <h3>Aqua AI</h3>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        🌊 Hi! I'm Aqua AI. Need contact info? Just ask!
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask for contact info...">
+                <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <div class="chatbot-suggestions">
+                <span class="suggestion-chip">Brian's number</span>
+                <span class="suggestion-chip">Douglas WhatsApp</span>
+                <span class="suggestion-chip">Email address</span>
+                <span class="suggestion-chip">Office location</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system protecting swimmers with advanced technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="educational.html"><i class="fas fa-chevron-right"></i> Education</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        if (bubblesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDelay = Math.random() * 8 + 's';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Theme dropdown toggle
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+        
+        if (themeBtn && themeDropdown) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeDropdown.style.opacity = '1';
+                themeDropdown.style.visibility = 'visible';
+                themeDropdown.style.transform = 'translateY(0)';
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                    themeDropdown.style.opacity = '0';
+                    themeDropdown.style.visibility = 'hidden';
+                    themeDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+        }
+
+        // Handle contact form submission
+        window.handleContactSubmit = function(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Show success message
+            showNotification('✅ Message sent successfully! We\'ll respond within 24 hours.', 'success');
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            return false;
+        };
+
+        // Add click handlers for contact cards
+        document.querySelectorAll('.contact-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple-effect';
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.5);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s ease-out;
+                    pointer-events: none;
+                    width: 200px;
+                    height: 200px;
+                    left: ${e.clientX - card.getBoundingClientRect().left - 100}px;
+                    top: ${e.clientY - card.getBoundingClientRect().top - 100}px;
+                `;
+                card.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body>
+</html>

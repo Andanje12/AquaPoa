@@ -1,0 +1,14 @@
+timestamp,people_count,capacity_percent,status,action_taken
+2024-01-15 08:00,12,24,normal,none
+2024-01-15 09:00,18,36,normal,none
+2024-01-15 10:00,25,50,normal,none
+2024-01-15 11:00,32,64,normal,none
+2024-01-15 12:00,38,76,warning,announcement
+2024-01-15 13:00,42,84,warning,restrictions
+2024-01-15 14:00,45,90,critical,limited_entry
+2024-01-15 15:00,48,96,critical,closed_entry
+2024-01-15 16:00,46,92,critical,limited_entry
+2024-01-15 17:00,40,80,warning,announcement
+2024-01-15 18:00,35,70,normal,none
+2024-01-15 19:00,28,56,normal,none
+2024-01-15 20:00,20,40,normal,none

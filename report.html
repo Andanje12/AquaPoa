@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue - AquaPoa AI Pool Safety</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Report Page Specific Styles */
+        .report-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 20px 40px;
+            text-align: center;
+        }
+
+        .report-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .report-hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 0 30px var(--shadow-color);
+        }
+
+        .report-hero h1 span {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .report-hero p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            max-width: 1200px;
+            margin: 20px auto 40px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 30px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 20px 40px rgba(231, 76, 60, 0.3);
+            animation: pulse-emergency 2s infinite;
+        }
+
+        @keyframes pulse-emergency {
+            0%, 100% { box-shadow: 0 20px 40px rgba(231, 76, 60, 0.3); }
+            50% { box-shadow: 0 30px 60px rgba(231, 76, 60, 0.5); }
+        }
+
+        .emergency-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .emergency-left i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .emergency-left h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .emergency-left p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .emergency-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .emergency-btn {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            color: #e74c3c;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .emergency-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Report Form */
+        .report-section {
+            padding: 40px 20px 80px;
+        }
+
+        .form-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 50px;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: var(--text-color);
+        }
+
+        .form-title i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .form-group label i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--shadow-color);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-color);
+            opacity: 0.5;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Priority Selector */
+        .priority-selector {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .priority-option {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .priority-option:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .priority-option.selected {
+            background: var(--primary-color);
+            border-color: transparent;
+        }
+
+        .priority-option.selected .priority-label,
+        .priority-option.selected .priority-desc {
+            color: white;
+        }
+
+        .priority-label {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .priority-desc {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            color: var(--text-color);
+        }
+
+        .priority-option.low.selected { background: #3498db; }
+        .priority-option.medium.selected { background: #f39c12; }
+        .priority-option.high.selected { background: #e74c3c; }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed rgba(255,255,255,0.2);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .file-upload i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .file-upload p {
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .file-upload small {
+            color: var(--text-color);
+            opacity: 0.5;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .file-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-item i {
+            color: var(--primary-color);
+        }
+
+        .file-item .remove-file {
+            color: var(--danger-color);
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        /* Location Picker */
+        .location-picker {
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .location-preview {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .location-map {
+            flex: 1;
+            min-width: 200px;
+            height: 150px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .location-map i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            opacity: 0.5;
+        }
+
+        .location-details {
+            flex: 2;
+        }
+
+        .location-coords {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .location-coords input {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            color: var(--text-color);
+        }
+
+        .get-location-btn {
+            padding: 12px 25px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .get-location-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            .emergency-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .emergency-left {
+                flex-direction: column;
+            }
+            .emergency-right {
+                width: 100%;
+            }
+            .emergency-btn {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .report-hero h1 { font-size: 2.5rem; }
+            .form-container { padding: 30px; }
+            .priority-selector { flex-direction: column; }
+            .location-preview { flex-direction: column; }
+            .emergency-right { flex-direction: column; }
+        }
+    </style>
+</head>
+<body data-theme="ocean">
+    <!-- THEMED BACKGROUND -->
+    <div class="theme-bg">
+        <div class="light-rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" onerror="this.src='https://via.placeholder.com/40x40?text=AP'">
+                <span>AquaPoa</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="educational.html">Education</a>
+                <a href="live-demo.html">Live Demo</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="navbar-actions">
+                <!-- Theme Button -->
+                <div style="position: relative;">
+                    <div class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option active" data-theme="ocean">
+                            <span class="color-dot" style="background: #4ecdc4;"></span>
+                            Ocean
+                        </div>
+                        <div class="theme-option" data-theme="space">
+                            <span class="color-dot" style="background: #9b87f5;"></span>
+                            Space
+                        </div>
+                        <div class="theme-option" data-theme="desert">
+                            <span class="color-dot" style="background: #f4a261;"></span>
+                            Desert
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <span class="color-dot" style="background: #81c784;"></span>
+                            Forest
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <span class="color-dot" style="background: #ff9f4a;"></span>
+                            Sunset
+                        </div>
+                        <div class="theme-option" data-theme="arctic">
+                            <span class="color-dot" style="background: #76c7f0;"></span>
+                            Arctic
+                        </div>
+                        <div class="theme-option" data-theme="lavender">
+                            <span class="color-dot" style="background: #b19cd9;"></span>
+                            Lavender
+                        </div>
+                        <div class="theme-option" data-theme="midnight">
+                            <span class="color-dot" style="background: #7b2cbf;"></span>
+                            Midnight
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="report-hero">
+        <div class="waves"></div>
+        <div class="waves waves-2"></div>
+        
+        <div class="report-hero-content" data-aos="fade-up">
+            <h1>Report an <span>Issue</span></h1>
+            <p>Help us maintain a safe environment. Report any incidents, hazards, or concerns immediately.</p>
+        </div>
+    </section>
+
+    <!-- EMERGENCY BANNER -->
+    <div class="container" data-aos="zoom-in">
+        <div class="emergency-banner">
+            <div class="emergency-left">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <h3>Emergency?</h3>
+                    <p>For life-threatening situations, call immediately</p>
+                </div>
+            </div>
+            <div class="emergency-right">
+                <a href="tel:+254703475452" class="emergency-btn">
+                    <i class="fas fa-phone-alt"></i> Brian: 0703 475452
+                </a>
+                <a href="tel:+254746462294" class="emergency-btn">
+                    <i class="fas fa-phone-alt"></i> Douglas: 0746 462294
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- REPORT FORM SECTION -->
+    <section class="report-section">
+        <div class="form-container" data-aos="fade-up">
+            <h2 class="form-title"><i class="fas fa-edit"></i> Issue Details</h2>
+            
+            <form id="reportForm" onsubmit="submitReport(event)">
+                <div class="form-grid">
+                    <!-- Reporter Name -->
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Your Name *</label>
+                        <input type="text" id="reporterName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <!-- Reporter Email -->
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address *</label>
+                        <input type="email" id="reporterEmail" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <!-- Reporter Phone -->
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="reporterPhone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <!-- Issue Type -->
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Issue Type *</label>
+                        <select id="issueType" required>
+                            <option value="">Select issue type</option>
+                            <option value="drowning">🚨 Drowning / Near Drowning</option>
+                            <option value="injury">⚠️ Injury / Accident</option>
+                            <option value="medical">🏥 Medical Emergency</option>
+                            <option value="security">🔒 Security / Intrusion</option>
+                            <option value="maintenance">🔧 Maintenance Issue</option>
+                            <option value="water">💧 Water Quality Problem</option>
+                            <option value="equipment">📷 Equipment Malfunction</option>
+                            <option value="other">❓ Other</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Priority - Full Width -->
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-exclamation-circle"></i> Priority Level *</label>
+                        <div class="priority-selector" id="prioritySelector">
+                            <div class="priority-option low" data-priority="low" onclick="selectPriority('low')">
+                                <div class="priority-label">🔵 Low</div>
+                                <div class="priority-desc">Minor issue, no immediate danger</div>
+                            </div>
+                            <div class="priority-option medium" data-priority="medium" onclick="selectPriority('medium')">
+                                <div class="priority-label">🟡 Medium</div>
+                                <div class="priority-desc">Requires attention soon</div>
+                            </div>
+                            <div class="priority-option high" data-priority="high" onclick="selectPriority('high')">
+                                <div class="priority-label">🔴 High</div>
+                                <div class="priority-desc">Urgent - Immediate action needed</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="priority" value="">
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-map-marker-alt"></i> Location *</label>
+                        <div class="location-picker">
+                            <div class="location-preview">
+                                <div class="location-map">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                </div>
+                                <div class="location-details">
+                                    <input type="text" id="location" placeholder="Enter location (e.g., Deep End, Main Pool, Equipment Room)" required>
+                                    <div class="location-coords">
+                                        <input type="text" id="latitude" placeholder="Latitude (optional)" readonly>
+                                        <input type="text" id="longitude" placeholder="Longitude (optional)" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="get-location-btn" onclick="getCurrentLocation()">
+                                <i class="fas fa-location-dot"></i> Use My Current Location
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-align-left"></i> Description *</label>
+                        <textarea id="description" placeholder="Please describe the issue in detail... Include any relevant information about what happened, when, and who was involved." required></textarea>
+                    </div>
+                    
+                    <!-- File Upload -->
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-image"></i> Attachments</label>
+                        <div class="file-upload" id="fileUpload" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag and drop</p>
+                            <small>Supported: JPG, PNG, MP4 (Max 10MB)</small>
+                            <input type="file" id="fileInput" multiple accept="image/*,video/*" onchange="handleFiles(this.files)">
+                        </div>
+                        <div class="file-preview" id="filePreview"></div>
+                    </div>
+                    
+                    <!-- Witnesses -->
+                    <div class="form-group">
+                        <label><i class="fas fa-users"></i> Witnesses</label>
+                        <input type="text" id="witnesses" placeholder="Names of witnesses (if any)">
+                    </div>
+                    
+                    <!-- Immediate Action Taken -->
+                    <div class="form-group">
+                        <label><i class="fas fa-first-aid"></i> Immediate Action Taken</label>
+                        <input type="text" id="actionTaken" placeholder="What action was taken immediately?">
+                    </div>
+                    
+                    <!-- Anonymous Checkbox -->
+                    <div class="form-group full-width">
+                        <label style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="anonymous" onchange="toggleAnonymous()">
+                            <span>Report anonymously (your name will not be visible)</span>
+                        </label>
+                    </div>
+                    
+                    <!-- Consent -->
+                    <div class="form-group full-width">
+                        <label style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="consent" required>
+                            <span>I confirm that the information provided is accurate to the best of my knowledge *</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Report
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotBtn">
+            <i class="fas fa-robot"></i>
+            <div class="notification-dot"></div>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <img src="images/Aqua-logo1.png" alt="Aqua AI" onerror="this.src='https://via.placeholder.com/45x45?text=AI'">
+                <h3>Aqua AI</h3>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        🌊 Need help reporting an issue? I can guide you through the process or connect you with an admin.
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask about reporting...">
+                <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <div class="chatbot-suggestions">
+                <span class="suggestion-chip">How to report?</span>
+                <span class="suggestion-chip">Emergency contacts</span>
+                <span class="suggestion-chip">What information needed?</span>
+                <span class="suggestion-chip">Contact Brian</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <img src="images/Aqua-logo1.png" alt="AquaPoa" class="footer-logo" onerror="this.src='https://via.placeholder.com/70x70?text=AP'">
+                <p>AI-powered pool safety system protecting swimmers with advanced technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                    <a href="educational.html"><i class="fas fa-chevron-right"></i> Education</a>
+                    <a href="live-demo.html"><i class="fas fa-chevron-right"></i> Live Demo</a>
+                    <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> Brian: +254 703 475452</p>
+                    <p><i class="fas fa-phone"></i> Douglas: +254 746 462294</p>
+                    <p><i class="fas fa-envelope"></i> info@aquapoa.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPoa. All rights reserved. | Stay Safe, Stay Poa 🌊</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Generate bubbles
+        const bubblesContainer = document.getElementById('bubbles');
+        if (bubblesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDelay = Math.random() * 8 + 's';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // Theme dropdown
+        const themeBtn = document.getElementById('themeBtn');
+        const themeDropdown = document.getElementById('themeDropdown');
+        
+        if (themeBtn && themeDropdown) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeDropdown.style.opacity = '1';
+                themeDropdown.style.visibility = 'visible';
+                themeDropdown.style.transform = 'translateY(0)';
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!themeBtn.contains(e.target) && !themeDropdown.contains(e.target)) {
+                    themeDropdown.style.opacity = '0';
+                    themeDropdown.style.visibility = 'hidden';
+                    themeDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+        }
+
+        // Priority selection
+        window.selectPriority = function(priority) {
+            document.querySelectorAll('.priority-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelector(`.priority-option.${priority}`).classList.add('selected');
+            document.getElementById('priority').value = priority;
+        };
+
+        // File upload handling
+        let uploadedFiles = [];
+
+        window.handleFiles = function(files) {
+            for (let file of files) {
+                if (file.size > 10 * 1024 * 1024) {
+                    showNotification('File too large (max 10MB)', 'error');
+                    continue;
+                }
+                uploadedFiles.push(file);
+            }
+            updateFilePreview();
+        };
+
+        function updateFilePreview() {
+            const preview = document.getElementById('filePreview');
+            preview.innerHTML = '';
+            uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <i class="fas ${file.type.startsWith('image/') ? 'fa-image' : 'fa-video'}"></i>
+                    <span>${file.name}</span>
+                    <span class="remove-file" onclick="removeFile(${index})"><i class="fas fa-times"></i></span>
+                `;
+                preview.appendChild(fileItem);
+            });
+        }
+
+        window.removeFile = function(index) {
+            uploadedFiles.splice(index, 1);
+            updateFilePreview();
+        };
+
+        // Get current location
+        window.getCurrentLocation = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        document.getElementById('latitude').value = position.coords.latitude;
+                        document.getElementById('longitude').value = position.coords.longitude;
+                        showNotification('Location captured!', 'success');
+                    },
+                    (error) => {
+                        showNotification('Could not get location. Please enter manually.', 'warning');
+                    }
+                );
+            } else {
+                showNotification('Geolocation not supported', 'error');
+            }
+        };
+
+        // Toggle anonymous
+        window.toggleAnonymous = function() {
+            const nameField = document.getElementById('reporterName');
+            if (document.getElementById('anonymous').checked) {
+                nameField.value = 'Anonymous';
+                nameField.disabled = true;
+            } else {
+                nameField.value = '';
+                nameField.disabled = false;
+            }
+        };
+
+        // Submit report
+        window.submitReport = function(event) {
+            event.preventDefault();
+            
+            const priority = document.getElementById('priority').value;
+            if (!priority) {
+                showNotification('Please select priority level', 'warning');
+                return;
+            }
+
+            showNotification('📋 Report submitted successfully! An admin will respond shortly.', 'success');
+            document.getElementById('reportForm').reset();
+            document.querySelectorAll('.priority-option').forEach(opt => opt.classList.remove('selected'));
+            uploadedFiles = [];
+            updateFilePreview();
+            
+            // If high priority, show additional alert
+            if (priority === 'high') {
+                showNotification('🔴 HIGH PRIORITY - Admins notified immediately', 'error');
+            }
+        };
+
+        // Scroll to top
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Chatbot
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendMessage');
+
+        chatbotBtn.addEventListener('click', () => chatbotWindow.classList.toggle('active'));
+        closeChat.addEventListener('click', () => chatbotWindow.classList.remove('active'));
+
+        sendBtn.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addChatMessage(message, 'user');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                let response = '';
+                const lowerMsg = message.toLowerCase();
+
+                if (lowerMsg.includes('emergency') || lowerMsg.includes('urgent')) {
+                    response = "🚨 For emergencies, call immediately:\nBrian: 0703 475452\nDouglas: 0746 462294";
+                } else if (lowerMsg.includes('how to report') || lowerMsg.includes('how do i report')) {
+                    response = "To report an issue:\n1. Fill in your details\n2. Select issue type and priority\n3. Describe the incident\n4. Add photos if available\n5. Submit the form";
+                } else if (lowerMsg.includes('brian')) {
+                    response = "👨‍💼 Brian Kipngeno\n📱 0703 475452\n📧 brian@aquapoa.com";
+                } else if (lowerMsg.includes('douglas')) {
+                    response = "👨‍💼 Douglas Andanje\n📱 0746 462294\n📧 douglas@aquapoa.com";
+                } else {
+                    response = "I can help you report an issue. What would you like to know? You can ask about emergency contacts, how to report, or admin details.";
+                }
+
+                addChatMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function addChatMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `
+                <div class="message-content">${text}</div>
+                <span class="message-time">${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    </script>
+</body>
+</html>

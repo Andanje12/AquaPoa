@@ -1,0 +1,24 @@
+timestamp,user_id,action,page,ip_address
+2024-01-15 08:15,U001,login,index.html,192.168.1.10
+2024-01-15 08:20,U001,view,live-demo.html,192.168.1.10
+2024-01-15 08:25,U002,login,index.html,192.168.1.11
+2024-01-15 08:30,U003,register,register.html,192.168.1.12
+2024-01-15 09:00,U001,view,educational.html,192.168.1.10
+2024-01-15 09:15,U002,view,faq.html,192.168.1.11
+2024-01-15 09:30,U004,login,index.html,192.168.1.13
+2024-01-15 10:00,U001,chat,aqua-ai,192.168.1.10
+2024-01-15 10:15,U002,download,report.pdf,192.168.1.11
+2024-01-15 10:30,U003,view,contact.html,192.168.1.12
+2024-01-15 11:00,U004,view,live-demo.html,192.168.1.13
+2024-01-15 11:20,U001,logout,index.html,192.168.1.10
+2024-01-15 12:00,U005,login,index.html,192.168.1.14
+2024-01-15 12:30,U002,chat,aqua-ai,192.168.1.11
+2024-01-15 13:00,U003,login,index.html,192.168.1.12
+2024-01-15 13:15,U004,view,profile.html,192.168.1.13
+2024-01-15 14:00,U005,view,educational.html,192.168.1.14
+2024-01-15 14:30,U002,logout,index.html,192.168.1.11
+2024-01-15 15:00,U001,login,index.html,192.168.1.10
+2024-01-15 15:30,U003,view,live-demo.html,192.168.1.12
+2024-01-15 16:00,U004,chat,aqua-ai,192.168.1.13
+2024-01-15 16:30,U005,view,faq.html,192.168.1.14
+2024-01-15 17:00,U001,view,profile.html,192.168.1.10

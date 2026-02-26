@@ -1,0 +1,16 @@
+timestamp,alert_type,severity,location,description,responded_by,resolution_time
+2024-01-14 08:30,drowning,high,Deep End,Swimmer in distress,Brian,5
+2024-01-14 10:15,water_quality,medium,Main Pool,pH level 8.9,Douglas,15
+2024-01-14 12:00,intrusion,high,Equipment Room,Unauthorized access,Brian,8
+2024-01-14 14:30,injury,medium,Diving Area,Minor cut on foot,Douglas,12
+2024-01-14 16:45,cramp,low,Shallow End,Leg cramp - self resolved,None,0
+2024-01-14 18:20,overcrowding,high,Main Pool,Capacity 95%,Brian,20
+2024-01-14 20:00,night_motion,medium,Pool Deck,Motion detected,Douglas,10
+2024-01-15 09:30,drowning,high,Deep End,Child struggling,Brian,4
+2024-01-15 11:15,water_quality,medium,Main Pool,High turbidity,Douglas,30
+2024-01-15 13:00,intrusion,medium,Main Gate,After-hours access,Brian,12
+2024-01-15 14:45,injury,low,Poolside,Slip on wet floor,Douglas,8
+2024-01-15 16:30,cramp,medium,Deep End,Severe leg cramp,Brian,15
+2024-01-15 18:15,overcrowding,high,Main Pool,Capacity 98%,Douglas,25
+2024-01-15 20:30,night_motion,high,Equipment Room,Intrusion detected,Brian,7
+2024-01-15 22:00,weather,medium,Outdoor,Lightning nearby,None,0

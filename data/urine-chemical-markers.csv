@@ -1,0 +1,14 @@
+compound,chemical-formula,normal-range-ppm,detection-threshold-ppm,health-risk-level,pool-contamination-factor,uv-degradation-rate,chlorine-reaction-time-sec
+Urea,CH4N2O,15000-25000,5000,Low,0.3,Slow,300
+Ammonia,NH3,0.5-2.0,0.5,Medium,0.8,Fast,60
+Creatinine,C4H7N3O,1000-2000,300,Low,0.2,Medium,180
+Uric-Acid,C5H4N4O3,200-500,100,Medium,0.5,Slow,600
+Chloramines,NH2Cl/NHCl2/NCl3,0-0.5,0.1,High,1.0,Very-Slow,30
+Trichloramine,NCl3,0-0.02,0.01,Severe,1.5,Very-Slow,120
+Nitrates,NO3-,20-50,10,Medium,0.4,None,None
+Nitrites,NO2-,0-1,0.2,High,0.6,Fast,45
+Sodium,Na+,2000-4000,500,Low,0.1,None,None
+Potassium,K+,1500-3000,400,Low,0.1,None,None
+Chloride,Cl-,4000-8000,1000,Low,0.1,None,None
+Sulfates,SO4--,500-1500,200,Low,0.1,None,None
+Phosphates,PO4---,500-2000,300,Medium,0.3,Slow,120

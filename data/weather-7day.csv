@@ -1,0 +1,8 @@
+date,day,weather-condition,temp-min-c,temp-max-c,feels-like-c,humidity-percent,wind-speed-kmh,wind-direction,uv-index,rain-probability-percent,precipitation-mm,visibility-km,pressure-hpa,sunrise,sunset,safety-index,swimming-recommendation
+2026-02-26,Thursday,Sunny,24,32,31,45,12,NE,8,5,0.0,10,1012,06:30,18:45,9,Excellent swimming conditions
+2026-02-27,Friday,Partly Cloudy,23,31,30,52,15,ENE,7,10,0.2,10,1011,06:30,18:45,8,Good conditions - light clouds
+2026-02-28,Saturday,Cloudy,22,29,28,65,18,E,5,30,1.5,8,1008,06:31,18:44,6,Moderate - possible light rain
+2026-03-01,Sunday,Light Rain,21,26,25,78,20,ESE,3,70,5.0,5,1005,06:31,18:44,4,Caution - rain expected
+2026-03-02,Monday,Thunderstorms,20,24,23,85,25,SE,2,85,12.0,3,1002,06:31,18:43,2,Not recommended - thunderstorms
+2026-03-03,Tuesday,Showers,21,25,24,80,22,SSE,4,60,4.0,6,1004,06:32,18:43,5,Check weather before swimming
+2026-03-04,Wednesday,Partly Cloudy,22,28,27,58,14,S,6,15,0.1,9,1009,06:32,18:42,7,Good conditions improving

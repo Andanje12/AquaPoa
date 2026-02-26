@@ -1,0 +1,8 @@
+date,day,weather-condition,temp-c,feels-like-c,humidity-percent,wind-speed-kmh,wind-direction,pressure-hpa,precipitation-mm,uv-index
+2026-02-19,Wednesday,Sunny,27,28,48,10,NNE,1012,0.0,7
+2026-02-20,Thursday,Partly Cloudy,26,27,55,12,NE,1010,0.0,6
+2026-02-21,Friday,Cloudy,24,25,68,15,ENE,1008,2.5,4
+2026-02-22,Saturday,Light Rain,22,23,75,18,E,1005,5.0,3
+2026-02-23,Sunday,Rain,21,21,82,20,ESE,1003,10.2,2
+2026-02-24,Monday,Showers,22,22,78,16,SE,1006,4.5,3
+2026-02-25,Tuesday,Partly Cloudy,25,26,60,11,SSE,1011,0.0,5

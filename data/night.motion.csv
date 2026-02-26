@@ -1,0 +1,11 @@
+timestamp,motion_zone,intensity,duration,recording,alert
+2024-01-15 00:15,Pool Deck,low,30,true,false
+2024-01-15 01:30,Equipment,medium,45,true,true
+2024-01-15 02:45,Main Gate,high,60,true,true
+2024-01-15 03:20,Pool Deck,low,15,true,false
+2024-01-15 04:10,Changing Room,medium,35,true,true
+2024-01-15 05:05,Equipment,low,20,true,false
+2024-01-15 23:15,Main Gate,high,90,true,true
+2024-01-15 23:45,Pool Deck,medium,40,true,true
+2024-01-16 00:30,Equipment,low,25,true,false
+2024-01-16 01:50,Pool Deck,high,55,true,true
